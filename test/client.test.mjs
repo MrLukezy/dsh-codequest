@@ -625,6 +625,70 @@ for (const text of ['周报边框', '演员边框', 'data-frame-id', '/cosmetic/
 }
 console.log('frames: own / universal / detail / wardrobe');
 
+// --- 分层镭射卡：指针驱动倾斜 + 彩虹箔 + 高光 ------------------------------
+const holoItems = [
+  { ...framedItem, id: 'holo_epic', rarity: 'epic', unlockedAt: 1 },
+  { ...framedItem, id: 'holo_common', rarity: 'common', unlockedAt: 1 },
+  { ...framedItem, id: 'holo_locked', rarity: 'legendary', unlockedAt: 0 },
+];
+const epicCard = views.AchievementCard({ item: holoItems[0], t: (key) => key });
+const epicHtml = JSON.stringify(epicCard);
+for (const text of ['cq-holo', 'cq-glare', '"--holo-k":"0.82"']) {
+  if (!epicHtml.includes(text)) throw new Error(`an unlocked epic card must render ${text}`);
+}
+const commonHtml = JSON.stringify(views.AchievementCard({ item: holoItems[1], t: (key) => key }));
+if (!commonHtml.includes('"--holo-k":"0.26"')) throw new Error('common cards get a faint holo, not none');
+const lockedHtml = JSON.stringify(views.AchievementCard({ item: holoItems[2], t: (key) => key }));
+if (lockedHtml.includes('cq-holo') || !lockedHtml.includes('"--holo-k":"0"' || '')) {
+  throw new Error('a locked achievement must not wear the holo layers');
+}
+
+// 指针移动写 CSS 变量并挂 .holo；离开复位。
+const styleMap = new Map();
+const classes = new Set();
+const fakeEl = {
+  getBoundingClientRect: () => ({ left: 100, top: 50, width: 200, height: 100 }),
+  style: { setProperty: (key, value) => styleMap.set(key, String(value)) },
+  classList: { add: (name) => classes.add(name), remove: (name) => classes.delete(name) },
+};
+views.AchievementCard({ item: holoItems[0], t: (key) => key }).props.onPointerMove({
+  pointerType: 'mouse',
+  currentTarget: fakeEl,
+  clientX: 150,
+  clientY: 75,
+});
+if (!classes.has('holo')) throw new Error('pointer move must switch the card into its holo state');
+const px = Number(styleMap.get('--px'));
+const py = Number(styleMap.get('--py'));
+if (!(px > 24.9 && px < 25.1) || !(py > 24.9 && py < 25.1)) {
+  throw new Error(`pointer position must map to percentages, got ${px}/${py}`);
+}
+if (!styleMap.get('--rx').endsWith('deg')) throw new Error('the card needs a rotateX angle');
+if (Number(styleMap.get('--hyp')) <= 0) throw new Error('off-centre pointers must raise the glare');
+
+// 触屏不倾斜：指针类型是 touch 时什么都不写。
+styleMap.clear();
+views.AchievementCard({ item: holoItems[0], t: (key) => key }).props.onPointerMove({
+  pointerType: 'touch',
+  currentTarget: fakeEl,
+  clientX: 150,
+  clientY: 75,
+});
+if (styleMap.size) throw new Error('touch pointers must not tilt the card');
+
+// 离开复位。
+views.AchievementCard({ item: holoItems[0], t: (key) => key }).props.onPointerLeave({ currentTarget: fakeEl });
+if (classes.has('holo') || styleMap.get('--rx') !== '0deg' || styleMap.get('--hyp') !== '0') {
+  throw new Error('leaving the card must reset the tilt and glare');
+}
+
+// 锁住的卡没有这些事件。
+const lockedProps = views.AchievementCard({ item: holoItems[2], t: (key) => key }).props;
+if (lockedProps.onPointerMove || lockedProps.onPointerLeave) {
+  throw new Error('locked cards must not register pointer handlers');
+}
+console.log('holo: per-rarity intensity + pointer tilt + touch/reset guards');
+
 // --- 音效：合成器 + 偏好 + 衣柜试听 ----------------------------------------
 // 28 个音色包都是 WebAudio 现场合成；没有 AudioContext（Node）时必须静默不抛。
 const sound = clientModule.__sound;

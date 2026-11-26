@@ -2562,7 +2562,23 @@ html[data-cqk-theme]:not([data-cqk-theme="default"]) .cq-film{
 .cq-card.has-frame .cq-icon{transform:scale(var(--cq-frame-scale,1))}
 .cq-frameart{position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
   background-image:var(--cq-frame);background-size:100% 100%;background-repeat:no-repeat;background-position:center}
-.cq-card>div{position:relative;z-index:1}
+.cq-card>div{position:relative;z-index:2}
+/* 分层镭射卡：指针位置驱动倾斜（--rx/--ry）、彩虹箔（--px/--py）与高光强度（--hyp）。
+   强度由稀有度写入 --holo-k，锁住的卡不参与。素材公式参考 prism-holo-pack。 */
+.cq-card{--holo-k:0;--px:50;--py:50;--hyp:0;--rx:0deg;--ry:0deg;transform-style:preserve-3d}
+.cq-card.holo{transform:perspective(820px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-3px) scale(1.012);
+  transition:transform .08s linear}
+.cq-holo,.cq-glare{position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .22s ease}
+.cq-holo{background:repeating-linear-gradient(112deg,#ff75a8 0%,#ffd166 5%,#9eff87 10%,#66e3ff 15%,#9c8aff 20%,#ff75a8 25%)
+  calc(var(--px) * 1%) calc(var(--py) * 1%) / 420% 420%;mix-blend-mode:color-dodge;
+  filter:brightness(.78) contrast(1.4) saturate(1.35)}
+.cq-glare{background:radial-gradient(150px 150px at calc(var(--px) * 1%) calc(var(--py) * 1%),rgba(255,255,255,.62),transparent 68%);
+  mix-blend-mode:screen}
+.cq-card.holo .cq-holo{opacity:calc(var(--holo-k) * (.18 + var(--hyp) * .72))}
+.cq-card.holo .cq-glare{opacity:calc(var(--holo-k) * (.12 + var(--hyp) * .5))}
+/* 镭射已经跟手了，就别再叠原来那道一次性扫光 */
+.cq-card.holo::after{opacity:0!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){.cq-card.holo{transform:none}.cq-holo,.cq-glare{display:none}}
 /* 衣柜：卡框格子用真实素材做缩略图 */
 .cq-lookframes .cq-lookswatch{background-size:100% 100%;background-repeat:no-repeat;
   background-color:color-mix(in srgb,var(--dsw-alias-bg-layer-2,#f5f6f8) 88%,transparent)}
@@ -3351,6 +3367,36 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
       return (questStore.data && questStore.data.prefs) || {};
     }
 
+    /** 镭射强度按稀有度递减；锁住和秘密卡不参与。 */
+    const HOLO_K = { legendary: 1, epic: 0.82, rare: 0.5, common: 0.26 };
+
+    /**
+     * 指针在卡面上的归一化位置 → 倾斜角、彩虹箔偏移与高光强度。
+     * 三个 CSS 变量（--px/--py/--hyp）和 prism-holo-pack 的口径一致。
+     */
+    function holoTrack(event) {
+      if (event.pointerType === 'touch') return;
+      const el = event.currentTarget;
+      const rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const x = (event.clientX - rect.left) / rect.width;
+      const y = (event.clientY - rect.top) / rect.height;
+      el.classList.add('holo');
+      el.style.setProperty('--px', (x * 100).toFixed(2));
+      el.style.setProperty('--py', (y * 100).toFixed(2));
+      el.style.setProperty('--hyp', Math.min(1, Math.hypot(x - 0.5, y - 0.5) * 1.9).toFixed(3));
+      el.style.setProperty('--rx', `${((0.5 - y) * 12).toFixed(2)}deg`);
+      el.style.setProperty('--ry', `${((x - 0.5) * 14).toFixed(2)}deg`);
+    }
+
+    function holoReset(event) {
+      const el = event.currentTarget;
+      el.classList.remove('holo');
+      el.style.setProperty('--rx', '0deg');
+      el.style.setProperty('--ry', '0deg');
+      el.style.setProperty('--hyp', '0');
+    }
+
     function AchievementCard({ item, t, onOpen, isNew, onPlay, focused }) {
       const rarity = RARITY[item.rarity] || RARITY.common;
       const locked = !item.unlockedAt;
@@ -3361,6 +3407,8 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
       const artUrl = item.art ? `${apiBase()}/icon/${item.art}.webp` : null;
       // 卡框跟着成就走（原版语义），没人认领时用衣柜里选的通用卡框。
       const frame = secret ? null : frameForCard(item, currentPrefs());
+      // 镭射强度：锁住/秘密卡是 0，其余按稀有度。指针在卡上时才真正显示。
+      const holoK = secret || locked ? 0 : HOLO_K[item.rarity] || 0.26;
       /**
        * NEW 卡点整张也算「打开短片」：短片是解锁那一刻的演出，也是摘掉 NEW
        * 的唯一入口；把点击让给详情弹窗会让徽标一直挂着，用户还得再点一次。
@@ -3375,6 +3423,7 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
           className: `cq-card${locked ? ' locked' : ' on'}${secret ? ' secret' : ''}${locked && !secret && item.ratio >= 0.8 ? ' near' : ''}${focused ? ' cq-locate' : ''}${frame ? ' has-frame' : ''}`,
           style: {
             '--cq-r': secret ? '#8b93a3' : rarity.color,
+            '--holo-k': holoK ? String(holoK) : '0',
             ...(frame
               ? { '--cq-frame': `url("${frameArtUrl(frame)}")`, '--cq-frame-scale': String(frame.contentScale || 1) }
               : {}),
@@ -3384,6 +3433,9 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
           role: 'button',
           // 悬停音效跟着音色包走；48ms 节流在 playUiSound 里，扫过一排卡不会糊成一片。
           onMouseEnter: () => playUiSound('achievement-hover'),
+          // 分层镭射：指针位置驱动倾斜与彩虹箔，离开复位。
+          onPointerMove: holoK ? holoTrack : undefined,
+          onPointerLeave: holoK ? holoReset : undefined,
           tabIndex: 0,
           title: secret ? t('secretHint') : `${item.cond}\n${fmtInt(item.value)} / ${fmtInt(item.target)}`,
           onClick: activate,
@@ -3395,6 +3447,8 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
           },
         },
         frame ? h('span', { className: 'cq-frameart', 'aria-hidden': 'true' }) : null,
+        holoK ? h('span', { className: 'cq-holo', 'aria-hidden': 'true' }) : null,
+        holoK ? h('span', { className: 'cq-glare', 'aria-hidden': 'true' }) : null,
         h(
           'div',
           { className: 'cq-icon' },
