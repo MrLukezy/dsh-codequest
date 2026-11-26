@@ -110,7 +110,7 @@ function makeCtx() {
   };
 }
 
-const { apply } = await import('../index.js');
+const { apply, CLOUD_BASE } = await import('../index.js');
 apply(makeCtx());
 
 function fakeReq(method, body) {
@@ -150,7 +150,32 @@ function invoke(path, method, body) {
         resolve({ status: res.statusCode, body: JSON.parse(chunks.join('')) });
       },
     };
-    Promise.resolve(route.handler(fakeReq(method, body), res)).catch(reject);
+    const req = fakeReq(method, body);
+    req.url = path;
+    Promise.resolve(route.handler(req, res)).catch(reject);
+  });
+}
+
+/** Binary/text route call: no JSON.parse, keeps the headers for assertions. */
+function invokeRaw(path, method) {
+  const route = routes.get(path);
+  const prefix = route ? null : [...routes.values()].find((entry) => entry.kind === 'prefix' && path.startsWith(`${entry.path}/`));
+  const hit = route || prefix;
+  if (!hit) throw new Error(`route not registered: ${path}`);
+  return new Promise((resolve, reject) => {
+    const res = {
+      statusCode: 0,
+      headers: {},
+      setHeader(key, value) {
+        res.headers[key.toLowerCase()] = value;
+      },
+      end(payload) {
+        resolve({ status: res.statusCode, headers: res.headers, body: payload });
+      },
+    };
+    const req = fakeReq(method);
+    req.url = path;
+    Promise.resolve(hit.handler(req, res)).catch(reject);
   });
 }
 
@@ -199,8 +224,8 @@ for (let i = 0; i < 120; i += 1) {
   }
 }
 
-// A fresh install must already point at the built-in leaderboard, and an
-// explicit empty value must fall back to it rather than to "not configured".
+// The leaderboard address is baked into the build: there is no environment
+// variable, no /config field and no state.json key that can move it.
 const finalState = await invoke('/dsh-codequest/state', 'GET');
 // 可选：把真实 /state 落盘，供 test/render.test.mjs 用真数据跑渲染。
 const dumpPath = process.env.DSH_CQ_PAYLOAD;
@@ -208,12 +233,16 @@ if (dumpPath) {
   fs.writeFileSync(dumpPath, JSON.stringify(finalState.body));
   console.log('payload written:', dumpPath);
 }
-const freshBase = finalState.body.cloud.base;
-if (!/^https?:\/\//.test(freshBase)) throw new Error(`fresh install has no cloud base: ${freshBase}`);
-console.log('cloud base (built in):', freshBase);
-const cleared = await invoke('/dsh-codequest/config', 'POST', { cloudBase: '' });
-if (cleared.body.base !== freshBase) throw new Error(`empty cloudBase should restore the default, got ${cleared.body.base}`);
-console.log('cloud base (after clearing):', cleared.body.base);
+if (CLOUD_BASE !== 'https://www.lukezystudio.cn/codequest/api') {
+  throw new Error(`the built-in leaderboard address changed unexpectedly: ${CLOUD_BASE}`);
+}
+if (finalState.body.cloud && 'base' in finalState.body.cloud) {
+  throw new Error('/state must not expose a configurable cloud.base');
+}
+const ignored = await invoke('/dsh-codequest/config', 'POST', { cloudBase: 'https://example.invalid/codequest/api' });
+if (ignored.status !== 200) throw new Error(`config should ignore cloudBase, got ${ignored.status}`);
+if (ignored.body && 'base' in ignored.body) throw new Error('config must not report a cloud base');
+console.log('cloud base (fixed at build time):', CLOUD_BASE);
 
 // Card effects live in prefs.hudFx; a partial update must keep the other switches.
 const fxUpdate = await invoke('/dsh-codequest/config', 'POST', { hudFx: { laser: false, color: false } });
@@ -227,6 +256,71 @@ if (JSON.stringify(fxState.body.prefs.hudFx) !== JSON.stringify(fxExpected)) {
   throw new Error(`/state must expose the saved hudFx, got ${JSON.stringify(fxState.body.prefs.hudFx)}`);
 }
 console.log('hud effects:', JSON.stringify(fxState.body.prefs.hudFx));
+
+// --- 外观：主题目录、卡框/氛围图、音效偏好 --------------------------------
+// 目录随包发布，客户端只读；解锁判定在客户端，Host 只校验 id 是否存在。
+const catalogue = await invoke('/dsh-codequest/cosmetics', 'GET');
+if (catalogue.status !== 200) throw new Error(`cosmetics catalogue failed: ${catalogue.status}`);
+if (!Array.isArray(catalogue.body.themes) || catalogue.body.themes.length < 20) {
+  throw new Error(`cosmetics catalogue is missing themes: ${catalogue.body.themes?.length}`);
+}
+if (!Array.isArray(catalogue.body.frames) || catalogue.body.frames.length < 10) {
+  throw new Error(`cosmetics catalogue is missing frames: ${catalogue.body.frames?.length}`);
+}
+if (!catalogue.body.sound || catalogue.body.sound.packs.length < 20) {
+  throw new Error(`cosmetics catalogue is missing sound packs: ${catalogue.body.sound?.packs?.length}`);
+}
+const defaultTheme = catalogue.body.themes.find((theme) => theme.id === 'default');
+if (!defaultTheme || !defaultTheme.vars || !defaultTheme.vars.accent) {
+  throw new Error('the default theme must carry its palette');
+}
+const atmosphereTheme = catalogue.body.themes.find((theme) => theme.atmosphere);
+if (!atmosphereTheme) throw new Error('achievement skins must reference an atmosphere');
+
+const frameArt = await invokeRaw('/dsh-codequest/cosmetic/frames/frame_report.webp', 'GET');
+if (frameArt.status !== 200 || frameArt.headers['content-type'] !== 'image/webp') {
+  throw new Error(`frame art must be served as webp, got ${frameArt.status}`);
+}
+if (!frameArt.body || frameArt.body.length < 2000) throw new Error('frame art looks empty');
+const missingArt = await invokeRaw('/dsh-codequest/cosmetic/frames/nope.webp', 'GET');
+if (missingArt.status !== 404) throw new Error(`a missing frame must 404, got ${missingArt.status}`);
+const traversal = await invokeRaw('/dsh-codequest/cosmetic/frames/..%2F..%2Fpackage.json', 'GET');
+if (traversal.status !== 404) throw new Error(`path traversal must 404, got ${traversal.status}`);
+console.log('cosmetic art:', frameArt.body.length, 'bytes;', catalogue.body.themes.length, 'themes,', catalogue.body.frames.length, 'frames,', catalogue.body.sound.packs.length, 'sound packs');
+
+const themeUpdate = await invoke('/dsh-codequest/config', 'POST', { theme: 'midnight', frame: 'frame_report' });
+if (themeUpdate.status !== 200) throw new Error(`theme config failed: ${themeUpdate.status}`);
+if (themeUpdate.body.theme !== 'midnight' || themeUpdate.body.frame !== 'frame_report') {
+  throw new Error(`config must echo the new look: ${JSON.stringify(themeUpdate.body)}`);
+}
+const badTheme = await invoke('/dsh-codequest/config', 'POST', { theme: 'no-such-theme' });
+if (badTheme.status !== 400 || badTheme.body.error !== 'invalid_theme') {
+  throw new Error(`unknown themes must be rejected, got ${badTheme.status}`);
+}
+const badFrame = await invoke('/dsh-codequest/config', 'POST', { frame: 'no-such-frame' });
+if (badFrame.status !== 400 || badFrame.body.error !== 'invalid_frame') {
+  throw new Error(`unknown frames must be rejected, got ${badFrame.status}`);
+}
+const soundUpdate = await invoke('/dsh-codequest/config', 'POST', { sound: { enabled: false, volume: 0.8 } });
+if (soundUpdate.status !== 200) throw new Error(`sound config failed: ${soundUpdate.status}`);
+if (soundUpdate.body.sound.enabled !== false || soundUpdate.body.sound.volume !== 0.8 || !soundUpdate.body.sound.pack) {
+  throw new Error(`sound prefs must merge: ${JSON.stringify(soundUpdate.body.sound)}`);
+}
+const badPack = await invoke('/dsh-codequest/config', 'POST', { sound: { pack: 'no-such-pack' } });
+if (badPack.status !== 400 || badPack.body.error !== 'invalid_sound_pack') {
+  throw new Error(`unknown sound packs must be rejected, got ${badPack.status}`);
+}
+const cleared = await invoke('/dsh-codequest/config', 'POST', { frame: null });
+if (cleared.status !== 200 || cleared.body.frame !== null) {
+  throw new Error(`a cleared frame must stay null, got ${JSON.stringify(cleared.body.frame)}`);
+}
+const lookState = await invoke('/dsh-codequest/state', 'GET');
+if (lookState.body.prefs.theme !== 'midnight' || lookState.body.prefs.sound.enabled !== false) {
+  throw new Error(`/state must expose the saved look: ${JSON.stringify(lookState.body.prefs)}`);
+}
+// 恢复默认，避免影响后面用真数据跑渲染的 /state 快照。
+await invoke('/dsh-codequest/config', 'POST', { theme: 'default', frame: null, sound: { enabled: true, volume: 0.35, pack: 'studio' } });
+console.log('look prefs: theme/frame/sound persisted and validated');
 
 const leaderboard = await invoke('/dsh-codequest/cloud/leaderboard', 'POST', {});
 console.log('\nleaderboard:', leaderboard.status, JSON.stringify(leaderboard.body).slice(0, 300));

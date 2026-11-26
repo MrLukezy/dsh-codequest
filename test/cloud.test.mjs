@@ -41,7 +41,7 @@ try {
   );
   // Old callers without a device still work and simply omit the fields.
   await client.syncProgress(progressFromMetrics({ tokens: 1 }, { points: 0, level: 1 }));
-  await client.dshLogin({ accountKey: 'k', signature: 's', deviceId: 'dev1', deviceLabel: 'Windows · x64' });
+  await client.dshLogin({ accountKey: 'k', contact: '', name: 'N', deviceId: 'dev1', deviceLabel: 'Windows · x64' });
 
   const [login, register, achievements, progress, legacy, dsh] = calls;
 
@@ -67,6 +67,21 @@ try {
 
   assert(dsh.path === '/auth/dsh', `unexpected dsh path ${dsh.path}`);
   assert(dsh.body.deviceId === 'dev1', 'dsh login must forward deviceId');
+
+  // An empty base is a configuration bug, not a network failure: it must fail
+  // as a readable error and never reach fetch ("Failed to parse URL from …").
+  const callsBeforeEmptyBase = calls.length;
+  let emptyBase = null;
+  try {
+    await new CloudClient('').dshLogin({});
+  } catch (error) {
+    emptyBase = error;
+  }
+  assert(
+    emptyBase && emptyBase.message === 'cloud_base_missing',
+    `an empty base must fail as cloud_base_missing, got ${emptyBase && emptyBase.message}`,
+  );
+  assert(calls.length === callsBeforeEmptyBase, 'an empty base must not touch the network');
 
   console.log('cloud client device payloads: ok');
 } finally {

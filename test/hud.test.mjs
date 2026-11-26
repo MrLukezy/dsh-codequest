@@ -110,17 +110,17 @@ mod.__store.data = {
 };
 
 const tree = mod.__views.QuestHud({ t: (key) => key });
-assert(String(tree.props.className || '').includes('is-card'), 'the expanded HUD must carry its scale-in mode class');
+assert(String(tree.props.className || '').includes('is-card'), 'the expanded HUD must carry its expanded mode class');
 
 // Card effects: all three default on, and each can be removed independently.
-const fxCard = find(tree, (node) => String(node.props.className || '').includes('cq-hudcard'));
+const fxCard = find(tree, (node) => String(node.props.className || '').split(' ').includes('cq-hudcard'));
 assert(fxCard, 'the expanded card must render');
 const fxClass = String(fxCard.props.className);
 for (const name of ['cq-fx-laserhover', 'cq-fx-flow', 'cq-fx-color']) {
   assert(fxClass.includes(name), `the card should carry ${name} by default, got ${fxClass}`);
 }
 mod.__store.data.prefs.hudFx = { laser: false, flow: true, color: false };
-const mixedFxCard = find(mod.__views.QuestHud({ t: (key) => key }), (node) => String(node.props.className || '').includes('cq-hudcard'));
+const mixedFxCard = find(mod.__views.QuestHud({ t: (key) => key }), (node) => String(node.props.className || '').split(' ').includes('cq-hudcard'));
 const mixedClass = String(mixedFxCard.props.className);
 assert(mixedClass.includes('cq-fx-flow'), 'the flow effect must stay on when selected');
 assert(!mixedClass.includes('cq-fx-laserhover') && !mixedClass.includes('cq-fx-color'), 'turned-off effects must not render');
@@ -130,7 +130,7 @@ mod.__store.data.prefs.hudFx = { laser: false, flow: false, color: false, line: 
 const plainCurve = mod.__views.QuestHud({ t: (key) => key });
 assert(!find(plainCurve, (node) => String(node.props.className || '').includes('cq-spark-anim')), 'the curve switch must stop its animation');
 mod.__store.data.prefs.hudFx = { laser: false, flow: false, color: false };
-const plainFxCard = find(mod.__views.QuestHud({ t: (key) => key }), (node) => String(node.props.className || '').includes('cq-hudcard'));
+const plainFxCard = find(mod.__views.QuestHud({ t: (key) => key }), (node) => String(node.props.className || '').split(' ').includes('cq-hudcard'));
 assert(!String(plainFxCard.props.className).includes('cq-fx-'), 'all effects off must leave a clean card');
 delete mod.__store.data.prefs.hudFx;
 assert(String(fxCard.props.className).includes('cq-fx-laserhover'), 'the earlier card snapshot must keep its classes');
@@ -154,7 +154,7 @@ assert(mod.__hud.readHudMode() === 'pill', 'the card should read back as a pill 
 // Re-render in pill mode and check the collapse/expand affordances.
 const pill = mod.__views.QuestHud({ t: (key) => key });
 assert(pill && String(pill.props.className || '').includes('cq-hud'), 'the pill must still render');
-assert(String(pill.props.className).includes('is-pill'), 'the collapsed HUD must carry its scale-in mode class');
+assert(String(pill.props.className).includes('is-pill'), 'the collapsed HUD must carry its collapsed mode class');
 const pillDown = find(pill, (node) => node.props && node.props.title === 'hudOpen');
 assert(pillDown, 'the pill must show a down arrow that expands it');
 assert(pillDown.children[0] === '↓', `pill expand glyph should be a down arrow, got ${JSON.stringify(pillDown.children[0])}`);

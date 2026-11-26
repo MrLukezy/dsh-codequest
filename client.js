@@ -44,7 +44,6 @@ window.__ModuleLoader__.load({
         achievements: '成就',
         dashboard: '数据',
         leaderboard: '排行榜',
-        noServer: '还没有配置排行榜服务器，在「账号 → 服务器与密钥」里填一个就能上榜',
         board_achievements: '成就数',
         board_points: '积分',
         board_level: '等级',
@@ -109,7 +108,6 @@ window.__ModuleLoader__.load({
         register: '注册',
         logout: '退出登录',
       devices: '登录设备',
-      serverSettings: '服务器与密钥',
       configured: '已配置',
       notConfigured: '未配置',
       deviceTotal: '合计',
@@ -136,9 +134,6 @@ window.__ModuleLoader__.load({
         achCount: '成就数',
         emptyBoard: '排行榜暂无数据',
         loading: '加载中…',
-        serverHint: '默认已连上项目自带的排行榜服务器，地址不在界面显示。想换成自己的服务端，用下面的「改成我自己的服务器」。',
-        serverOverride: '改成我自己的服务器',
-        serverOverrideHint: 'https://你的域名/codequest/api（留空恢复默认）',
         save: '保存',
         hidden: '隐藏成就',
         secret: '???',
@@ -175,9 +170,8 @@ window.__ModuleLoader__.load({
         filmUnlocked: '解锁',
         filmPlay: '播放解锁动画',
         filmReplay: '重播解锁动画',
-        filmSkip: '点击空白关闭',
-        filmClose: '关闭',
-        filmDetail: '看详情',
+        filmSkip: '点击空白跳到结尾',
+        filmShare: '分享',
         openPage: '打开 CodeQuest',
         updateTip: '新版本 v{version} 可用',
         updateGo: '去更新',
@@ -212,6 +206,17 @@ window.__ModuleLoader__.load({
         hudFxFlow: '流动',
         hudFxColor: '炫彩',
         hudFxLine: '曲线',
+        lookTitle: '外观',
+        lookHint: '主题、卡框与音效，解锁条件跟着成就走',
+        lookLocked: '未解锁',
+        soundTitle: '音效',
+        soundHint: '解锁、升级、悬停的提示音；28 个音色包靠成就解锁，试听不消耗什么',
+        soundOn: '音效已开',
+        soundOff: '音效已关',
+        soundVolume: '音量',
+        frameTitle: '成就卡框',
+        frameHint: '解锁对应成就后自动挂到那张卡上；也可以挑一个套在所有卡上',
+        frameAuto: '通用卡框：不选就跟成就走',
         hudBarOpen: '点一下展开卡片',
         hudReset: '复位位置',
         dshAccount: 'DeepSeek 账号',
@@ -225,9 +230,6 @@ window.__ModuleLoader__.load({
         loggedInAs: '当前账号',
         unknownUser: '未知用户',
         emailFallback: '改用邮箱 + 密码（备用）',
-        sharedSecret: '共享密钥',
-        sharedSecretSet: '已设置，留空不修改',
-        sharedSecretHint: '免密登录的签名密钥，需与服务端 DSH_SHARED_SECRET 一致',
         working: '处理中…',
         today: '今日',
         toolKinds: '种工具',
@@ -305,7 +307,6 @@ window.__ModuleLoader__.load({
         achievements: 'Achievements',
         dashboard: 'Stats',
         leaderboard: 'Leaderboard',
-        noServer: 'No leaderboard server configured yet — set one under Account → Server',
         board_achievements: 'Achievements',
         board_points: 'Points',
         board_level: 'Level',
@@ -370,7 +371,6 @@ window.__ModuleLoader__.load({
         register: 'Sign up',
         logout: 'Log out',
       devices: 'Devices',
-      serverSettings: 'Server & secret',
       configured: 'configured',
       notConfigured: 'not configured',
       deviceTotal: 'Total',
@@ -397,9 +397,6 @@ window.__ModuleLoader__.load({
         achCount: 'Achievements',
         emptyBoard: 'No leaderboard data yet',
         loading: 'Loading…',
-        serverHint: 'The built-in leaderboard server is already configured; its address is never shown. Use the button below to point at your own.',
-        serverOverride: 'Use my own server',
-        serverOverrideHint: 'https://your-domain/codequest/api (leave blank for the default)',
         save: 'Save',
         hidden: 'Hidden',
         secret: '???',
@@ -436,9 +433,8 @@ window.__ModuleLoader__.load({
         filmUnlocked: 'unlocked',
         filmPlay: 'Play the unlock film',
         filmReplay: 'Replay the film',
-        filmSkip: 'Click outside to close',
-        filmClose: 'Close',
-        filmDetail: 'Details',
+        filmSkip: 'Click outside to skip to the end',
+        filmShare: 'Share',
         openPage: 'Open CodeQuest',
         updateTip: 'v{version} available',
         updateGo: 'Update',
@@ -474,6 +470,17 @@ window.__ModuleLoader__.load({
         hudFxFlow: 'Flow',
         hudFxColor: 'Iridescent',
         hudFxLine: 'Curve',
+        lookTitle: 'Look',
+        lookHint: 'Themes, card frames and sound — unlocked by achievements',
+        lookLocked: 'Locked',
+        soundTitle: 'Sound',
+        soundHint: 'Ticks for unlocks, level-ups and hovers; 28 packs unlocked by achievements, previewing is free',
+        soundOn: 'Sound on',
+        soundOff: 'Sound off',
+        soundVolume: 'Volume',
+        frameTitle: 'Card frames',
+        frameHint: 'Each frame sticks to the card that unlocks it; you can also pin one to every card',
+        frameAuto: 'Universal frame: pick one, or leave it to each achievement',
         hudBarOpen: 'Click to expand',
         hudReset: 'Reset position',
         dshAccount: 'DeepSeek account',
@@ -487,9 +494,6 @@ window.__ModuleLoader__.load({
         loggedInAs: 'Signed in as',
         unknownUser: 'Unknown user',
         emailFallback: 'Use email + password instead',
-        sharedSecret: 'Shared secret',
-        sharedSecretSet: 'Already set — leave blank to keep',
-        sharedSecretHint: 'Signing key for passwordless login; must match the server DSH_SHARED_SECRET',
         working: 'Working…',
         today: 'today',
         toolKinds: 'kinds',
@@ -649,6 +653,1127 @@ function levelArtUrl(level) {
         return JSON.parse(text);
       } catch {
         return { ok: false, error: `bad_response_${response.status}` };
+      }
+    }
+
+    /**
+     * 外观目录（主题 / 卡框 / 音效包）由 Host 随包下发，第一次用到时拉一次。
+     * 29 套主题来自原版 TokenMonitor；调色板直接写进 CSS 变量，版面仍走
+     * DSH 的别名变量，所以换主题不会把整个页面变成另一套布局。
+     */
+    const EMPTY_COSMETICS = { version: 0, themes: [], frames: [], sound: { packs: [], free: [], styles: {} } };
+    let cosmeticsCache = null;
+    let cosmeticsRequest = null;
+
+    function cosmeticsCatalog() {
+      if (cosmeticsCache) return Promise.resolve(cosmeticsCache);
+      if (!cosmeticsRequest) {
+        cosmeticsRequest = api('/cosmetics')
+          .then((body) => (body && Array.isArray(body.themes) ? body : EMPTY_COSMETICS))
+          .catch(() => EMPTY_COSMETICS)
+          .then((body) => {
+            cosmeticsCache = body;
+            cosmeticsRequest = null;
+            return body;
+          });
+      }
+      return cosmeticsRequest;
+    }
+
+    /** 主题只改这些变量：主色 + 底色 + 氛围图，字号与布局不动。 */
+    const THEME_VARS = {
+      accent: '--cqk-accent',
+      accent2: '--cqk-accent2',
+      accent3: '--cqk-accent3',
+      bg0: '--cqk-bg0',
+      bgMid: '--cqk-bgmid',
+      bgEnd: '--cqk-bgend',
+      text: '--cqk-text',
+      textDim: '--cqk-textdim',
+      borderStrong: '--cqk-border-strong',
+      accentSoft: '--cqk-accent-soft',
+    };
+
+    /** 把一套主题写到 <html> 上：变量给 CSS，data 属性给特效选择器。 */
+    function applyTheme(theme) {
+      const root = typeof document !== 'undefined' ? document.documentElement : null;
+      if (!root || !root.style) return null;
+      const vars = theme && theme.id !== 'default' ? (theme.vars || {}) : {};
+      for (const [key, name] of Object.entries(THEME_VARS)) {
+        if (vars[key]) root.style.setProperty(name, String(vars[key]));
+        else root.style.removeProperty(name);
+      }
+      if (theme && theme.id !== 'default' && theme.atmosphere) {
+        const file = String(theme.atmosphere).split('/').pop().split('?')[0];
+        root.style.setProperty('--cqk-atmo', `url("${apiBase()}/cosmetic/atmospheres/${file}")`);
+      } else {
+        root.style.removeProperty('--cqk-atmo');
+      }
+      root.setAttribute('data-cqk-theme', (theme && theme.id) || 'default');
+      root.setAttribute('data-cqk-mode', (theme && theme.mode) || 'dark');
+      // 皮肤自带的粒子特效（fx）；默认主题与没有 fx 的主题都清空。
+      appliedThemeFx = theme && theme.id !== 'default' && theme.fx && theme.fx.kind !== 'none' ? theme.fx : null;
+      return (theme && theme.id) || 'default';
+    }
+
+    /** 当前皮肤的特效（`{ kind, intensity }`）；没选皮肤时是 null。 */
+    function currentThemeFx() {
+      return appliedThemeFx;
+    }
+
+    let appliedTheme = null;
+    let appliedThemeFx = null;
+
+    /** /state 每轮都会到；只有主题真的换了才重写样式，轮询不抖。 */
+    function applyLook(prefs) {
+      const wanted = (prefs && prefs.theme) || 'default';
+      return cosmeticsCatalog().then((catalogue) => {
+        if (wanted === appliedTheme) return catalogue;
+        const theme =
+          catalogue.themes.find((entry) => entry.id === wanted) ||
+          catalogue.themes.find((entry) => entry.id === 'default') ||
+          null;
+        appliedTheme = wanted;
+        applyTheme(theme);
+        // 皮肤的粒子层挂在页面上，换主题后要让界面重画一次。
+        if (questStore.data) questStore.notify();
+        return catalogue;
+      });
+    }
+
+    /** 主题解锁规则：默认 / 指定成就 / 积分解锁 / 收集度。 */
+    function themeUnlocked(theme, data) {
+      const rule = (theme && theme.unlock) || { type: 'default' };
+      const achievements = (data && data.achievements) || [];
+      const unlocked = new Set(achievements.filter((item) => item && item.unlockedAt).map((item) => item.id));
+      if (rule.type === 'default') return true;
+      if (rule.type === 'achievement') {
+        const anyOf = rule.anyOf || [];
+        return anyOf.length === 0 || anyOf.some((id) => unlocked.has(id));
+      }
+      if (rule.type === 'title') {
+        const points = (data && data.progress && data.progress.points) || 0;
+        return points >= (Number(rule.minPoints) || 0);
+      }
+      if (rule.type === 'collection') {
+        const progress = (data && data.progress) || {};
+        const total = Number(progress.total) || achievements.length || 1;
+        return (Number(progress.unlocked) || unlocked.size) / total >= (Number(rule.ratio) || 1);
+      }
+      return false;
+    }
+
+    /* ===================================================================
+     * 原版 TokenMonitor 的 UI 合成器（sound/synth.ts 的编译产物，逐字搬来）。
+     * 28 个音效包都是纯 WebAudio 合成——没有音频文件，也不依赖第三方库。
+     * 入口是 synthesizeUiSound(packId, kind, { ctx, dest, gain, seed })：
+     * kind 取 preview / nav-hover / session-hover / achievement-hover。
+     * =================================================================== */
+function clamp01(n) {
+    return Math.max(0, Math.min(1, n));
+}
+function seeded(seed, salt) {
+    const s = ((seed ?? 0) * 17 + salt * 31 + 13) % 1000;
+    return s / 1000;
+}
+function semi(hz, s) {
+    return hz * Math.pow(2, s / 12);
+}
+function env(ctx, dest, peak, attack, decay, when) {
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), when + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + attack + decay);
+    g.connect(dest);
+    return g;
+}
+function tone(ctx, dest, o) {
+    const osc = ctx.createOscillator();
+    osc.type = o.type ?? "sine";
+    const f0 = Math.max(20, o.freq);
+    osc.frequency.setValueAtTime(f0, o.when);
+    if (o.end != null) {
+        osc.frequency.exponentialRampToValueAtTime(Math.max(20, o.end), o.when + (o.atk ?? 0.005) + (o.dec ?? 0.08) * 0.85);
+    }
+    const g = env(ctx, dest, o.peak, o.atk ?? 0.004, o.dec ?? 0.08, o.when);
+    if (o.lp != null) {
+        const f = ctx.createBiquadFilter();
+        f.type = "lowpass";
+        f.frequency.value = o.lp;
+        f.Q.value = o.q ?? 0.8;
+        osc.connect(f);
+        f.connect(g);
+    }
+    else {
+        osc.connect(g);
+    }
+    const stop = o.when + (o.atk ?? 0.004) + (o.dec ?? 0.08) + 0.03;
+    osc.start(o.when);
+    osc.stop(stop);
+}
+function noise(ctx, dest, peak, dur, when, kind = "white", freq = 2000) {
+    if (peak < 0.008)
+        return;
+    const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+        const t = i / len;
+        const fall = Math.pow(1 - t, kind === "crack" ? 3.2 : 1.6);
+        d[i] = (Math.random() * 2 - 1) * fall;
+    }
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const filt = ctx.createBiquadFilter();
+    filt.type = kind === "band" ? "bandpass" : "highpass";
+    filt.frequency.value = freq;
+    filt.Q.value = kind === "band" ? 6 : 0.7;
+    const g = env(ctx, dest, peak, 0.001, dur * 0.92, when);
+    src.connect(filt);
+    filt.connect(g);
+    src.start(when);
+    src.stop(when + dur + 0.01);
+}
+/** 短延迟回声（用二次 tone 模拟） */
+function echoTone(ctx, dest, freq, peak, when, delays, type = "sine") {
+    delays.forEach((delay, i) => {
+        tone(ctx, dest, {
+            freq: freq * (1 - i * 0.01),
+            type,
+            peak: peak * Math.pow(0.45, i + 1),
+            atk: 0.002,
+            dec: 0.12 + i * 0.04,
+            when: when + delay,
+        });
+    });
+}
+function peak(o, mul = 1) {
+    return clamp01(o.gain) * mul;
+}
+function t0(o) {
+    return o.when ?? o.ctx.currentTime;
+}
+function j(o, salt, amount = 0.04) {
+    return 1 + (seeded(o.seed, salt) - 0.5) * amount;
+}
+const MOTIFS = {
+    /* —— 免费常驻 —— */
+    studio: {
+        nav: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 1720 * j(o, 1), end: 1480, type: "sine", peak: peak(o, 0.36),
+                atk: 0.002, dec: 0.06, when, lp: 4200,
+            });
+        },
+        session: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 1980 * j(o, 2), end: 1600, type: "triangle", peak: peak(o, 0.42),
+                atk: 0.003, dec: 0.07, when, lp: 5000,
+            });
+            tone(o.ctx, o.dest, {
+                freq: 3960, type: "sine", peak: peak(o, 0.1), atk: 0.002, dec: 0.04, when,
+            });
+        },
+        ach: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 520, end: 880, type: "sine", peak: peak(o, 0.4),
+                atk: 0.015, dec: 0.16, when, lp: 3200,
+            });
+            tone(o.ctx, o.dest, {
+                freq: 780, end: 1240, type: "sine", peak: peak(o, 0.2),
+                atk: 0.02, dec: 0.12, when: when + 0.04,
+            });
+        },
+    },
+    tactical: {
+        nav: (o) => {
+            const when = t0(o);
+            noise(o.ctx, o.dest, peak(o, 0.22), 0.025, when, "band", 2400);
+            tone(o.ctx, o.dest, {
+                freq: 2200 * j(o, 1), end: 900, type: "triangle", peak: peak(o, 0.34),
+                atk: 0.001, dec: 0.05, when, lp: 3500,
+            });
+        },
+        session: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 180, end: 420, type: "sawtooth", peak: peak(o, 0.28),
+                atk: 0.008, dec: 0.07, when, lp: 1200, q: 2,
+            });
+            noise(o.ctx, o.dest, peak(o, 0.15), 0.04, when, "band", 1800);
+        },
+        ach: (o) => {
+            const when = t0(o);
+            // 能量刃嗡鸣
+            tone(o.ctx, o.dest, {
+                freq: 140, end: 380, type: "sawtooth", peak: peak(o, 0.45),
+                atk: 0.02, dec: 0.2, when, lp: 2200, q: 3,
+            });
+            noise(o.ctx, o.dest, peak(o, 0.2), 0.16, when, "white", 1400);
+        },
+    },
+    arcade: {
+        nav: (o) => {
+            const when = t0(o);
+            const f = 660 + Math.floor(seeded(o.seed, 1) * 4) * 55;
+            tone(o.ctx, o.dest, {
+                freq: f, end: f * 1.2, type: "square", peak: peak(o, 0.38),
+                atk: 0.001, dec: 0.05, when, lp: 2800,
+            });
+        },
+        session: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 880, end: 440, type: "square", peak: peak(o, 0.4),
+                atk: 0.002, dec: 0.07, when, lp: 2400,
+            });
+        },
+        ach: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 1600, end: 120, type: "sawtooth", peak: peak(o, 0.42),
+                atk: 0.003, dec: 0.14, when, lp: 4500,
+            });
+        },
+    },
+    /* Token银行家 → 金库落币 */
+    vault: {
+        nav: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 780 * j(o, 1), type: "triangle", peak: peak(o, 0.32),
+                atk: 0.001, dec: 0.04, when, lp: 2000,
+            });
+            noise(o.ctx, o.dest, peak(o, 0.12), 0.02, when, "band", 3200);
+        },
+        session: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 520, end: 260, type: "triangle", peak: peak(o, 0.36),
+                atk: 0.002, dec: 0.06, when, lp: 1600,
+            });
+        },
+        ach: (o) => {
+            const when = t0(o);
+            [980, 1320, 1760].forEach((f, i) => {
+                tone(o.ctx, o.dest, {
+                    freq: f, type: "triangle", peak: peak(o, 0.38 - i * 0.08),
+                    atk: 0.001, dec: 0.1, when: when + i * 0.055,
+                });
+                noise(o.ctx, o.dest, peak(o, 0.1), 0.025, when + i * 0.055, "band", 4000);
+            });
+        },
+    },
+    /* 火力全开 → 连击音阶 */
+    combo: {
+        nav: (o) => {
+            const when = t0(o);
+            const step = Math.floor(seeded(o.seed, 1) * 5);
+            tone(o.ctx, o.dest, {
+                freq: semi(520, step), type: "square", peak: peak(o, 0.34),
+                atk: 0.001, dec: 0.045, when, lp: 2600,
+            });
+        },
+        session: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 620, end: semi(620, 3), type: "square", peak: peak(o, 0.4),
+                atk: 0.002, dec: 0.06, when, lp: 3000,
+            });
+        },
+        ach: (o) => {
+            const when = t0(o);
+            [0, 2, 4, 7, 12].forEach((s, i) => {
+                tone(o.ctx, o.dest, {
+                    freq: semi(480, s), type: i % 2 ? "triangle" : "square",
+                    peak: peak(o, 0.4 - i * 0.04), atk: 0.002, dec: 0.06,
+                    when: when + i * 0.048, lp: 3200,
+                });
+            });
+        },
+    },
+    /* PUA大师 → 命令回声（先响后叠一层更软的跟读） */
+    echo: {
+        nav: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 1100 * j(o, 1), type: "sine", peak: peak(o, 0.3),
+                atk: 0.003, dec: 0.05, when,
+            });
+            echoTone(o.ctx, o.dest, 1100, peak(o, 0.3), when, [0.08]);
+        },
+        session: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 740, type: "sine", peak: peak(o, 0.36), atk: 0.004, dec: 0.07, when,
+            });
+            echoTone(o.ctx, o.dest, 740, peak(o, 0.36), when, [0.09, 0.18]);
+        },
+        ach: (o) => {
+            const when = t0(o);
+            // 硬命令 ding + 柔声跟读
+            tone(o.ctx, o.dest, {
+                freq: 880, type: "triangle", peak: peak(o, 0.42), atk: 0.002, dec: 0.08, when,
+            });
+            tone(o.ctx, o.dest, {
+                freq: 660, type: "sine", peak: peak(o, 0.28), atk: 0.02, dec: 0.18, when: when + 0.1,
+            });
+            echoTone(o.ctx, o.dest, 660, peak(o, 0.28), when + 0.1, [0.12, 0.24]);
+        },
+    },
+    /* 闪电战 → 静电噼啪 */
+    static: {
+        nav: (o) => {
+            const when = t0(o);
+            noise(o.ctx, o.dest, peak(o, 0.4), 0.03, when, "crack", 3500);
+            tone(o.ctx, o.dest, {
+                freq: 2800 * j(o, 1), end: 900, type: "sawtooth", peak: peak(o, 0.22),
+                atk: 0.001, dec: 0.04, when, lp: 5000,
+            });
+        },
+        session: (o) => {
+            const when = t0(o);
+            noise(o.ctx, o.dest, peak(o, 0.35), 0.04, when, "crack", 2800);
+            noise(o.ctx, o.dest, peak(o, 0.2), 0.025, when + 0.03, "band", 4200);
+        },
+        ach: (o) => {
+            const when = t0(o);
+            noise(o.ctx, o.dest, peak(o, 0.5), 0.06, when, "crack", 4000);
+            tone(o.ctx, o.dest, {
+                freq: 2200, end: 180, type: "sawtooth", peak: peak(o, 0.4),
+                atk: 0.002, dec: 0.16, when, lp: 6000,
+            });
+            noise(o.ctx, o.dest, peak(o, 0.25), 0.08, when + 0.05, "white", 2000);
+        },
+    },
+    /* 周末补丁侠 → 木鱼 / 轻松敲击 */
+    weekend: {
+        nav: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 420 * j(o, 1), end: 280, type: "triangle", peak: peak(o, 0.38),
+                atk: 0.001, dec: 0.07, when, lp: 1400,
+            });
+            noise(o.ctx, o.dest, peak(o, 0.15), 0.03, when, "band", 800);
+        },
+        session: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 360, end: 220, type: "triangle", peak: peak(o, 0.4),
+                atk: 0.001, dec: 0.09, when, lp: 1200,
+            });
+        },
+        ach: (o) => {
+            const when = t0(o);
+            [1, 0.85, 1.1].forEach((r, i) => {
+                tone(o.ctx, o.dest, {
+                    freq: 380 * r, end: 240 * r, type: "triangle", peak: peak(o, 0.36),
+                    atk: 0.001, dec: 0.1, when: when + i * 0.1, lp: 1300,
+                });
+            });
+        },
+    },
+    /* AI崇拜者 → 供奉铃 */
+    offering: {
+        nav: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 1240 * j(o, 1), type: "sine", peak: peak(o, 0.3),
+                atk: 0.002, dec: 0.1, when,
+            });
+            tone(o.ctx, o.dest, {
+                freq: 2480, type: "sine", peak: peak(o, 0.12), atk: 0.002, dec: 0.06, when,
+            });
+        },
+        session: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 980, type: "sine", peak: peak(o, 0.34), atk: 0.003, dec: 0.12, when,
+            });
+            tone(o.ctx, o.dest, {
+                freq: 1470, type: "sine", peak: peak(o, 0.15), atk: 0.003, dec: 0.1, when,
+            });
+        },
+        ach: (o) => {
+            const when = t0(o);
+            // 法器长鸣
+            tone(o.ctx, o.dest, {
+                freq: 660, type: "sine", peak: peak(o, 0.42), atk: 0.01, dec: 0.4, when,
+            });
+            tone(o.ctx, o.dest, {
+                freq: 990, type: "sine", peak: peak(o, 0.22), atk: 0.01, dec: 0.32, when,
+            });
+            tone(o.ctx, o.dest, {
+                freq: 1980, type: "sine", peak: peak(o, 0.1), atk: 0.008, dec: 0.2, when,
+            });
+        },
+    },
+    /* 提示词大师 → 符文拨弦 */
+    rune: {
+        nav: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 560 * j(o, 1), end: 540, type: "triangle", peak: peak(o, 0.34),
+                atk: 0.002, dec: 0.1, when, lp: 2800,
+            });
+        },
+        session: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 420, type: "triangle", peak: peak(o, 0.36), atk: 0.002, dec: 0.08, when, lp: 2400,
+            });
+            tone(o.ctx, o.dest, {
+                freq: semi(420, 5), type: "sine", peak: peak(o, 0.2), atk: 0.003, dec: 0.1, when: when + 0.04,
+            });
+        },
+        ach: (o) => {
+            const when = t0(o);
+            [0, 5, 7, 12].forEach((s, i) => {
+                tone(o.ctx, o.dest, {
+                    freq: semi(392, s), type: "triangle", peak: peak(o, 0.38 - i * 0.05),
+                    atk: 0.002, dec: 0.14, when: when + i * 0.07, lp: 3000,
+                });
+            });
+        },
+    },
+    /* AI觉醒 → 气声低语 + 不安上升 */
+    whisper: {
+        nav: (o) => {
+            const when = t0(o);
+            noise(o.ctx, o.dest, peak(o, 0.28), 0.06, when, "band", 1200);
+            tone(o.ctx, o.dest, {
+                freq: 180 * j(o, 1), type: "sine", peak: peak(o, 0.18),
+                atk: 0.02, dec: 0.08, when, lp: 600,
+            });
+        },
+        session: (o) => {
+            const when = t0(o);
+            noise(o.ctx, o.dest, peak(o, 0.32), 0.08, when, "band", 900);
+            tone(o.ctx, o.dest, {
+                freq: 140, end: 220, type: "sine", peak: peak(o, 0.22),
+                atk: 0.03, dec: 0.1, when, lp: 500,
+            });
+        },
+        ach: (o) => {
+            const when = t0(o);
+            noise(o.ctx, o.dest, peak(o, 0.35), 0.2, when, "white", 700);
+            tone(o.ctx, o.dest, {
+                freq: 90, end: 280, type: "sine", peak: peak(o, 0.4),
+                atk: 0.05, dec: 0.28, when, lp: 800,
+            });
+            tone(o.ctx, o.dest, {
+                freq: 280, end: 560, type: "triangle", peak: peak(o, 0.2),
+                atk: 0.08, dec: 0.2, when: when + 0.08, lp: 1200,
+            });
+        },
+    },
+    /* 日清一百问 → 答题叮咚 */
+    qa: {
+        nav: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 1046 * j(o, 1), type: "square", peak: peak(o, 0.3),
+                atk: 0.001, dec: 0.04, when, lp: 3000,
+            });
+        },
+        session: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 784, type: "square", peak: peak(o, 0.34), atk: 0.001, dec: 0.05, when, lp: 2800,
+            });
+            tone(o.ctx, o.dest, {
+                freq: 1174, type: "square", peak: peak(o, 0.28), atk: 0.001, dec: 0.05, when: when + 0.06, lp: 3200,
+            });
+        },
+        ach: (o) => {
+            const when = t0(o);
+            // 正确答铃
+            tone(o.ctx, o.dest, {
+                freq: 880, type: "sine", peak: peak(o, 0.4), atk: 0.002, dec: 0.1, when,
+            });
+            tone(o.ctx, o.dest, {
+                freq: 1318, type: "sine", peak: peak(o, 0.36), atk: 0.002, dec: 0.14, when: when + 0.09,
+            });
+        },
+    },
+    /* 彩虹屁锦标赛 → 闪亮大调琶音 */
+    rainbow: {
+        nav: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: semi(523, Math.floor(seeded(o.seed, 1) * 7)), type: "sine",
+                peak: peak(o, 0.32), atk: 0.003, dec: 0.06, when,
+            });
+        },
+        session: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 659, type: "triangle", peak: peak(o, 0.34), atk: 0.003, dec: 0.06, when,
+            });
+            tone(o.ctx, o.dest, {
+                freq: 784, type: "sine", peak: peak(o, 0.22), atk: 0.003, dec: 0.07, when: when + 0.04,
+            });
+        },
+        ach: (o) => {
+            const when = t0(o);
+            [0, 4, 7, 11, 12, 16].forEach((s, i) => {
+                tone(o.ctx, o.dest, {
+                    freq: semi(523.25, s), type: "sine", peak: peak(o, 0.36 - i * 0.03),
+                    atk: 0.004, dec: 0.1, when: when + i * 0.045,
+                });
+            });
+        },
+    },
+    /* 无限月读 → 事件视界低频塌缩 */
+    horizon: {
+        nav: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 70 * j(o, 1), end: 45, type: "sine", peak: peak(o, 0.4),
+                atk: 0.01, dec: 0.1, when, lp: 200,
+            });
+        },
+        session: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 55, end: 35, type: "sawtooth", peak: peak(o, 0.36),
+                atk: 0.015, dec: 0.12, when, lp: 180, q: 2,
+            });
+            noise(o.ctx, o.dest, peak(o, 0.12), 0.1, when, "band", 400);
+        },
+        ach: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 200, end: 40, type: "sawtooth", peak: peak(o, 0.48),
+                atk: 0.03, dec: 0.35, when, lp: 500, q: 4,
+            });
+            noise(o.ctx, o.dest, peak(o, 0.3), 0.3, when, "white", 300);
+            tone(o.ctx, o.dest, {
+                freq: 80, end: 28, type: "sine", peak: peak(o, 0.35),
+                atk: 0.05, dec: 0.4, when: when + 0.05, lp: 120,
+            });
+        },
+    },
+    /* 两亿日更 → 王座沉鼓 */
+    throne: {
+        nav: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 90 * j(o, 1), end: 55, type: "sine", peak: peak(o, 0.42),
+                atk: 0.002, dec: 0.08, when,
+            });
+            noise(o.ctx, o.dest, peak(o, 0.18), 0.04, when, "band", 300);
+        },
+        session: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 110, end: 60, type: "triangle", peak: peak(o, 0.4),
+                atk: 0.003, dec: 0.1, when,
+            });
+        },
+        ach: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 140, end: 50, type: "sine", peak: peak(o, 0.5),
+                atk: 0.002, dec: 0.16, when,
+            });
+            noise(o.ctx, o.dest, peak(o, 0.3), 0.08, when, "band", 250);
+            tone(o.ctx, o.dest, {
+                freq: 220, type: "triangle", peak: peak(o, 0.28),
+                atk: 0.01, dec: 0.2, when: when + 0.08,
+            });
+        },
+    },
+    /* Token黑洞 → 吸积嗡鸣 */
+    collapse: {
+        nav: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 60 * j(o, 1), end: 40, type: "sawtooth", peak: peak(o, 0.34),
+                atk: 0.02, dec: 0.1, when, lp: 150, q: 5,
+            });
+        },
+        session: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 100, end: 35, type: "sawtooth", peak: peak(o, 0.38),
+                atk: 0.02, dec: 0.12, when, lp: 200, q: 6,
+            });
+            noise(o.ctx, o.dest, peak(o, 0.2), 0.12, when, "band", 500);
+        },
+        ach: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 320, end: 28, type: "sawtooth", peak: peak(o, 0.5),
+                atk: 0.04, dec: 0.4, when, lp: 600, q: 8,
+            });
+            noise(o.ctx, o.dest, peak(o, 0.4), 0.35, when, "white", 250);
+        },
+    },
+    /* 万次对话 → 纪念钟 */
+    monument: {
+        nav: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 440 * j(o, 1), type: "sine", peak: peak(o, 0.3),
+                atk: 0.004, dec: 0.12, when,
+            });
+        },
+        session: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 330, type: "sine", peak: peak(o, 0.34), atk: 0.005, dec: 0.14, when,
+            });
+            tone(o.ctx, o.dest, {
+                freq: 660, type: "sine", peak: peak(o, 0.12), atk: 0.004, dec: 0.1, when,
+            });
+        },
+        ach: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 220, type: "sine", peak: peak(o, 0.45), atk: 0.01, dec: 0.5, when,
+            });
+            tone(o.ctx, o.dest, {
+                freq: 440, type: "sine", peak: peak(o, 0.22), atk: 0.01, dec: 0.4, when,
+            });
+            tone(o.ctx, o.dest, {
+                freq: 554, type: "sine", peak: peak(o, 0.12), atk: 0.01, dec: 0.3, when,
+            });
+            echoTone(o.ctx, o.dest, 220, peak(o, 0.3), when, [0.25, 0.5]);
+        },
+    },
+    /* 年度订阅灵魂 → 温暖弦乐 */
+    anniversary: {
+        nav: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 523 * j(o, 1), type: "sine", peak: peak(o, 0.28),
+                atk: 0.02, dec: 0.1, when, lp: 2000,
+            });
+        },
+        session: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 392, type: "sine", peak: peak(o, 0.3), atk: 0.025, dec: 0.12, when,
+            });
+            tone(o.ctx, o.dest, {
+                freq: 494, type: "sine", peak: peak(o, 0.18), atk: 0.025, dec: 0.12, when,
+            });
+        },
+        ach: (o) => {
+            const when = t0(o);
+            [261.6, 329.6, 392, 523.3].forEach((f, i) => {
+                tone(o.ctx, o.dest, {
+                    freq: f, type: "sine", peak: peak(o, 0.32),
+                    atk: 0.04, dec: 0.35, when: when + i * 0.04, lp: 2400,
+                });
+            });
+        },
+    },
+    /* 死亡循环 → 推石摩擦 */
+    rock: {
+        nav: (o) => {
+            const when = t0(o);
+            noise(o.ctx, o.dest, peak(o, 0.35), 0.05, when, "band", 1600);
+            tone(o.ctx, o.dest, {
+                freq: 140 * j(o, 1), end: 90, type: "sawtooth", peak: peak(o, 0.2),
+                atk: 0.01, dec: 0.06, when, lp: 800,
+            });
+        },
+        session: (o) => {
+            const when = t0(o);
+            noise(o.ctx, o.dest, peak(o, 0.4), 0.07, when, "band", 1200);
+            noise(o.ctx, o.dest, peak(o, 0.2), 0.05, when + 0.04, "crack", 900);
+        },
+        ach: (o) => {
+            const when = t0(o);
+            // 推上去…又滚下来
+            noise(o.ctx, o.dest, peak(o, 0.4), 0.15, when, "band", 1000);
+            tone(o.ctx, o.dest, {
+                freq: 120, end: 280, type: "sawtooth", peak: peak(o, 0.35),
+                atk: 0.04, dec: 0.18, when, lp: 900,
+            });
+            tone(o.ctx, o.dest, {
+                freq: 280, end: 80, type: "sawtooth", peak: peak(o, 0.4),
+                atk: 0.02, dec: 0.22, when: when + 0.2, lp: 700,
+            });
+            noise(o.ctx, o.dest, peak(o, 0.35), 0.18, when + 0.2, "crack", 800);
+        },
+    },
+    /* 生产勇士 → 部署警灯 */
+    alert: {
+        nav: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 1400 * j(o, 1), type: "square", peak: peak(o, 0.32),
+                atk: 0.001, dec: 0.04, when, lp: 4000,
+            });
+        },
+        session: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 1200, end: 1600, type: "square", peak: peak(o, 0.34),
+                atk: 0.002, dec: 0.05, when, lp: 4200,
+            });
+        },
+        ach: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 880, end: 1320, type: "square", peak: peak(o, 0.4),
+                atk: 0.01, dec: 0.1, when, lp: 3500,
+            });
+            tone(o.ctx, o.dest, {
+                freq: 1320, end: 880, type: "square", peak: peak(o, 0.38),
+                atk: 0.01, dec: 0.1, when: when + 0.12, lp: 3500,
+            });
+            noise(o.ctx, o.dest, peak(o, 0.15), 0.05, when + 0.22, "band", 2000);
+        },
+    },
+    /* 表演艺术家 → 稀拉拉掌 */
+    claps: {
+        nav: (o) => {
+            const when = t0(o);
+            noise(o.ctx, o.dest, peak(o, 0.4), 0.025, when, "crack", 2500);
+        },
+        session: (o) => {
+            const when = t0(o);
+            noise(o.ctx, o.dest, peak(o, 0.36), 0.03, when, "crack", 2200);
+            noise(o.ctx, o.dest, peak(o, 0.2), 0.025, when + 0.05, "band", 1800);
+        },
+        ach: (o) => {
+            const when = t0(o);
+            // 尴尬的三下掌
+            [0, 0.12, 0.28].forEach((d, i) => {
+                noise(o.ctx, o.dest, peak(o, 0.45 - i * 0.08), 0.04, when + d, "crack", 2000 + i * 200);
+            });
+        },
+    },
+    /* 模型收藏家 → 抽卡闪光 */
+    gacha: {
+        nav: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 1200 * j(o, 1), type: "sine", peak: peak(o, 0.28),
+                atk: 0.002, dec: 0.05, when,
+            });
+            tone(o.ctx, o.dest, {
+                freq: 2400, type: "sine", peak: peak(o, 0.1), atk: 0.002, dec: 0.03, when,
+            });
+        },
+        session: (o) => {
+            const when = t0(o);
+            [0, 4, 7].forEach((s, i) => {
+                tone(o.ctx, o.dest, {
+                    freq: semi(880, s), type: "sine", peak: peak(o, 0.22),
+                    atk: 0.002, dec: 0.05, when: when + i * 0.03,
+                });
+            });
+        },
+        ach: (o) => {
+            const when = t0(o);
+            // 转轮…亮金
+            noise(o.ctx, o.dest, peak(o, 0.2), 0.12, when, "band", 3000);
+            [0, 4, 7, 12, 16, 19, 24].forEach((s, i) => {
+                tone(o.ctx, o.dest, {
+                    freq: semi(660, s), type: "sine", peak: peak(o, 0.2 + (i > 4 ? 0.15 : 0)),
+                    atk: 0.003, dec: 0.08 + (i > 4 ? 0.12 : 0), when: when + i * 0.04,
+                });
+            });
+        },
+    },
+    /* 小丑竟是我自己 → 滑稽滑音 */
+    clown: {
+        nav: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 400 * j(o, 1), end: 520, type: "sawtooth", peak: peak(o, 0.32),
+                atk: 0.01, dec: 0.07, when, lp: 1800,
+            });
+        },
+        session: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 500, end: 280, type: "square", peak: peak(o, 0.34),
+                atk: 0.01, dec: 0.09, when, lp: 1600,
+            });
+        },
+        ach: (o) => {
+            const when = t0(o);
+            // wah-wah 自嘲
+            tone(o.ctx, o.dest, {
+                freq: 350, end: 700, type: "sawtooth", peak: peak(o, 0.4),
+                atk: 0.03, dec: 0.15, when, lp: 1400, q: 4,
+            });
+            tone(o.ctx, o.dest, {
+                freq: 700, end: 180, type: "square", peak: peak(o, 0.38),
+                atk: 0.02, dec: 0.2, when: when + 0.12, lp: 1200,
+            });
+            noise(o.ctx, o.dest, peak(o, 0.15), 0.08, when + 0.28, "band", 900);
+        },
+    },
+    /* 对空气说话 → 洞穴回声谷 */
+    valley: {
+        nav: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 620 * j(o, 1), type: "sine", peak: peak(o, 0.26),
+                atk: 0.008, dec: 0.1, when, lp: 1600,
+            });
+            echoTone(o.ctx, o.dest, 620, peak(o, 0.26), when, [0.12, 0.24, 0.38]);
+        },
+        session: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 480, type: "sine", peak: peak(o, 0.3), atk: 0.01, dec: 0.12, when,
+            });
+            echoTone(o.ctx, o.dest, 480, peak(o, 0.3), when, [0.14, 0.3]);
+        },
+        ach: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 240, type: "sine", peak: peak(o, 0.38), atk: 0.02, dec: 0.25, when, lp: 900,
+            });
+            echoTone(o.ctx, o.dest, 240, peak(o, 0.38), when, [0.18, 0.36, 0.55, 0.75]);
+            noise(o.ctx, o.dest, peak(o, 0.12), 0.4, when, "band", 500);
+        },
+    },
+    /* 单核帝国 → 军号 */
+    empire: {
+        nav: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 349 * j(o, 1), type: "sawtooth", peak: peak(o, 0.3),
+                atk: 0.008, dec: 0.07, when, lp: 1600,
+            });
+        },
+        session: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 392, type: "sawtooth", peak: peak(o, 0.32), atk: 0.01, dec: 0.08, when, lp: 1800,
+            });
+            tone(o.ctx, o.dest, {
+                freq: 494, type: "sawtooth", peak: peak(o, 0.2), atk: 0.01, dec: 0.08, when, lp: 1800,
+            });
+        },
+        ach: (o) => {
+            const when = t0(o);
+            // 小号五度开场
+            [[0, 0], [4, 0.06], [7, 0.12], [12, 0.2]].forEach(([s, d]) => {
+                tone(o.ctx, o.dest, {
+                    freq: semi(233, s), type: "sawtooth", peak: peak(o, 0.4),
+                    atk: 0.02, dec: 0.22, when: when + d, lp: 2000,
+                });
+            });
+        },
+    },
+    /* 情感操控大师 → 宫廷弦 / 操控感琶音 */
+    crown: {
+        nav: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 659 * j(o, 1), type: "sine", peak: peak(o, 0.28),
+                atk: 0.006, dec: 0.08, when,
+            });
+            tone(o.ctx, o.dest, {
+                freq: 988, type: "sine", peak: peak(o, 0.12), atk: 0.006, dec: 0.06, when,
+            });
+        },
+        session: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 523, type: "triangle", peak: peak(o, 0.3), atk: 0.008, dec: 0.09, when,
+            });
+            tone(o.ctx, o.dest, {
+                freq: 784, type: "sine", peak: peak(o, 0.16), atk: 0.008, dec: 0.1, when: when + 0.05,
+            });
+        },
+        ach: (o) => {
+            const when = t0(o);
+            // 小调→大调：操控后的「甜美」
+            [0, 3, 7, 10, 12].forEach((s, i) => {
+                tone(o.ctx, o.dest, {
+                    freq: semi(440, s), type: "sine", peak: peak(o, 0.34),
+                    atk: 0.01, dec: 0.14, when: when + i * 0.06,
+                });
+            });
+            tone(o.ctx, o.dest, {
+                freq: semi(440, 16), type: "triangle", peak: peak(o, 0.28),
+                atk: 0.02, dec: 0.22, when: when + 0.32,
+            });
+        },
+    },
+    /* 职场影帝 → 舞台聚光扫音 */
+    stage: {
+        nav: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 900 * j(o, 1), end: 1200, type: "triangle", peak: peak(o, 0.3),
+                atk: 0.01, dec: 0.07, when, lp: 3500,
+            });
+        },
+        session: (o) => {
+            const when = t0(o);
+            noise(o.ctx, o.dest, peak(o, 0.18), 0.06, when, "band", 2500);
+            tone(o.ctx, o.dest, {
+                freq: 700, end: 1400, type: "sawtooth", peak: peak(o, 0.28),
+                atk: 0.015, dec: 0.1, when, lp: 4000,
+            });
+        },
+        ach: (o) => {
+            const when = t0(o);
+            // 幕布拉开 + 聚光
+            noise(o.ctx, o.dest, peak(o, 0.25), 0.15, when, "band", 1800);
+            tone(o.ctx, o.dest, {
+                freq: 200, end: 1600, type: "sawtooth", peak: peak(o, 0.4),
+                atk: 0.04, dec: 0.25, when, lp: 4500,
+            });
+            tone(o.ctx, o.dest, {
+                freq: 880, type: "sine", peak: peak(o, 0.3),
+                atk: 0.02, dec: 0.2, when: when + 0.18,
+            });
+        },
+    },
+    /* AI驯兽宗师 → 法器宗师铃 */
+    master: {
+        nav: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 528 * j(o, 1), type: "sine", peak: peak(o, 0.3),
+                atk: 0.005, dec: 0.12, when,
+            });
+        },
+        session: (o) => {
+            const when = t0(o);
+            tone(o.ctx, o.dest, {
+                freq: 396, type: "sine", peak: peak(o, 0.32), atk: 0.008, dec: 0.14, when,
+            });
+            tone(o.ctx, o.dest, {
+                freq: 792, type: "sine", peak: peak(o, 0.14), atk: 0.008, dec: 0.12, when,
+            });
+        },
+        ach: (o) => {
+            const when = t0(o);
+            // 唱钵：基频 + 泛音长鸣
+            tone(o.ctx, o.dest, {
+                freq: 216, type: "sine", peak: peak(o, 0.45), atk: 0.03, dec: 0.55, when,
+            });
+            tone(o.ctx, o.dest, {
+                freq: 432, type: "sine", peak: peak(o, 0.28), atk: 0.04, dec: 0.5, when,
+            });
+            tone(o.ctx, o.dest, {
+                freq: 648, type: "sine", peak: peak(o, 0.16), atk: 0.05, dec: 0.4, when,
+            });
+            tone(o.ctx, o.dest, {
+                freq: 1080, type: "sine", peak: peak(o, 0.08), atk: 0.06, dec: 0.3, when,
+            });
+        },
+    },
+};
+function synthesizeUiSound(packId, kind, opts) {
+    if (kind === "preview") {
+        const when = opts.when ?? opts.ctx.currentTime;
+        synthesizeUiSound(packId, "nav-hover", { ...opts, when, seed: 1 });
+        synthesizeUiSound(packId, "session-hover", {
+            ...opts,
+            when: when + 0.18,
+            seed: 4,
+        });
+        synthesizeUiSound(packId, "achievement-hover", {
+            ...opts,
+            when: when + 0.4,
+            seed: 9,
+        });
+        return;
+    }
+    const motif = MOTIFS[packId] ?? MOTIFS.studio;
+    if (kind === "nav-hover") {
+        motif.nav({ ...opts, gain: opts.gain * 0.85 });
+        return;
+    }
+    if (kind === "session-hover") {
+        motif.session(opts);
+        return;
+    }
+    motif.ach(opts);
+}
+
+    /* ---- 音效引擎：音色包与音量来自 Host 的 prefs.sound，AudioContext 懒创建 ---- */
+    function soundPrefs() {
+      const prefs = currentPrefs().sound;
+      return {
+        enabled: prefs ? prefs.enabled !== false : true,
+        volume: prefs && typeof prefs.volume === 'number' ? Math.max(0, Math.min(1, prefs.volume)) : 0.35,
+        pack: (prefs && prefs.pack) || 'studio',
+      };
+    }
+
+    let soundCtx = null;
+    let soundMaster = null;
+    let soundAt = 0;
+
+    function ensureSoundCtx() {
+      if (typeof window === 'undefined' || soundCtx) return soundCtx;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try {
+        soundCtx = new AC();
+        soundMaster = soundCtx.createGain();
+        soundMaster.gain.value = 1;
+        soundMaster.connect(soundCtx.destination);
+      } catch {
+        soundCtx = null;
+        soundMaster = null;
+      }
+      return soundCtx;
+    }
+
+    /** 开关与音量只作用在总线上；合成器自己按 `gain` 缩放振幅。 */
+    function applySoundGain(ctx) {
+      if (!soundMaster || !ctx) return;
+      const prefs = soundPrefs();
+      const target = prefs.enabled ? 1 : 0;
+      try {
+        soundMaster.gain.setTargetAtTime(target, ctx.currentTime, 0.02);
+      } catch {
+        soundMaster.gain.value = target;
+      }
+    }
+
+    /** 浏览器要求先有用户手势，才允许 AudioContext 出声。 */
+    function unlockSound() {
+      const ctx = ensureSoundCtx();
+      if (!ctx) return;
+      if (ctx.state === 'suspended') void ctx.resume();
+      applySoundGain(ctx);
+    }
+
+    /**
+     * 播一个 UI 音效。`force` 给「解锁这种一定要响」的时刻（不受音量下限
+     * 和 48ms 节流限制），失败一律静音，绝不因为音频影响界面。
+     */
+    function playUiSound(kind, options) {
+      const prefs = soundPrefs();
+      const force = Boolean(options && options.force);
+      if (!force && (!prefs.enabled || prefs.volume <= 0.001)) return;
+      const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+      if (!force && kind !== 'preview' && now - soundAt < 48) return;
+      const ctx = ensureSoundCtx();
+      if (!ctx || !soundMaster) return;
+      soundAt = now;
+      if (ctx.state === 'suspended') void ctx.resume();
+      applySoundGain(ctx);
+      try {
+        synthesizeUiSound((options && options.pack) || prefs.pack, kind, {
+          ctx,
+          dest: soundMaster,
+          gain: force ? Math.max(prefs.volume, 0.25) : prefs.volume,
+          seed: options && options.seed,
+        });
+      } catch {
+        /* 合成失败就安静，界面照常 */
       }
     }
 
@@ -815,14 +1940,14 @@ function levelArtUrl(level) {
 .cq-page>.cq-root{flex:1;min-height:0}
 .cq-pagebar{display:flex;align-items:center;justify-content:flex-end;padding:10px 18px 0;flex:none}
 .cq-pageback{border:1px solid var(--dsw-alias-border-l2,#e3e6eb);background:color-mix(in srgb,var(--dsw-alias-bg-layer-1,#fff) 88%,transparent);border-radius:10px;padding:5px 12px;font:inherit;font-size:11.5px;color:var(--dsw-alias-label-secondary,#5b6472);cursor:pointer;transition:color .15s ease,border-color .15s ease}
-.cq-pageback:hover{color:var(--dsw-alias-label-primary,#1f2328);border-color:color-mix(in srgb,#4d6bfe 35%,var(--dsw-alias-border-l2,#e3e6eb))}
+.cq-pageback:hover{color:var(--dsw-alias-label-primary,#1f2328);border-color:color-mix(in srgb,var(--cqk-accent, #4d6bfe) 35%,var(--dsw-alias-border-l2,#e3e6eb))}
 .cq-headerbtn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:0;border-radius:8px;background:0 0;color:var(--dsw-alias-label-secondary,#5b6472);cursor:pointer;padding:0;flex:none}
 .cq-headerbtn:hover{background:var(--dsw-alias-interactive-bg-hover,#eef1f6);color:var(--dsw-alias-label-primary,#1f2328)}
 .cq-root{display:flex;flex-direction:column;gap:14px;height:100%;min-height:0;overflow:auto;padding:16px 18px 28px;color:var(--dsw-alias-label-primary,#1f2328);font-size:13px;line-height:1.5}
 .cq-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:4px 0 6px}
-.cq-avatar{position:relative;width:68px;height:68px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,#4d6bfe 32%,transparent),color-mix(in srgb,#a855f7 16%,transparent));box-shadow:inset 0 0 0 2px color-mix(in srgb,#4d6bfe 45%,transparent),0 6px 20px color-mix(in srgb,#4d6bfe 28%,transparent)}
+.cq-avatar{position:relative;width:68px;height:68px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--cqk-accent, #4d6bfe) 32%,transparent),color-mix(in srgb,#a855f7 16%,transparent));box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--cqk-accent, #4d6bfe) 45%,transparent),0 6px 20px color-mix(in srgb,var(--cqk-accent, #4d6bfe) 28%,transparent)}
 .cq-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
-.cq-avatar b{position:absolute;right:-3px;bottom:-3px;min-width:25px;height:25px;padding:0 5px;border-radius:999px;background:linear-gradient(135deg,#4d6bfe,#a855f7);color:#fff;font-size:11.5px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.28);z-index:1}
+.cq-avatar b{position:absolute;right:-3px;bottom:-3px;min-width:25px;height:25px;padding:0 5px;border-radius:999px;background:linear-gradient(135deg,var(--cqk-accent, #4d6bfe),#a855f7);color:#fff;font-size:11.5px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.28);z-index:1}
 .cq-avatar small{position:absolute;left:50%;transform:translateX(-50%);bottom:-18px;white-space:nowrap;font-size:9.5px;font-weight:700;letter-spacing:.02em;color:var(--dsw-alias-label-secondary,#5b6472)}
 .cq-badge small{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);background:var(--dsw-alias-bg-layer-1,#fff);color:var(--dsw-alias-label-secondary,#5b6472);border:1px solid var(--dsw-alias-border-l2,#e3e6eb);border-radius:999px;font-size:9px;padding:0 6px;line-height:14px;white-space:nowrap}
 .cq-headtext{min-width:0;flex:1}
@@ -830,11 +1955,11 @@ function levelArtUrl(level) {
 .cq-sub{color:var(--dsw-alias-label-secondary,#5b6472);font-size:11.5px}
 .cq-chip{border:1px solid var(--dsw-alias-border-l2,#e3e6eb);border-radius:999px;padding:1px 8px;font-size:10.5px;color:var(--dsw-alias-label-secondary,#5b6472);font-weight:600;white-space:nowrap}
 .cq-btn{border:1px solid var(--dsw-alias-border-l2,#e3e6eb);background:var(--dsw-alias-bg-layer-1,#fff);color:var(--dsw-alias-label-primary,#1f2328);border-radius:8px;padding:5px 12px;font:inherit;font-size:12px;cursor:pointer;transition:border-color .15s,background-color .15s}
-.cq-btn:hover{border-color:var(--dsw-alias-brand-primary,#4d6bfe)}
+.cq-btn:hover{border-color:var(--dsw-alias-brand-primary,var(--cqk-accent, #4d6bfe))}
 .cq-btn:disabled{opacity:.5;cursor:default}
-.cq-btn.primary{background:var(--dsw-alias-button-primary-fill,#4d6bfe);border-color:transparent;color:#fff;font-weight:600}
+.cq-btn.primary{background:var(--dsw-alias-button-primary-fill,var(--cqk-accent, #4d6bfe));border-color:transparent;color:#fff;font-weight:600}
 .cq-levelbar{height:7px;border-radius:999px;background:color-mix(in srgb,var(--dsw-alias-label-secondary,#5b6472) 18%,transparent);overflow:hidden;margin-top:6px;position:relative}
-.cq-levelbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#4d6bfe,#a855f7)}
+.cq-levelbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--cqk-accent, #4d6bfe),#a855f7)}
 /* 积分增加：旧进度先留一层虚影，再延迟把实条推上去。 */
 .cq-levelfill{position:relative;z-index:1;overflow:hidden}
 .cq-levelfill.growing{box-shadow:0 0 8px rgba(168,85,247,.55)}
@@ -855,7 +1980,7 @@ function levelArtUrl(level) {
 }
 .cq-tabs{display:flex;gap:4px;border-bottom:1px solid var(--dsw-alias-border-l2,#e3e6eb);padding-bottom:0}
 .cq-tab{border:0;background:none;font:inherit;font-size:12.5px;color:var(--dsw-alias-label-secondary,#5b6472);padding:7px 12px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
-.cq-tab.on{color:var(--dsw-alias-brand-primary,#4d6bfe);border-bottom-color:var(--dsw-alias-brand-primary,#4d6bfe);font-weight:650}
+.cq-tab.on{color:var(--dsw-alias-brand-primary,var(--cqk-accent, #4d6bfe));border-bottom-color:var(--dsw-alias-brand-primary,var(--cqk-accent, #4d6bfe));font-weight:650}
 .cq-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}
 .cq-stat{border:1px solid var(--dsw-alias-border-l2,#e3e6eb);background:var(--dsw-alias-bg-layer-1,#fff);border-radius:10px;padding:9px 11px}
 .cq-stat b{display:block;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
@@ -866,18 +1991,18 @@ function levelArtUrl(level) {
 .cq-recentlabel{flex:none;font-size:10.5px;font-weight:700;color:var(--dsw-alias-label-secondary,#5b6472);letter-spacing:.02em}
 .cq-recentrow{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
 .cq-recentchip{display:flex;align-items:center;gap:5px;border:1px solid var(--dsw-alias-border-l2,#e3e6eb);background:none;border-radius:999px;padding:2px 9px 2px 6px;font:inherit;font-size:11px;color:var(--dsw-alias-label-primary,#1f2328);cursor:pointer;white-space:nowrap}
-.cq-recentchip:hover{background:color-mix(in srgb,#4d6bfe 10%,transparent)}
+.cq-recentchip:hover{background:color-mix(in srgb,var(--cqk-accent, #4d6bfe) 10%,transparent)}
 .cq-filters{display:flex;gap:6px;flex-wrap:wrap}
 .cq-chips{display:flex;flex-wrap:wrap;gap:6px}
 .cq-fchip{border:1px solid var(--dsw-alias-border-l2,#e3e6eb);background:none;border-radius:999px;padding:2px 10px;font:inherit;font-size:11px;color:var(--dsw-alias-label-secondary,#5b6472);cursor:pointer}
-.cq-fchip.on{background:color-mix(in srgb,var(--dsw-alias-brand-primary,#4d6bfe) 12%,transparent);border-color:color-mix(in srgb,var(--dsw-alias-brand-primary,#4d6bfe) 45%,transparent);color:var(--dsw-alias-brand-primary,#4d6bfe)}
+.cq-fchip.on{background:color-mix(in srgb,var(--dsw-alias-brand-primary,var(--cqk-accent, #4d6bfe)) 12%,transparent);border-color:color-mix(in srgb,var(--dsw-alias-brand-primary,var(--cqk-accent, #4d6bfe)) 45%,transparent);color:var(--dsw-alias-brand-primary,var(--cqk-accent, #4d6bfe))}
 .cq-group{display:flex;flex-direction:column;gap:8px}
 .cq-grouphead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:2px 0 1px;border-bottom:1px dashed var(--dsw-alias-border-l2,#e3e6eb)}
 .cq-grouptitle{font-size:12.5px;font-weight:700}
-.cq-groupcount{font-size:10.5px;font-weight:700;color:var(--dsw-alias-brand-primary,#4d6bfe);font-variant-numeric:tabular-nums}
+.cq-groupcount{font-size:10.5px;font-weight:700;color:var(--dsw-alias-brand-primary,var(--cqk-accent, #4d6bfe));font-variant-numeric:tabular-nums}
 .cq-grouppts{font-size:10px;color:var(--dsw-alias-label-secondary,#5b6472);font-variant-numeric:tabular-nums}
 .cq-groupprog{flex:1;min-width:60px;height:4px;border-radius:999px;background:color-mix(in srgb,var(--dsw-alias-label-secondary,#5b6472) 16%,transparent);overflow:hidden;margin-left:auto}
-.cq-groupprog i{display:block;height:100%;background:linear-gradient(90deg,#4d6bfe,#a855f7)}
+.cq-groupprog i{display:block;height:100%;background:linear-gradient(90deg,var(--cqk-accent, #4d6bfe),#a855f7)}
 .cq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:9px}
 .cq-card{position:relative;border:1px solid var(--dsw-alias-border-l2,#e3e6eb);background:linear-gradient(158deg,color-mix(in srgb,var(--cq-r) 9%,var(--dsw-alias-bg-layer-1,#fff)),var(--dsw-alias-bg-layer-1,#fff) 62%);border-radius:12px;padding:10px 11px;display:flex;gap:10px;align-items:flex-start;min-height:78px;overflow:hidden}
 .cq-card.locked{opacity:.92;border-style:dashed}
@@ -905,7 +2030,7 @@ function levelArtUrl(level) {
 .cq-devmain{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:120px;flex:1}
 .cq-devname{font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px}
 .cq-devtag{font-size:9.5px;font-weight:700;line-height:15px;padding:0 6px;border-radius:999px;border:1px solid var(--dsw-alias-border-l2,#e3e6eb);color:var(--dsw-alias-label-secondary,#5b6472);white-space:nowrap}
-.cq-devtag.on{color:var(--dsw-alias-brand-primary,#4d6bfe);border-color:color-mix(in srgb,var(--dsw-alias-brand-primary,#4d6bfe) 45%,transparent)}
+.cq-devtag.on{color:var(--dsw-alias-brand-primary,var(--cqk-accent, #4d6bfe));border-color:color-mix(in srgb,var(--dsw-alias-brand-primary,var(--cqk-accent, #4d6bfe)) 45%,transparent)}
 .cq-devstats{font-size:11px;color:var(--dsw-alias-label-secondary,#5b6472);font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:auto}
 .cq-devwhen{font-size:10.5px;color:var(--dsw-alias-label-secondary,#5b6472);white-space:nowrap}
 .cq-card{cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.3,1),box-shadow .22s ease,border-color .22s ease}
@@ -925,22 +2050,23 @@ function levelArtUrl(level) {
 .cq-card.cq-locate::after{opacity:1;animation:cqShine 1s ease-out 2}
 .cq-overlay{position:fixed;right:16px;bottom:92px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none;max-width:min(320px,calc(100vw - 32px))}
 .cq-overlay>*{pointer-events:auto}
-.cq-hud{position:relative;display:flex;flex-direction:column;align-items:flex-end;transform-origin:100% 100%}
-/* 展开/收起都从右下角这个锚点缩放：卡片向上长，收起时往下缩回。 */
-.cq-hud.is-card{animation:cqHudCardIn .28s cubic-bezier(.2,.8,.2,1) both}
-.cq-hud.is-pill{animation:cqHudPillIn .24s cubic-bezier(.2,.8,.2,1) both}
-.cq-hud.cq-hud-leaving{animation:cqHudCardOut .18s ease-in both;pointer-events:none}
-.cq-hud.is-pill.cq-hud-leaving{animation:cqHudPillOut .18s ease-in both}
-@keyframes cqHudCardIn{0%{opacity:0;transform:translateY(12px) scale(.86)}100%{opacity:1;transform:none}}
-@keyframes cqHudCardOut{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(7px) scale(.86)}}
-@keyframes cqHudPillIn{0%{opacity:0;transform:translateY(7px) scale(.92)}100%{opacity:1;transform:none}}
+.cq-hud{position:relative;display:flex;flex-direction:column;align-items:flex-end}
+/* 展开/收起：标题先动，卡片高度跟着长/收；底部固定，看起来就是向上展开。 */
+.cq-hudbody{display:grid;grid-template-rows:1fr}
+.cq-hudbodyinner{min-height:0;overflow:hidden}
+.cq-hud.is-card .cq-hudbody{animation:cqHudRevealRows .38s cubic-bezier(.2,.8,.2,1) both}
+.cq-hud.cq-hud-leaving .cq-hudbody{animation:cqHudCollapseRows .3s cubic-bezier(.4,0,.2,1) both}
+@keyframes cqHudRevealRows{0%{grid-template-rows:0fr}100%{grid-template-rows:1fr}}
+@keyframes cqHudCollapseRows{0%{grid-template-rows:1fr}100%{grid-template-rows:0fr}}
+.cq-hud.cq-hud-leaving{pointer-events:none}
+.cq-hud.is-pill.cq-hud-leaving .cq-hudpill{animation:cqHudPillOut .18s ease-in both}
 @keyframes cqHudPillOut{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(6px) scale(.9)}}
 .cq-bar.cq-hud-leaving{animation:cqHudBarOut .18s ease-in both}
 @keyframes cqHudBarOut{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(8px)}}
 .cq-dash{display:flex;flex-direction:column;gap:12px}
 /* ── 日报：昨天的总结 + 近 30 天横滑对照 ── */
 .cq-daily{display:flex;flex-direction:column;gap:12px;width:100%;max-width:1040px;margin:0 auto}
-.cq-dailyhero{position:relative;overflow:hidden;border-radius:18px;padding:16px 18px 30px;color:#fff;background:linear-gradient(135deg,#4d6bfe,#7c5cff 48%,#a855f7);box-shadow:0 16px 38px rgba(77,107,254,.26)}
+.cq-dailyhero{position:relative;overflow:hidden;border-radius:18px;padding:16px 18px 30px;color:#fff;background:linear-gradient(135deg,var(--cqk-accent, #4d6bfe),#7c5cff 48%,#a855f7);box-shadow:0 16px 38px rgba(77,107,254,.26)}
 .cq-dailyspark{position:absolute;left:0;right:0;bottom:0;width:100%;height:58px;pointer-events:none;opacity:.9}
 .cq-dailyhero::before{content:'';position:absolute;right:-70px;top:-100px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.42),transparent 62%);animation:cqHeroGlow 7s ease-in-out infinite;pointer-events:none}
 .cq-dailyhero::after{content:'';position:absolute;left:-50px;bottom:-130px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 66%);pointer-events:none}
@@ -959,9 +2085,9 @@ function levelArtUrl(level) {
 @keyframes cqDailyIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .cq-dailyweek{display:flex;gap:6px;align-items:stretch;height:108px;margin-top:6px;overflow-x:auto;overflow-y:hidden;padding:0 10px 2px;scroll-snap-type:x proximity;scrollbar-width:thin;overscroll-behavior-x:contain;mask-image:linear-gradient(90deg,transparent 0,#000 6px,#000 calc(100% - 6px),transparent 100%)}
 .cq-dailycol{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;flex:0 0 46px;height:100%;min-height:0;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;border-radius:10px;transition:background .15s ease;scroll-snap-align:center}
-.cq-dailycol:hover{background:color-mix(in srgb,#4d6bfe 7%,transparent)}
-.cq-dailycol:focus-visible{outline:2px solid #4d6bfe;outline-offset:2px}
-.cq-dailybar{flex:1;width:100%;display:flex;align-items:flex-end;min-height:0;background:color-mix(in srgb,#4d6bfe 5%,transparent);border-radius:6px;overflow:hidden}
+.cq-dailycol:hover{background:color-mix(in srgb,var(--cqk-accent, #4d6bfe) 7%,transparent)}
+.cq-dailycol:focus-visible{outline:2px solid var(--cqk-accent, #4d6bfe);outline-offset:2px}
+.cq-dailybar{flex:1;width:100%;display:flex;align-items:flex-end;min-height:0;background:color-mix(in srgb,var(--cqk-accent, #4d6bfe) 5%,transparent);border-radius:6px;overflow:hidden}
 .cq-dailybar i{display:block;width:100%;min-height:3px;border-radius:5px 5px 2px 2px;transform-origin:bottom;background:linear-gradient(180deg,#7c8cff,#a78bfa);animation:cqBarGrow .5s cubic-bezier(.2,.8,.2,1) both}
 .cq-dailybar.zero i{background:rgba(120,130,150,.4)}
 .cq-dailycol.on .cq-dailybar i{background:linear-gradient(180deg,#a855f7,#6366f1);box-shadow:0 0 0 1px rgba(168,85,247,.35),0 6px 18px rgba(168,85,247,.32)}
@@ -974,7 +2100,7 @@ function levelArtUrl(level) {
 .cq-unlocklist{display:flex;flex-direction:column;gap:2px}
 .cq-unlockrow{display:flex;align-items:center;gap:9px;width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;padding:7px 6px;border-radius:9px;cursor:pointer;animation:cqDailyIn .3s ease-out both;transition:background .15s ease}
 .cq-unlockrow:hover{background:color-mix(in srgb,#a855f7 8%,transparent)}
-.cq-unlockrow img{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none;background:color-mix(in srgb,#4d6bfe 12%,transparent)}
+.cq-unlockrow img{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none;background:color-mix(in srgb,var(--cqk-accent, #4d6bfe) 12%,transparent)}
 .cq-unlockicon{width:28px;height:28px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;background:color-mix(in srgb,#a855f7 12%,transparent);font-size:15px}
 .cq-unlockrow b{font-size:12px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cq-unlockrow em{font-style:normal;color:#a855f7;font-weight:800;font-size:10.5px;font-variant-numeric:tabular-nums}
@@ -988,10 +2114,10 @@ function levelArtUrl(level) {
 @media (prefers-reduced-motion: reduce){.cq-dailycard,.cq-dailybar i,.cq-unlockrow,.cq-dailyhero::before{animation:none}}
 .cq-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media (min-width:880px){.cq-kpis{grid-template-columns:repeat(6,minmax(0,1fr))}}
-.cq-kpi{position:relative;overflow:hidden;border:1px solid var(--dsw-alias-border-l2,#e3e6eb);border-radius:14px;padding:11px 13px 10px;background:linear-gradient(150deg,color-mix(in srgb,var(--cq-k,#4d6bfe) 10%,var(--dsw-alias-bg-layer-1,#fff)),var(--dsw-alias-bg-layer-1,#fff) 62%)}
-.cq-kpi::after{content:'';position:absolute;right:-18px;top:-18px;width:52px;height:52px;border-radius:50%;background:color-mix(in srgb,var(--cq-k,#4d6bfe) 16%,transparent)}
+.cq-kpi{position:relative;overflow:hidden;border:1px solid var(--dsw-alias-border-l2,#e3e6eb);border-radius:14px;padding:11px 13px 10px;background:linear-gradient(150deg,color-mix(in srgb,var(--cq-k,var(--cqk-accent, #4d6bfe)) 10%,var(--dsw-alias-bg-layer-1,#fff)),var(--dsw-alias-bg-layer-1,#fff) 62%)}
+.cq-kpi::after{content:'';position:absolute;right:-18px;top:-18px;width:52px;height:52px;border-radius:50%;background:color-mix(in srgb,var(--cq-k,var(--cqk-accent, #4d6bfe)) 16%,transparent)}
 .cq-kpi-l{font-size:10.5px;font-weight:700;letter-spacing:.03em;color:var(--dsw-alias-label-secondary,#5b6472)}
-.cq-kpi-v{margin-top:3px;font-size:21px;font-weight:800;line-height:1.1;color:var(--cq-k,#4d6bfe);font-variant-numeric:tabular-nums}
+.cq-kpi-v{margin-top:3px;font-size:21px;font-weight:800;line-height:1.1;color:var(--cq-k,var(--cqk-accent, #4d6bfe));font-variant-numeric:tabular-nums}
 .cq-kpi-s{margin-top:3px;font-size:10.5px;color:var(--dsw-alias-label-secondary,#5b6472);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cq-panelhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:9px}
 .cq-panelhead h4{margin:0}
@@ -1008,11 +2134,11 @@ function levelArtUrl(level) {
 .cq-rn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cq-rn.mono{font-family:var(--ds-font-family-code,monospace);font-size:11px}
 .cq-rt{position:relative;height:6px;border-radius:999px;background:color-mix(in srgb,var(--dsw-alias-label-secondary,#5b6472) 12%,transparent);overflow:hidden}
-.cq-rt i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,#4d6bfe,#8b5cf6)}
+.cq-rt i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,var(--cqk-accent, #4d6bfe),#8b5cf6)}
 .cq-rv{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;font-size:11px}
 .cq-hourbars{display:grid;grid-template-columns:repeat(24,1fr);align-items:end;gap:3px;height:82px}
-.cq-hourbars i{display:block;border-radius:3px 3px 1px 1px;background:linear-gradient(180deg,color-mix(in srgb,#4d6bfe 72%,transparent),color-mix(in srgb,#8b5cf6 42%,transparent));min-height:4px}
-.cq-hourbars i.peak{background:linear-gradient(180deg,#a855f7,#4d6bfe)}
+.cq-hourbars i{display:block;border-radius:3px 3px 1px 1px;background:linear-gradient(180deg,color-mix(in srgb,var(--cqk-accent, #4d6bfe) 72%,transparent),color-mix(in srgb,#8b5cf6 42%,transparent));min-height:4px}
+.cq-hourbars i.peak{background:linear-gradient(180deg,#a855f7,var(--cqk-accent, #4d6bfe))}
 .cq-hourfoot{display:flex;justify-content:space-between;margin-top:5px;font-size:9.5px;color:var(--dsw-alias-label-secondary,#5b6472)}
 .cq-hourpeak{color:#a855f7;font-weight:700}
 .cq-stack{display:flex;height:10px;border-radius:999px;overflow:hidden;background:color-mix(in srgb,var(--dsw-alias-label-secondary,#5b6472) 10%,transparent)}
@@ -1025,12 +2151,12 @@ function levelArtUrl(level) {
 .cq-mini span{border:1px solid var(--dsw-alias-border-l2,#e3e6eb);border-radius:999px;padding:2px 9px;background:var(--dsw-alias-bg-layer-2,#f6f7f9)}
 .cq-signals{display:flex;flex-wrap:wrap;gap:6px}
 .cq-sig{position:relative;display:flex;align-items:center;gap:6px;border:1px solid var(--dsw-alias-border-l2,#e3e6eb);border-radius:999px;padding:3px 10px 3px 11px;font-size:11px;overflow:hidden;background:var(--dsw-alias-bg-layer-1,#fff)}
-.cq-sig::before{content:'';position:absolute;inset:0 auto 0 0;width:var(--w,10%);background:linear-gradient(90deg,color-mix(in srgb,#4d6bfe 16%,transparent),transparent)}
+.cq-sig::before{content:'';position:absolute;inset:0 auto 0 0;width:var(--w,10%);background:linear-gradient(90deg,color-mix(in srgb,var(--cqk-accent, #4d6bfe) 16%,transparent),transparent)}
 .cq-sig em{position:relative;font-style:normal;color:var(--dsw-alias-label-primary,#1f2328)}
-.cq-sig b{position:relative;font-variant-numeric:tabular-nums;color:#4d6bfe}
+.cq-sig b{position:relative;font-variant-numeric:tabular-nums;color:var(--cqk-accent, #4d6bfe)}
 .cq-secretcard{grid-column:span 1;border-style:dashed;background:color-mix(in srgb,var(--dsw-alias-label-secondary,#5b6472) 5%,transparent);color:var(--dsw-alias-label-secondary,#5b6472);cursor:pointer}
 .cq-secretcard .cq-icon{filter:none;opacity:.85}
-.cq-secretcard:hover{background:color-mix(in srgb,#4d6bfe 8%,transparent)}
+.cq-secretcard:hover{background:color-mix(in srgb,var(--cqk-accent, #4d6bfe) 8%,transparent)}
 .cq-card.secret{border-style:dashed;opacity:.72}
 .cq-card.secret .cq-cname{color:var(--dsw-alias-label-secondary,#5b6472);font-weight:600}
 .cq-card.secret .cq-icon{filter:grayscale(1);opacity:.75}
@@ -1047,7 +2173,7 @@ function levelArtUrl(level) {
 .cq-hudpill{display:flex;align-items:center;gap:2px;border:1px solid var(--dsw-alias-border-l2,#e3e6eb);background:color-mix(in srgb,var(--dsw-alias-bg-layer-1,#fff) 92%,transparent);backdrop-filter:blur(10px);border-radius:999px;padding:3px 4px 3px 5px;box-shadow:0 6px 20px rgba(20,26,40,.14)}
 .cq-hudpillmain{display:flex;align-items:center;gap:6px;border:0;background:none;font:inherit;font-size:11.5px;color:var(--dsw-alias-label-primary,#1f2328);cursor:pointer;padding:2px 3px}
 .cq-hudpillmain img{width:22px;height:22px;border-radius:50%;object-fit:cover}
-.cq-hudpillmain b{font-size:11.5px;font-weight:800;color:#4d6bfe}
+.cq-hudpillmain b{font-size:11.5px;font-weight:800;color:var(--cqk-accent, #4d6bfe)}
 .cq-hudpillmain span{font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-secondary,#5b6472)}
 /* 工作指示灯：收起成胶囊时也能看出它正在干活。 */
 .cq-hudlive{position:relative;display:inline-block;flex:none;width:7px;height:7px;border-radius:50%;
@@ -1063,7 +2189,7 @@ function levelArtUrl(level) {
 .cq-countup{font-variant-numeric:tabular-nums}
 .cq-hudnum.tick{animation:cqNumTick .55s ease-out}
 @keyframes cqNumTick{0%{color:#16a34a;transform:translateY(2px)}60%{color:#16a34a}100%{color:var(--dsw-alias-label-secondary,#5b6472);transform:none}}
-.cq-sparkdot{fill:#4d6bfe}
+.cq-sparkdot{fill:var(--cqk-accent, #4d6bfe)}
 .cq-sparkdot.on{animation:cqSparkDot 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes cqSparkDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(1.9)}}
 /* 桌面细条：贴住窗口底部、与页面同宽。用 #root 的 padding 让出 40px，
@@ -1077,8 +2203,8 @@ html.cq-has-bar #root{padding-bottom:var(--cq-bar-h,40px);box-sizing:border-box}
   font-size:11.5px;color:var(--dsw-alias-label-secondary,#5b6472)}
 .cq-bar.live{border-top-color:color-mix(in srgb,#22c55e 45%,var(--dsw-alias-border-l2,#e3e6eb))}
 .cq-barleft{display:flex;align-items:center;gap:7px;min-width:0;flex:none}
-.cq-barleft img{width:20px;height:20px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px color-mix(in srgb,#4d6bfe 35%,transparent)}
-.cq-barleft b{font-size:11.5px;font-weight:800;color:#4d6bfe;white-space:nowrap}
+.cq-barleft img{width:20px;height:20px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px color-mix(in srgb,var(--cqk-accent, #4d6bfe) 35%,transparent)}
+.cq-barleft b{font-size:11.5px;font-weight:800;color:var(--cqk-accent, #4d6bfe);white-space:nowrap}
 .cq-bartitle{font-size:11.5px;font-weight:650;color:var(--dsw-alias-label-primary,#1f2328);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:24vw}
 .cq-barmid{display:flex;align-items:center;gap:10px;flex:1;min-width:0;justify-content:flex-end}
 .cq-barnum{font-variant-numeric:tabular-nums;font-weight:700;color:var(--dsw-alias-label-primary,#1f2328);white-space:nowrap}
@@ -1087,7 +2213,7 @@ html.cq-has-bar #root{padding-bottom:var(--cq-bar-h,40px);box-sizing:border-box}
 .cq-barmeta{font-variant-numeric:tabular-nums;white-space:nowrap}
 .cq-hudlive.bar{width:8px;height:8px;margin:0}
 @media (prefers-reduced-motion: reduce){
-  .cq-hud,.cq-hud .cq-hudtitle,.cq-bar{animation:none!important}
+  .cq-hud,.cq-hudbody,.cq-hudpill,.cq-bar{animation:none!important}
   .cq-hudlive.on,.cq-hudlive.on::after,.cq-sparkdot.on,.cq-hudnum.tick{animation:none}
   .cq-spark-anim .cq-sparkline{animation:none;stroke-dashoffset:0}
   .cq-sparkcomet{display:none}
@@ -1101,7 +2227,7 @@ html.cq-has-bar #root{padding-bottom:var(--cq-bar-h,40px);box-sizing:border-box}
 .cq-hudcard{width:272px;border:1px solid var(--dsw-alias-border-l2,#e3e6eb);background:color-mix(in srgb,var(--dsw-alias-bg-layer-1,#fff) 94%,transparent);backdrop-filter:blur(12px);border-radius:14px;padding:11px 12px 10px;box-shadow:0 10px 30px rgba(20,26,40,.18)}
 /* 卡片动效：三个开关各自独立，全部只用 CSS，避免 HUD 每帧跑 JS。 */
 @property --cq-flow-angle{syntax:'<angle>';inherits:false;initial-value:0deg}
-.cq-hudcard.cq-fx-flow::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--cq-flow-angle,0deg),rgba(77,107,254,0) 0deg,#4d6bfe 70deg,#a855f7 140deg,#22d3ee 210deg,rgba(34,211,238,0) 290deg 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:cqFlowAngle 6.5s linear infinite;pointer-events:none}
+.cq-hudcard.cq-fx-flow::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--cq-flow-angle,0deg),rgba(77,107,254,0) 0deg,var(--cqk-accent, #4d6bfe) 70deg,#a855f7 140deg,#22d3ee 210deg,rgba(34,211,238,0) 290deg 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:cqFlowAngle 6.5s linear infinite;pointer-events:none}
 @keyframes cqFlowAngle{to{--cq-flow-angle:360deg}}
 .cq-hudcard.cq-fx-laserhover{overflow:hidden}
 .cq-hudcard.cq-fx-laserhover::after{content:'';position:absolute;top:-30%;bottom:-30%;left:-60%;width:26%;background:linear-gradient(90deg,rgba(56,189,248,0),rgba(56,189,248,.32) 42%,rgba(255,255,255,.38) 50%,rgba(217,70,239,.32) 58%,rgba(217,70,239,0));transform:skewX(-16deg);opacity:0;pointer-events:none;animation:none}
@@ -1114,20 +2240,16 @@ html.cq-has-bar #root{padding-bottom:var(--cq-bar-h,40px);box-sizing:border-box}
   .cq-hudcard.cq-fx-flow::before,.cq-hudcard.cq-fx-color{animation:none}
 }
 /* 新版本提示：卡片上方的小胶囊，点一下去插件市场更新。 */
-.cq-hudupd{display:flex;align-items:center;gap:7px;max-width:272px;margin-bottom:8px;padding:5px 6px 5px 10px;border:1px solid color-mix(in srgb,#4d6bfe 38%,transparent);border-radius:999px;background:color-mix(in srgb,var(--dsw-alias-bg-layer-1,#fff) 95%,transparent);backdrop-filter:blur(10px);box-shadow:0 8px 22px rgba(20,26,40,.16);font-size:11px;color:var(--dsw-alias-label-primary,#1f2328);animation:cqToastIn .22s ease-out}
+.cq-hudupd{display:flex;align-items:center;gap:7px;max-width:272px;margin-bottom:8px;padding:5px 6px 5px 10px;border:1px solid color-mix(in srgb,var(--cqk-accent, #4d6bfe) 38%,transparent);border-radius:999px;background:color-mix(in srgb,var(--dsw-alias-bg-layer-1,#fff) 95%,transparent);backdrop-filter:blur(10px);box-shadow:0 8px 22px rgba(20,26,40,.16);font-size:11px;color:var(--dsw-alias-label-primary,#1f2328);animation:cqToastIn .22s ease-out}
 .cq-hudupd span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cq-hudupdgo{border:0;border-radius:999px;background:#4d6bfe;color:#fff;font:inherit;font-size:10.5px;font-weight:700;padding:3px 8px;cursor:pointer;white-space:nowrap}
+.cq-hudupdgo{border:0;border-radius:999px;background:var(--cqk-accent, #4d6bfe);color:#fff;font:inherit;font-size:10.5px;font-weight:700;padding:3px 8px;cursor:pointer;white-space:nowrap}
 .cq-hudupdgo:hover{background:#3d5af0}
 .cq-hudupdx{border:0;background:none;color:var(--dsw-alias-label-secondary,#5b6472);font:inherit;font-size:11px;line-height:1;padding:2px 3px;cursor:pointer}
 .cq-hudupdx:hover{color:var(--dsw-alias-label-primary,#1f2328)}
-.cq-market-flash{outline:2px solid #4d6bfe;outline-offset:2px;border-radius:12px}
+.cq-market-flash{outline:2px solid var(--cqk-accent, #4d6bfe);outline-offset:2px;border-radius:12px}
 .cq-hudhead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.cq-hudhead img{width:30px;height:30px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px color-mix(in srgb,#4d6bfe 40%,transparent)}
+.cq-hudhead img{width:30px;height:30px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px color-mix(in srgb,var(--cqk-accent, #4d6bfe) 40%,transparent)}
 .cq-hudtitle{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cq-hud.is-card .cq-hudtitle{animation:cqHudTitleIn .3s cubic-bezier(.2,.8,.2,1) .03s both}
-.cq-hud.cq-hud-leaving .cq-hudtitle{animation:cqHudTitleOut .17s ease-in both}
-@keyframes cqHudTitleIn{0%{opacity:0;transform:translateY(7px)}100%{opacity:1;transform:none}}
-@keyframes cqHudTitleOut{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(6px)}}
 .cq-levelup-active{overflow:visible}
 .cq-hudsub{font-size:10.5px;color:var(--dsw-alias-label-secondary,#5b6472);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* 等级数字：旧数字向上滚出，新数字从下方带缩放落位；速度刻意放慢。 */
@@ -1155,7 +2277,7 @@ html.cq-has-bar #root{padding-bottom:var(--cq-bar-h,40px);box-sizing:border-box}
   background:radial-gradient(circle,color-mix(in srgb,#a855f7 42%,transparent),transparent 70%);filter:blur(20px)}
 .cq-levelupword{position:relative;font-size:12px;font-weight:900;letter-spacing:.32em;text-indent:.32em;color:#a855f7;text-shadow:0 0 14px rgba(168,85,247,.55)}
 .cq-levelupnum{position:relative;font-size:40px;line-height:1.05;font-weight:900;letter-spacing:-.02em;
-  background:linear-gradient(135deg,#4d6bfe,#a855f7 52%,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent;
+  background:linear-gradient(135deg,var(--cqk-accent, #4d6bfe),#a855f7 52%,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 4px 18px rgba(124,58,237,.35))}
 @keyframes cqLevelUp{0%{opacity:0;transform:translate(-50%,24px) scale(1.6);filter:blur(10px)}
   10%{opacity:1;transform:translate(-50%,0) scale(.92);filter:blur(0)}
@@ -1175,17 +2297,17 @@ html.cq-has-bar #root{padding-bottom:var(--cq-bar-h,40px);box-sizing:border-box}
 .cq-spark-anim .cq-sparkhalo{animation:cqSparkHalo 3.4s ease-in-out infinite}
 @keyframes cqSparkDraw{to{stroke-dashoffset:0}}
 .cq-toasts{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
-.cq-toast{display:flex;align-items:center;gap:9px;min-width:212px;max-width:280px;border:1px solid color-mix(in srgb,#4d6bfe 35%,transparent);background:color-mix(in srgb,var(--dsw-alias-bg-layer-1,#fff) 96%,transparent);backdrop-filter:blur(10px);border-radius:12px;padding:8px 11px;font:inherit;cursor:pointer;box-shadow:0 10px 26px rgba(20,26,40,.2);animation:cqToastIn .22s ease-out}
+.cq-toast{display:flex;align-items:center;gap:9px;min-width:212px;max-width:280px;border:1px solid color-mix(in srgb,var(--cqk-accent, #4d6bfe) 35%,transparent);background:color-mix(in srgb,var(--dsw-alias-bg-layer-1,#fff) 96%,transparent);backdrop-filter:blur(10px);border-radius:12px;padding:8px 11px;font:inherit;cursor:pointer;box-shadow:0 10px 26px rgba(20,26,40,.2);animation:cqToastIn .22s ease-out}
 @keyframes cqToastIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
 .cq-toasticon{width:36px;height:36px;flex:none;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 38%,rgba(77,107,254,.3),rgba(168,85,247,.12));font-size:17px}
 .cq-toasticon img{width:100%;height:100%;object-fit:cover}
-.cq-toasttitle{font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#4d6bfe}
+.cq-toasttitle{font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--cqk-accent, #4d6bfe)}
 .cq-toastname{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:650;color:var(--dsw-alias-label-primary,#1f2328)}
 .cq-toastname b{font-size:10.5px;color:#a855f7;font-variant-numeric:tabular-nums}
 .cq-dailydigest{border-color:color-mix(in srgb,#a855f7 38%,transparent)}
 .cq-dailydigest .cq-toasttitle{color:#a855f7}
 .cq-modal{position:fixed;inset:0;z-index:80;background:rgba(16,20,32,.42);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;padding:24px}
-.cq-modalbox{width:min(420px,100%);max-height:82vh;overflow:auto;border-radius:16px;border:1px solid color-mix(in srgb,var(--cq-r) 45%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--cq-r) 12%,var(--dsw-alias-bg-layer-1,#fff)),var(--dsw-alias-bg-layer-1,#fff) 55%);box-shadow:0 24px 60px rgba(12,16,28,.35);padding:16px 17px 18px}
+.cq-modalbox{position:relative;width:min(420px,100%);max-height:82vh;overflow:auto;border-radius:16px;border:1px solid color-mix(in srgb,var(--cq-r) 45%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--cq-r) 12%,var(--dsw-alias-bg-layer-1,#fff)),var(--dsw-alias-bg-layer-1,#fff) 55%);box-shadow:0 24px 60px rgba(12,16,28,.35);padding:16px 17px 18px}
 .cq-modalhead{display:flex;align-items:flex-start;gap:12px}
 .cq-modalart{width:76px;height:76px;flex:none;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--cq-r) 32%,transparent),color-mix(in srgb,var(--cq-r) 10%,transparent));box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--cq-r) 60%,transparent),0 6px 18px color-mix(in srgb,var(--cq-r) 26%,transparent);font-size:30px}
 .cq-modalart img{width:100%;height:100%;object-fit:cover}
@@ -1236,7 +2358,7 @@ html.cq-has-bar #root{padding-bottom:var(--cq-bar-h,40px);box-sizing:border-box}
 .cq-footstat b{color:var(--dsw-alias-label-primary,#1f2328)}
 .cq-share{margin-top:14px;display:flex;flex-direction:column;gap:0}
 .cq-sharebox{display:flex;gap:8px;align-items:center;width:100%}
-.cq-sharelink{font-size:11.5px;color:#4d6bfe;text-decoration:none;white-space:nowrap;padding:6px 2px}
+.cq-sharelink{font-size:11.5px;color:var(--cqk-accent, #4d6bfe);text-decoration:none;white-space:nowrap;padding:6px 2px}
 .cq-sharelink:hover{text-decoration:underline}
 /* --- 解锁短片 --- */
 .cq-newbadge{position:absolute;top:6px;right:6px;z-index:3;border:0;cursor:pointer;font:inherit;
@@ -1330,33 +2452,36 @@ html.cq-has-bar #root{padding-bottom:var(--cq-bar-h,40px);box-sizing:border-box}
   color:var(--dsw-alias-label-secondary,#8a93a3);padding:5px 12px;border-radius:999px;
   background:color-mix(in srgb,var(--dsw-alias-bg-layer-1,#fff) 82%,transparent);
   border:1px solid var(--dsw-alias-border-l2,#e3e6eb)}
+/* 分享结果：可能是「已复制」，也可能是要手动选的链接，所以允许换行。 */
+.cq-filmnote{max-width:min(100%,360px);font-size:10.5px;line-height:1.55;text-align:center;
+  color:var(--dsw-alias-label-secondary,#5b6472);word-break:break-all;user-select:text}
 .cq-filmactions{display:flex;gap:8px;opacity:0;animation:cqFilmIn .25s ease .05s forwards}
 .cq-filmactions .cq-btn{font-size:11.5px;padding:6px 14px;background:color-mix(in srgb,var(--dsw-alias-bg-layer-1,#fff) 92%,transparent)}
 .cq-dshrow{display:flex;align-items:center;gap:10px;margin-top:8px}
-.cq-dshavatar{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px color-mix(in srgb,#4d6bfe 35%,transparent)}
-.cq-dshavatar.fallback{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#4d6bfe,#a855f7);color:#fff;font-weight:800;font-size:15px}
+.cq-dshavatar{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--cqk-accent, #4d6bfe) 35%,transparent)}
+.cq-dshavatar.fallback{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--cqk-accent, #4d6bfe),#a855f7);color:#fff;font-weight:800;font-size:15px}
 .cq-dshname{font-size:12.5px;font-weight:700}
 .cq-disclose{border:0;background:none;font:inherit;font-size:11.5px;color:var(--dsw-alias-label-secondary,#5b6472);cursor:pointer;display:flex;align-items:center;gap:6px;padding:0}
-.cq-disclose:hover{color:var(--dsw-alias-brand-primary,#4d6bfe)}
+.cq-disclose:hover{color:var(--dsw-alias-brand-primary,var(--cqk-accent, #4d6bfe))}
 .cq-prefrow{display:flex;align-items:center;gap:12px}
 .cq-pts{font-size:9.5px;font-weight:700;color:var(--cq-r);white-space:nowrap}
 .cq-panel{border:1px solid var(--dsw-alias-border-l2,#e3e6eb);background:var(--dsw-alias-bg-layer-1,#fff);border-radius:12px;padding:12px 14px}
 .cq-panel h4{margin:0 0 8px;font-size:12px;font-weight:650;color:var(--dsw-alias-label-secondary,#5b6472)}
 .cq-bars{display:flex;align-items:flex-end;gap:3px;height:86px}
-.cq-bars div{flex:1;min-width:3px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#4d6bfe,#8b5cf6);position:relative}
+.cq-bars div{flex:1;min-width:3px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,var(--cqk-accent, #4d6bfe),#8b5cf6);position:relative}
 .cq-bars div span{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:8px;color:var(--dsw-alias-label-secondary,#5b6472);white-space:nowrap;display:none}
 .cq-hours{display:grid;grid-template-columns:repeat(24,1fr);gap:2px}
-.cq-hours i{height:22px;border-radius:3px;background:color-mix(in srgb,var(--dsw-alias-brand-primary,#4d6bfe) var(--a,10%),transparent);display:block}
+.cq-hours i{height:22px;border-radius:3px;background:color-mix(in srgb,var(--dsw-alias-brand-primary,var(--cqk-accent, #4d6bfe)) var(--a,10%),transparent);display:block}
 .cq-list{display:flex;flex-direction:column;gap:5px}
 .cq-row{display:flex;align-items:baseline;gap:8px;font-size:11.5px}
 .cq-row b{font-variant-numeric:tabular-nums;margin-left:auto}
-.cq-row .bar{height:4px;border-radius:999px;background:color-mix(in srgb,var(--dsw-alias-brand-primary,#4d6bfe) 55%,transparent);flex:none}
+.cq-row .bar{height:4px;border-radius:999px;background:color-mix(in srgb,var(--dsw-alias-brand-primary,var(--cqk-accent, #4d6bfe)) 55%,transparent);flex:none}
 .cq-sent{display:flex;gap:6px;flex-wrap:wrap}
 .cq-sent span{border:1px solid var(--dsw-alias-border-l2,#e3e6eb);border-radius:999px;padding:1px 9px;font-size:10.5px;color:var(--dsw-alias-label-secondary,#5b6472)}
 .cq-sent b{color:var(--dsw-alias-label-primary,#1f2328);margin-left:4px}
 .cq-form{display:flex;flex-direction:column;gap:8px;max-width:320px}
 .cq-input{width:100%;box-sizing:border-box;border:1px solid var(--dsw-alias-border-l2,#e3e6eb);background:var(--dsw-alias-bg-layer-2,#f6f7f9);border-radius:8px;padding:7px 10px;font:inherit;font-size:12px;color:var(--dsw-alias-label-primary,#1f2328)}
-.cq-input:focus{outline:2px solid color-mix(in srgb,var(--dsw-alias-brand-primary,#4d6bfe) 45%,transparent);outline-offset:0}
+.cq-input:focus{outline:2px solid color-mix(in srgb,var(--dsw-alias-brand-primary,var(--cqk-accent, #4d6bfe)) 45%,transparent);outline-offset:0}
 .cq-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .cq-note{font-size:11px;color:var(--dsw-alias-label-secondary,#5b6472)}
 .cq-err{font-size:11px;color:var(--dsw-alias-state-error-primary,#d33)}
@@ -1364,12 +2489,95 @@ html.cq-has-bar #root{padding-bottom:var(--cq-bar-h,40px);box-sizing:border-box}
 .cq-brow{display:grid;grid-template-columns:36px 1fr 74px;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;font-size:12px}
 .cq-player{display:flex;align-items:center;gap:7px;min-width:0}
 .cq-pavatar{width:22px;height:22px;flex:none;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px var(--dsw-alias-border-l2,#e3e6eb)}
-.cq-pavatar.fallback{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#4d6bfe,#a855f7);color:#fff;font-size:10.5px;font-weight:800}
+.cq-pavatar.fallback{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--cqk-accent, #4d6bfe),#a855f7);color:#fff;font-size:10.5px;font-weight:800}
 .cq-brow:nth-child(odd){background:color-mix(in srgb,var(--dsw-alias-label-secondary,#5b6472) 5%,transparent)}
 .cq-brow.top{background:linear-gradient(90deg,color-mix(in srgb,#f59e0b 14%,transparent),transparent)}
-.cq-brow.me{background:color-mix(in srgb,#4d6bfe 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,#4d6bfe 30%,transparent)}
+.cq-brow.me{background:color-mix(in srgb,var(--cqk-accent, #4d6bfe) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cqk-accent, #4d6bfe) 30%,transparent)}
 .cq-rank{font-weight:800;color:var(--dsw-alias-label-secondary,#5b6472);font-variant-numeric:tabular-nums}
 .cq-empty{padding:22px;text-align:center;color:var(--dsw-alias-label-secondary,#5b6472);font-size:12px}
+/* ---- 外观：主题色 / 氛围壁纸 / 稀有度镭射 / 衣柜 ---- */
+/* 主题色接进 DSH 的别名变量：选了主题才接管，默认（跟随 DSH）不动原生品牌色。 */
+html[data-cqk-theme]:not([data-cqk-theme="default"]) .cq-root,
+html[data-cqk-theme]:not([data-cqk-theme="default"]) .cq-hud,
+html[data-cqk-theme]:not([data-cqk-theme="default"]) .cq-toast,
+html[data-cqk-theme]:not([data-cqk-theme="default"]) .cq-film{
+  --dsw-alias-brand-primary:var(--cqk-accent,#4d6bfe);
+  --dsw-alias-button-primary-fill:var(--cqk-accent,#4d6bfe);
+}
+.cq-root{position:relative;isolation:isolate}
+/* 皮肤层：左上主色光晕 + 主题氛围图，向下淡出，不压文字。 */
+.cq-skin{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:16px}
+.cq-skin::before{content:'';position:absolute;inset:-8% -4% auto;height:132%;background:
+  radial-gradient(70% 56% at 14% 0%,color-mix(in srgb,var(--cqk-accent,#4d6bfe) 24%,transparent),transparent 66%),
+  radial-gradient(58% 46% at 86% 6%,color-mix(in srgb,var(--cqk-accent2,#a855f7) 20%,transparent),transparent 70%);
+  opacity:.9}
+.cq-skin::after{content:'';position:absolute;inset:0;background-image:var(--cqk-atmo,none);background-size:cover;background-position:center top;opacity:.22;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 52%,transparent 90%);
+  mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 52%,transparent 90%)}
+.cq-root>*:not(.cq-skin){position:relative;z-index:1}
+/* 皮肤粒子：emoji 按 --x/--s/--d/--delay 落位，CSS 飘落；减少动态效果时直接不显示。 */
+.cq-skinfx{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.cq-skinfx i{position:absolute;top:-8%;left:var(--x);font-size:var(--s,12px);line-height:1;font-style:normal;
+  opacity:0;will-change:transform,opacity;filter:drop-shadow(0 2px 5px rgba(0,0,0,.22));
+  animation:cqFxFall var(--d,4s) linear var(--delay,0s) infinite}
+.cq-skinfx[data-fx="coins"] i,.cq-skinfx[data-fx="stars"] i,.cq-skinfx[data-fx="crown-glint"] i,
+.cq-skinfx[data-fx="awakening-orbs"] i,.cq-skinfx[data-fx="void-dust"] i,.cq-skinfx[data-fx="rune-orbit"] i{
+  top:auto;bottom:-8%;animation-name:cqFxRise}
+@keyframes cqFxFall{
+  0%{transform:translate3d(0,-10%,0) rotate(0);opacity:0}
+  12%{opacity:var(--o,.6)}
+  85%{opacity:var(--o,.6)}
+  100%{transform:translate3d(24px,68vh,0) rotate(26deg);opacity:0}
+}
+@keyframes cqFxRise{
+  0%{transform:translate3d(0,10%,0) rotate(0);opacity:0}
+  12%{opacity:var(--o,.6)}
+  85%{opacity:var(--o,.6)}
+  100%{transform:translate3d(-22px,-68vh,0) rotate(-24deg);opacity:0}
+}
+@media (prefers-reduced-motion:reduce){.cq-skinfx{display:none}}
+/* 稀有度镭射：史诗悬停扫一次，传说常驻慢扫；普通与稀有保持安静。 */
+.cq-card[data-r="epic"]::before,.cq-card[data-r="legendary"]::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen;
+  background:linear-gradient(112deg,transparent 32%,color-mix(in srgb,var(--cq-r,#4d6bfe) 45%,#fff) 46%,color-mix(in srgb,var(--cqk-accent,#4d6bfe) 55%,#fff) 52%,transparent 66%);
+  background-size:280% 280%;background-position:132% 0}
+.cq-card[data-r="epic"]:hover::before{opacity:.55;animation:cqFoil 1.05s ease-out}
+.cq-card[data-r="legendary"]::before{opacity:.32;animation:cqFoil 5.6s ease-in-out infinite}
+.cq-card[data-r="legendary"]:hover::before{opacity:.6;animation-duration:1.6s}
+@keyframes cqFoil{from{background-position:132% 0}to{background-position:-34% 0}}
+@media (prefers-reduced-motion:reduce){.cq-card[data-r="epic"]::before,.cq-card[data-r="legendary"]::before{animation:none;opacity:0}}
+/* 衣柜格子 */
+.cq-look{display:flex;flex-direction:column;gap:6px}
+.cq-lookgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.cq-lookcard{position:relative;display:flex;flex-direction:column;gap:5px;padding:7px;border-radius:10px;cursor:pointer;font:inherit;text-align:left;
+  color:var(--dsw-alias-label-primary,#1f2328);border:1px solid var(--dsw-alias-border-l2,#e3e6eb);background:var(--dsw-alias-bg-layer-1,#fff);
+  transition:border-color .16s,box-shadow .16s,transform .16s}
+.cq-lookcard:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--cqk-accent,#4d6bfe) 42%,transparent)}
+.cq-lookcard.on{border-color:var(--cqk-accent,#4d6bfe);box-shadow:0 0 0 1px color-mix(in srgb,var(--cqk-accent,#4d6bfe) 55%,transparent),0 6px 18px color-mix(in srgb,var(--cqk-accent,#4d6bfe) 18%,transparent)}
+.cq-lookcard.locked{cursor:not-allowed;opacity:.52}
+.cq-lookswatch{height:40px;border-radius:7px;border:1px solid rgba(0,0,0,.08);background-size:cover;background-position:center}
+.cq-lookname{font-size:11.5px;font-weight:700;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cq-looktag{font-size:10px;line-height:1.35;color:var(--dsw-alias-label-secondary,#5b6472);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* 成就卡卡框：铺在卡面之上、内容之下；图标按素材要求略微缩小。 */
+.cq-card.has-frame{padding:13px 14px}
+.cq-card.has-frame .cq-icon{transform:scale(var(--cq-frame-scale,1))}
+.cq-frameart{position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+  background-image:var(--cq-frame);background-size:100% 100%;background-repeat:no-repeat;background-position:center}
+.cq-card>div{position:relative;z-index:1}
+/* 衣柜：卡框格子用真实素材做缩略图 */
+.cq-lookframes .cq-lookswatch{background-size:100% 100%;background-repeat:no-repeat;
+  background-color:color-mix(in srgb,var(--dsw-alias-bg-layer-2,#f5f6f8) 88%,transparent)}
+.cq-looksub{font-size:11.5px;font-weight:700;margin:14px 0 6px;display:flex;align-items:center;gap:6px}
+/* 音效：音量条一行 */
+.cq-soundrow{display:flex;align-items:center;gap:8px;margin-top:8px}
+.cq-soundvol{flex:1;min-width:120px;height:4px;border-radius:999px;-webkit-appearance:none;appearance:none;
+  background:color-mix(in srgb,var(--cqk-accent,#4d6bfe) 28%,transparent);outline:none}
+.cq-soundvol::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;cursor:pointer;
+  background:var(--cqk-accent,#4d6bfe);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.cq-soundvol::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;cursor:pointer;background:var(--cqk-accent,#4d6bfe)}
+/* 详情弹窗的卡框大图：铺满弹窗内层，内容压在上面。 */
+.cq-framedetail{position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+  background-size:100% 100%;background-repeat:no-repeat;background-position:center;opacity:.9}
+.cq-modalbox>*:not(.cq-framedetail){position:relative;z-index:1}
 `;
 
     /**
@@ -1432,6 +2640,8 @@ html.cq-has-bar #root{padding-bottom:var(--cq-bar-h,40px);box-sizing:border-box}
               this.data = next;
               this.dataAt = Date.now();
               this.error = null;
+              // 外观跟着 Host 的 prefs 走；目录只在换主题时才真正用到。
+              void applyLook(next.prefs);
             } else {
               this.error = (next && next.error) || 'state_failed';
             }
@@ -1850,6 +3060,11 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
   // preview is a test seam: the packaged renderer has no rAF, so it asks for a fixed frame.
   const [phase, setPhase] = useState(preview || 'glow');
   const [finished, setFinished] = useState(Boolean(preview));
+  const [share, setShare] = useState(null);
+  const [shareBusy, setShareBusy] = useState(false);
+  // 让「点空白」能把动画循环直接推到结尾（settle），而不是只改一次 state
+  // 又被下一帧的 rAF 覆盖回中间相位。
+  const settleRef = useRef(null);
   const rarity = RARITY[item.rarity] || RARITY.common;
   const spec = FILM_SPEC[item.rarity] || FILM_SPEC.common;
   const artUrl = item.art ? `${apiBase()}/icon/${item.art}.webp` : null;
@@ -1871,6 +3086,63 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
     finish();
     if (onClose) onClose();
   }, [finish, onClose]);
+
+  /**
+   * 点空白分两步：还在播时先把短片推到结尾（看到结果卡和分享按钮），
+   * 播完后再点就进详情页（进度、重播都在那儿）。
+   */
+  const onBackdrop = useCallback(() => {
+    if (!finished) {
+      if (settleRef.current) settleRef.current();
+      else finish();
+      return;
+    }
+    if (onOpenDetail) onOpenDetail();
+    else close();
+  }, [finished, finish, onOpenDetail, close]);
+
+  /**
+   * 分享：一键生成公开链接并复制。失败原因就地显示，不另开一层弹窗——
+   * 短片本身只是一次性的庆祝层，走到这里就该一步到位。
+   */
+  const doShare = useCallback(async () => {
+    if (shareBusy) return;
+    setShareBusy(true);
+    setShare(null);
+    const copy = async (url) => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(url);
+          return true;
+        }
+      } catch {
+        /* 复制失败就退回「把链接显示出来，让用户自己选」 */
+      }
+      return false;
+    };
+    try {
+      const result = await api('/cloud/share', { achievementId: item.id });
+      if (result && result.ok && result.url) {
+        const copied = await copy(result.url);
+        // 复制不成功时直接把链接摆出来，用户还能手动选。
+        setShare({ note: copied ? t('shareCopied') : result.url });
+      } else {
+        const error = (result && result.error) || 'share_failed';
+        setShare({
+          note:
+            error === 'not_logged_in'
+              ? t('shareNeedLogin')
+              : error === 'still_secret'
+                ? t('shareSecretBlocked')
+                : `${t('shareFailed')} ${error}`,
+        });
+      }
+    } catch (error) {
+      setShare({ note: `${t('shareFailed')} ${String((error && error.message) || error)}` });
+    } finally {
+      setShareBusy(false);
+    }
+  }, [item.id, shareBusy, t]);
 
   useEffect(() => {
     const onKey = (event) => {
@@ -1903,6 +3175,8 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
       setFinished(true);
       if (doneRef.current) doneRef.current();
     };
+    // 点空白时从外面直接推到结尾：settle 会停掉 rAF 与定时器并清掉粒子。
+    settleRef.current = settle;
 
     const applyPhase = (progress) => {
       if (settled) return;
@@ -1970,6 +3244,7 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
       cancelAnimationFrame(raf);
       window.clearInterval(timer);
       window.clearTimeout(watchdog);
+      settleRef.current = null;
     };
   }, [item.id, item.category, item.rarity, spec.dur, spec.count, rarity.color]);
 
@@ -1977,8 +3252,9 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
     'div',
     {
       className: 'cq-film',
-      // 点空白（含播放中）= 直接关闭；舞台内部单独拦截，避免误触。
-      onClick: close,
+      // 空白处点击：播放中 = 跳到结尾；已放完 = 进详情。舞台内部单独拦截，
+      // 点徽章/文字/按钮不算点空白。
+      onClick: onBackdrop,
       role: 'dialog',
       'aria-modal': 'true',
       'aria-label': item.name,
@@ -2036,34 +3312,44 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
                 'button',
                 {
                   type: 'button',
-                  className: 'cq-btn',
+                  className: 'cq-btn primary',
+                  disabled: shareBusy,
                   onClick: (event) => {
                     event.stopPropagation();
-                    close();
+                    void doShare();
                   },
                 },
-                t('filmClose'),
+                shareBusy ? t('sharing') : `🔗 ${t('filmShare')}`,
               ),
-              onOpenDetail
-                ? h(
-                    'button',
-                    {
-                      type: 'button',
-                      className: 'cq-btn',
-                      onClick: (event) => {
-                        event.stopPropagation();
-                        onOpenDetail();
-                      },
-                    },
-                    t('filmDetail'),
-                  )
-                : null,
             )
           : h('div', { className: 'cq-filmskip' }, t('filmSkip')),
       ),
+      // 分享结果就地显示：成功是「已复制」，失败是原因（或可手选的链接）。
+      share && share.note ? h('div', { className: 'cq-filmnote' }, share.note) : null,
     ),
   );
 }
+
+    /** 卡框素材：卡面用 640px，详情弹窗用 1200px 大图。 */
+    function frameArtUrl(frame, size) {
+      if (!frame || !frame.id) return null;
+      return `${apiBase()}/cosmetic/${size === 'detail' ? 'detail' : 'frames'}/${frame.id}.webp`;
+    }
+
+    /** 成就自带的卡框优先（且只在已解锁时挂上，别提前剧透），其次是衣柜里挑的通用卡框。 */
+    function frameForCard(item, prefs) {
+      const frames = (cosmeticsCache && cosmeticsCache.frames) || [];
+      if (!frames.length) return null;
+      const own =
+        item && item.unlockedAt ? frames.find((frame) => frame.unlock && frame.unlock === item.id) : null;
+      if (own) return own;
+      const picked = prefs && prefs.frame;
+      return (picked && frames.find((frame) => frame.id === picked)) || null;
+    }
+
+    function currentPrefs() {
+      return (questStore.data && questStore.data.prefs) || {};
+    }
 
     function AchievementCard({ item, t, onOpen, isNew, onPlay, focused }) {
       const rarity = RARITY[item.rarity] || RARITY.common;
@@ -2073,6 +3359,8 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
       const secret = locked && (item.secret || item.hidden);
       const pct = Math.round(item.ratio * 100);
       const artUrl = item.art ? `${apiBase()}/icon/${item.art}.webp` : null;
+      // 卡框跟着成就走（原版语义），没人认领时用衣柜里选的通用卡框。
+      const frame = secret ? null : frameForCard(item, currentPrefs());
       /**
        * NEW 卡点整张也算「打开短片」：短片是解锁那一刻的演出，也是摘掉 NEW
        * 的唯一入口；把点击让给详情弹窗会让徽标一直挂着，用户还得再点一次。
@@ -2084,11 +3372,18 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
       return h(
         'div',
         {
-          className: `cq-card${locked ? ' locked' : ' on'}${secret ? ' secret' : ''}${locked && !secret && item.ratio >= 0.8 ? ' near' : ''}${focused ? ' cq-locate' : ''}`,
-          style: { '--cq-r': secret ? '#8b93a3' : rarity.color },
+          className: `cq-card${locked ? ' locked' : ' on'}${secret ? ' secret' : ''}${locked && !secret && item.ratio >= 0.8 ? ' near' : ''}${focused ? ' cq-locate' : ''}${frame ? ' has-frame' : ''}`,
+          style: {
+            '--cq-r': secret ? '#8b93a3' : rarity.color,
+            ...(frame
+              ? { '--cq-frame': `url("${frameArtUrl(frame)}")`, '--cq-frame-scale': String(frame.contentScale || 1) }
+              : {}),
+          },
           'data-r': secret ? 'secret' : item.rarity,
           'data-cq-ach': item.id,
           role: 'button',
+          // 悬停音效跟着音色包走；48ms 节流在 playUiSound 里，扫过一排卡不会糊成一片。
+          onMouseEnter: () => playUiSound('achievement-hover'),
           tabIndex: 0,
           title: secret ? t('secretHint') : `${item.cond}\n${fmtInt(item.value)} / ${fmtInt(item.target)}`,
           onClick: activate,
@@ -2099,6 +3394,7 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
             }
           },
         },
+        frame ? h('span', { className: 'cq-frameart', 'aria-hidden': 'true' }) : null,
         h(
           'div',
           { className: 'cq-icon' },
@@ -2294,6 +3590,10 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
 
     /** Big "LEVEL UP!" hit that lands before the in-place level roll. */
     function LevelUpBanner({ event }) {
+      // 升级是必响的时刻，和音色集绑定；没有 AudioContext 时静默。
+      useEffect(() => {
+        if (event) playUiSound('session-hover', { force: true });
+      }, [event && event.to]);
       if (!event) return null;
       return h(
         'div',
@@ -2769,6 +4069,11 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
       const width = window.innerWidth || 0;
       const height = window.innerHeight || 0;
       if (!width || !height) return pos;
+      if (Number.isFinite(pos.right) && Number.isFinite(pos.bottom)) {
+        // 右下角锚点：至少留 40px 在视口内，防止整块拖出屏幕。
+        if (pos.right < 0 || pos.bottom < 0 || pos.right > width - 40 || pos.bottom > height - 40) return null;
+        return pos;
+      }
       const maxX = Math.max(4, width - 140);
       const maxY = Math.max(4, height - 100);
       if (pos.x < 0 || pos.y < 0 || pos.x > maxX || pos.y > maxY) return null;
@@ -2779,6 +4084,9 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
       try {
         const raw = window.localStorage.getItem(HUD_POS_KEY);
         const pos = raw ? JSON.parse(raw) : null;
+        if (pos && Number.isFinite(pos.right) && Number.isFinite(pos.bottom)) {
+          return clampHudPos({ right: pos.right, bottom: pos.bottom });
+        }
         if (pos && Number.isFinite(pos.x) && Number.isFinite(pos.y)) {
           return clampHudPos({ x: pos.x, y: pos.y });
         }
@@ -2814,9 +4122,26 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
     function useHudDrag() {
       const [pos, setPos] = useState(readHudPos);
       const posRef = useRef(pos);
+      const rootRef = useRef(null);
       const drag = useRef(null);
       // 拖动过之后再松手会补一个 click；用它把「拖拽」和「点击展开」分开。
       const moved = useRef(false);
+
+      // Old saves used top-left coordinates. Convert them once, after the HUD
+      // has a size, so a card growing upward keeps its bottom edge fixed.
+      useBeforePaint(() => {
+        if (!pos || Number.isFinite(pos.right)) return;
+        const el = rootRef.current;
+        if (!el) return;
+        const box = el.getBoundingClientRect();
+        const next = {
+          right: Math.max(0, window.innerWidth - box.right),
+          bottom: Math.max(0, window.innerHeight - box.bottom),
+        };
+        posRef.current = next;
+        setPos(next);
+        writeHudPos(next);
+      }, [pos]);
 
       // A resize can strand the card outside the viewport; fall back to the
       // default corner instead of leaving an invisible floating window.
@@ -2833,13 +4158,15 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
       }, []);
 
       const style = pos
-        ? { position: 'fixed', left: `${pos.x}px`, top: `${pos.y}px`, right: 'auto', bottom: 'auto' }
+        ? Number.isFinite(pos.right)
+          ? { position: 'fixed', right: `${pos.right}px`, bottom: `${pos.bottom}px`, left: 'auto', top: 'auto' }
+          : { position: 'fixed', left: `${pos.x}px`, top: `${pos.y}px`, right: 'auto', bottom: 'auto' }
         : null;
 
       const onPointerDown = (event) => {
         if (event.button !== 0) return;
         if (!canStartHudDrag(event.target, event.currentTarget)) return;
-        const box = event.currentTarget.getBoundingClientRect();
+        const box = (rootRef.current || event.currentTarget).getBoundingClientRect();
         moved.current = false;
         drag.current = {
           dx: event.clientX - box.left,
@@ -2863,9 +4190,11 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
         if (Math.abs(event.clientX - state.ox) > 3 || Math.abs(event.clientY - state.oy) > 3) moved.current = true;
         const maxX = Math.max(4, window.innerWidth - state.w - 4);
         const maxY = Math.max(4, window.innerHeight - state.h - 4);
+        const left = Math.min(Math.max(4, event.clientX - state.dx), maxX);
+        const top = Math.min(Math.max(4, event.clientY - state.dy), maxY);
         const next = {
-          x: Math.min(Math.max(4, event.clientX - state.dx), maxX),
-          y: Math.min(Math.max(4, event.clientY - state.dy), maxY),
+          right: Math.max(0, window.innerWidth - left - state.w),
+          bottom: Math.max(0, window.innerHeight - top - state.h),
         };
         posRef.current = next;
         setPos(next);
@@ -2895,6 +4224,7 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
       }, []);
 
       return {
+        rootRef,
         style,
         handle: {
           onPointerDown,
@@ -3018,11 +4348,12 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
         if (leaving) return;
         setLeaving(true);
         window.clearTimeout(leaveTimer.current);
+        const delay = mode === 'open' ? 320 : 180;
         leaveTimer.current = window.setTimeout(() => {
           writeHudMode(next);
           setLeaving(false);
-        }, 180);
-      }, [leaving]);
+        }, delay);
+      }, [leaving, mode]);
       useEffect(() => () => window.clearTimeout(leaveTimer.current), []);
 
       // 市场有新版本时在卡片上方挂一条提示；每 6 小时最多查一次，失败静默。
@@ -3221,7 +4552,7 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
       if (mode === 'pill') {
         return h(
           'div',
-          { className: hudClass, style: drag.style },
+          { className: hudClass, style: drag.style, ref: drag.rootRef },
           h(
             'div',
             { className: `cq-hudpill${working ? ' live' : ''}` },
@@ -3264,7 +4595,7 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
 
       return h(
         'div',
-        { className: hudClass, style: drag.style },
+        { className: hudClass, style: drag.style, ref: drag.rootRef },
         levelBanner,
         updateTip,
         h(
@@ -3334,16 +4665,24 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
               '✕',
             ),
           ),
-          h(Sparkline, { values, width: 240, height: 44, pulse: working, animated: fx.line }),
           h(
             'div',
-            { className: 'cq-hudrow' },
-            h('span', null, `${t('unlocked')} ${p.unlocked}/${p.total}`),
-            h('span', null, `${p.points} ${t('points')}`),
+            { className: 'cq-hudbody' },
+            h(
+              'div',
+              { className: 'cq-hudbodyinner' },
+              h(Sparkline, { values, width: 240, height: 44, pulse: working, animated: fx.line }),
+              h(
+                'div',
+                { className: 'cq-hudrow' },
+                h('span', null, `${t('unlocked')} ${p.unlocked}/${p.total}`),
+                h('span', null, `${p.points} ${t('points')}`),
+              ),
+              h(HudLevelBar, { pct, points: p.points, level: p.level, title: `${p.levelInto}/${p.levelNeed}` }),
+              h('div', { className: 'cq-hudsub', style: { marginTop: '5px' } }, `${t('nextLevel')} ${Math.max(0, p.levelNeed - p.levelInto)} ${t('points')}`),
+              h('div', { className: 'cq-floats' }, bubbles),
+            ),
           ),
-          h(HudLevelBar, { pct, points: p.points, level: p.level, title: `${p.levelInto}/${p.levelNeed}` }),
-          h('div', { className: 'cq-hudsub', style: { marginTop: '5px' } }, `${t('nextLevel')} ${Math.max(0, p.levelNeed - p.levelInto)} ${t('points')}`),
-          h('div', { className: 'cq-floats' }, bubbles),
         ),
       );
     }
@@ -3683,6 +5022,8 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
        * 父组件重渲染把短片卸载，都会漏掉 onDone，徽标就永远消不掉。
        */
       const openFilm = (item) => {
+        // 解锁短片是必响的时刻：不受音量下限与节流限制。
+        playUiSound('achievement-hover', { force: true });
         markFilmSeen(item.id);
         bumpSeen((n) => n + 1);
         setFilm(item);
@@ -4082,6 +5423,8 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
       const catItems = all.filter((entry) => entry.category === item.category);
       const catDone = catItems.filter((entry) => entry.unlockedAt).length;
       const hiddenInCat = catItems.filter((entry) => !entry.unlockedAt && (entry.secret || entry.hidden)).length;
+      // 这张卡有没有卡框：详情里用 1200px 大图垫底。
+      const detailFrame = secret ? null : frameForCard(item, currentPrefs());
 
       const pace = secret || item.unlockedAt ? 0 : dailyPace(item, stats);
       const etaDays = pace > 0 && remaining > 0 ? Math.ceil(remaining / pace) : 0;
@@ -4099,6 +5442,13 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
             role: 'dialog',
             'aria-modal': 'true',
           },
+          detailFrame
+            ? h('span', {
+                className: 'cq-framedetail',
+                'aria-hidden': 'true',
+                style: { backgroundImage: `url("${frameArtUrl(detailFrame, 'detail')}")` },
+              })
+            : null,
           h(
             'div',
             { className: 'cq-hero' },
@@ -4746,6 +6096,244 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
       );
     }
 
+    /**
+     * 衣柜：主题（卡框与音效包下一步接进来）。选中的主题写回 Host 的
+     * `prefs.theme`，刷新页面、换浏览器都还在。
+     */
+    function LookPanel({ data, t, reload }) {
+      const [catalogue, setCatalogue] = useState(cosmeticsCache);
+      const [busy, setBusy] = useState(false);
+
+      useEffect(() => {
+        if (catalogue) return undefined;
+        let alive = true;
+        cosmeticsCatalog().then((body) => {
+          if (alive) setCatalogue(body);
+        });
+        return () => {
+          alive = false;
+        };
+      }, [catalogue]);
+
+      const current = (data && data.prefs && data.prefs.theme) || 'default';
+
+      const pick = async (theme) => {
+        if (busy || !themeUnlocked(theme, data)) return;
+        setBusy(true);
+        try {
+          const result = await api('/config', { theme: theme.id });
+          if (result && result.ok) {
+            // 立刻生效，不等下一次 /state 轮询。
+            applyTheme(theme);
+            appliedTheme = theme.id;
+            if (questStore.data && questStore.data.prefs) questStore.data.prefs.theme = theme.id;
+            if (reload) await reload();
+          }
+        } finally {
+          setBusy(false);
+        }
+      };
+
+      const themes = (catalogue && catalogue.themes) || [];
+      const owned = themes.filter((theme) => themeUnlocked(theme, data)).length;
+      const frames = (catalogue && catalogue.frames) || [];
+      const currentFrame = (data && data.prefs && data.prefs.frame) || null;
+      const unlockedIds = new Set(
+        ((data && data.achievements) || []).filter((item) => item && item.unlockedAt).map((item) => item.id),
+      );
+      const frameOwned = (frame) => !frame.unlock || unlockedIds.has(frame.unlock);
+
+      // 音效：开关/音量/音色包都写回 Host；拖动音量先本地生效再落盘。
+      const sound = (catalogue && catalogue.sound) || { packs: [], free: [] };
+      const prefsSound = soundPrefs();
+      const [volumeUi, setVolumeUi] = useState(null);
+      const volumeTimer = useRef(0);
+      const shownVolume = volumeUi == null ? prefsSound.volume : volumeUi;
+
+      const sendSound = async (patch) => {
+        if (busy) return;
+        setBusy(true);
+        try {
+          const result = await api('/config', { sound: patch });
+          if (result && result.ok) {
+            const merged = { ...soundPrefs(), ...(result.sound || patch) };
+            if (questStore.data && questStore.data.prefs) questStore.data.prefs.sound = merged;
+            if (reload) await reload();
+          }
+        } finally {
+          setBusy(false);
+        }
+      };
+
+      const onVolume = (event) => {
+        const next = Math.max(0, Math.min(1, Number(event.target.value) || 0));
+        setVolumeUi(next);
+        if (questStore.data && questStore.data.prefs) {
+          questStore.data.prefs.sound = { ...soundPrefs(), volume: next };
+        }
+        window.clearTimeout(volumeTimer.current);
+        volumeTimer.current = window.setTimeout(() => {
+          void sendSound({ volume: next });
+        }, 260);
+      };
+
+      /** 试听永远可用；只有解锁过的音色包才能选中。 */
+      const pickSoundPack = async (pack) => {
+        playUiSound('preview', { pack: pack.id, force: true });
+        if (!pack.unlock || unlockedIds.has(pack.unlock)) await sendSound({ pack: pack.id });
+      };
+
+      const pickFrame = async (frame) => {
+        if (busy || !frameOwned(frame)) return;
+        const next = currentFrame === frame.id ? null : frame.id;
+        setBusy(true);
+        try {
+          const result = await api('/config', { frame: next });
+          if (result && result.ok) {
+            if (questStore.data && questStore.data.prefs) questStore.data.prefs.frame = next;
+            if (reload) await reload();
+          }
+        } finally {
+          setBusy(false);
+        }
+      };
+
+      return h(
+        'section',
+        { className: 'cq-panel' },
+        h(
+          'div',
+          { className: 'cq-panelhead' },
+          h('h4', null, `🎨 ${t('lookTitle')}`),
+          h('span', { className: 'cq-note' }, themes.length ? `${owned}/${themes.length}` : t('lookHint')),
+        ),
+        h('div', { className: 'cq-look' }, h('div', { className: 'cq-note' }, t('lookHint'))),
+        h(
+          'div',
+          { className: 'cq-lookgrid', style: { marginTop: '8px' } },
+          themes.map((theme) => {
+            const locked = !themeUnlocked(theme, data);
+            const preview = theme.preview || {};
+            const atmosphere = theme.atmosphere
+              ? `${apiBase()}/cosmetic/atmospheres/${String(theme.atmosphere).split('/').pop().split('?')[0]}`
+              : null;
+            const swatch = atmosphere
+              ? { backgroundImage: `linear-gradient(135deg, ${preview.bg0 || '#111'}bb, ${preview.accent || '#4d6bfe'}44), url("${atmosphere}")` }
+              : { backgroundImage: `linear-gradient(135deg, ${preview.bg0 || '#111'}, ${preview.accent2 || preview.accent || '#4d6bfe'})` };
+            return h(
+              'button',
+              {
+                key: theme.id,
+                type: 'button',
+                className: `cq-lookcard${current === theme.id ? ' on' : ''}${locked ? ' locked' : ''}`,
+                title: theme.tagline || theme.name,
+                'data-theme-id': theme.id,
+                disabled: busy,
+                onClick: () => void pick(theme),
+              },
+              h('span', { className: 'cq-lookswatch', style: swatch }),
+              h('span', { className: 'cq-lookname' }, `${locked ? '🔒 ' : ''}${theme.name}`),
+              h('span', { className: 'cq-looktag' }, locked ? t('lookLocked') : theme.tagline || ''),
+            );
+          }),
+        ),
+        frames.length
+          ? h(
+              'div',
+              null,
+              h('div', { className: 'cq-looksub' }, `🖼️ ${t('frameTitle')}`),
+              h('div', { className: 'cq-note' }, t('frameHint')),
+              h(
+                'div',
+                { className: 'cq-lookgrid cq-lookframes', style: { marginTop: '8px' } },
+                frames.map((frame) => {
+                  const ownedFrame = frameOwned(frame);
+                  const active = currentFrame === frame.id;
+                  return h(
+                    'button',
+                    {
+                      key: frame.id,
+                      type: 'button',
+                      className: `cq-lookcard${active ? ' on' : ''}${ownedFrame ? '' : ' locked'}`,
+                      title: `${frame.descZh || ''}${frame.unlock ? ` · ${frame.unlock}` : ''}`,
+                      'data-frame-id': frame.id,
+                      disabled: busy,
+                      onClick: () => void pickFrame(frame),
+                    },
+                    h('span', {
+                      className: 'cq-lookswatch',
+                      style: { backgroundImage: `url("${frameArtUrl(frame)}")` },
+                    }),
+                    h('span', { className: 'cq-lookname' }, `${ownedFrame ? '' : '🔒 '}${frame.nameZh}`),
+                    h('span', { className: 'cq-looktag' }, ownedFrame ? frame.rarity : t('lookLocked')),
+                  );
+                }),
+              ),
+              h('div', { className: 'cq-note', style: { marginTop: '6px' } }, t('frameAuto')),
+            )
+          : null,
+        sound.packs.length
+          ? h(
+              'div',
+              null,
+              h(
+                'div',
+                { className: 'cq-looksub' },
+                `🔊 ${t('soundTitle')}`,
+                h(
+                  'button',
+                  {
+                    type: 'button',
+                    className: `cq-fchip${prefsSound.enabled ? ' on' : ''}`,
+                    style: { marginLeft: 'auto' },
+                    onClick: () => void sendSound({ enabled: !prefsSound.enabled }),
+                  },
+                  prefsSound.enabled ? t('soundOn') : t('soundOff'),
+                ),
+              ),
+              h('div', { className: 'cq-note' }, t('soundHint')),
+              h(
+                'div',
+                { className: 'cq-soundrow' },
+                h('span', { className: 'cq-note' }, t('soundVolume')),
+                h('input', {
+                  type: 'range',
+                  min: '0',
+                  max: '1',
+                  step: '0.05',
+                  value: String(shownVolume),
+                  className: 'cq-soundvol',
+                  onChange: onVolume,
+                  onInput: onVolume,
+                }),
+                h('span', { className: 'cq-chip' }, `${Math.round(shownVolume * 100)}%`),
+              ),
+              h(
+                'div',
+                { className: 'cq-lookgrid', style: { marginTop: '8px' } },
+                sound.packs.map((pack) => {
+                  const ownedPack = !pack.unlock || unlockedIds.has(pack.unlock);
+                  const active = prefsSound.pack === pack.id;
+                  return h(
+                    'button',
+                    {
+                      key: pack.id,
+                      type: 'button',
+                      className: `cq-lookcard${active ? ' on' : ''}${ownedPack ? '' : ' locked'}`,
+                      title: pack.descZh || pack.nameZh,
+                      'data-pack-id': pack.id,
+                      onClick: () => void pickSoundPack(pack),
+                    },
+                    h('span', { className: 'cq-lookname' }, `${ownedPack ? '🔊 ' : '🔒 '}${pack.nameZh}`),
+                    h('span', { className: 'cq-looktag' }, pack.descZh || pack.rarity || ''),
+                  );
+                }),
+              ),
+            )
+          : null,
+      );
+    }
+
     function DashboardTab({ data, t, reload }) {
       const s = data.stats;
       // 反破解状态由 Host 记在 state.crack 里，这里只负责显示与发起请求。
@@ -4976,6 +6564,7 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
             ),
           ),
         ),
+        h(LookPanel, { data, t, reload }),
         /**
          * 反破解入口。按钮一直在，但前 5 次只会弹出劝阻；第 6 次 Host 才放行，
          * 这里随之打开破解模式（只影响展示）。
@@ -5045,10 +6634,8 @@ function LeaderboardTab({ t, data }) {
       const [board, setBoard] = useState('achievements');
       const [items, setItems] = useState(null);
       const [error, setError] = useState(null);
-      const configured = Boolean(data && data.cloud && data.cloud.base);
 
       const load = useCallback(async () => {
-        if (!configured) return;
         setItems(null);
         const result = await api(`/cloud/leaderboard?kind=${encodeURIComponent(board)}`, {});
         if (result && result.ok) {
@@ -5057,7 +6644,7 @@ function LeaderboardTab({ t, data }) {
         } else {
           setError((result && result.error) || 'leaderboard_failed');
         }
-      }, [board, configured]);
+      }, [board]);
 
       useEffect(() => {
         void load();
@@ -5083,9 +6670,6 @@ function LeaderboardTab({ t, data }) {
         ),
       );
 
-      if (!configured) {
-        return h('div', null, chips, h('div', { className: 'cq-empty' }, t('noServer')));
-      }
       if (error) return h('div', null, chips, h('div', { className: 'cq-empty' }, `${t('error')}: ${error}`));
       if (!items) return h('div', null, chips, h('div', { className: 'cq-empty' }, t('loading')));
       if (items.length === 0) return h('div', null, chips, h('div', { className: 'cq-empty' }, t('emptyBoard')));
@@ -5124,13 +6708,10 @@ function LeaderboardTab({ t, data }) {
       const [email, setEmail] = useState('');
       const [password, setPassword] = useState('');
       const [displayName, setDisplayName] = useState('');
-      const [base, setBase] = useState(data.cloud.base);
       const [busy, setBusy] = useState(false);
       const [message, setMessage] = useState(null);
       const [identity, setIdentity] = useState(null);
       const [showEmail, setShowEmail] = useState(false);
-      const [secret, setSecret] = useState('');
-      const [showBase, setShowBase] = useState(false);
 
       useEffect(() => {
         let alive = true;
@@ -5383,57 +6964,6 @@ function LeaderboardTab({ t, data }) {
               )
             : null,
         ),
-        // The endpoint is built in, so the address is never put on screen — or in a
-// screenshot. The panel stays reachable for the two things that still need
-// typing: the signing secret, and pointing at your own server.
-        h(
-          'div',
-          { className: 'cq-panel' },
-          h('h4', null, t('serverSettings')),
-          h('div', { className: 'cq-note', style: { marginTop: '4px' } }, t('serverHint')),
-          h('div', { className: 'cq-note', style: { marginTop: '10px' } }, t('sharedSecretHint')),
-          h(
-            'div',
-            { className: 'cq-actions' },
-            h('input', {
-              className: 'cq-input',
-              style: { flex: 1, minWidth: '220px' },
-              type: 'password',
-              placeholder: data.cloud.hasSecret ? t('sharedSecretSet') : t('sharedSecret'),
-              value: secret,
-              onChange: (e) => setSecret(e.target.value),
-            }),
-            h(
-              'button',
-              { className: 'cq-btn', type: 'button', disabled: busy, onClick: () => void call('/config', { sharedSecret: secret }, t('save')) },
-              t('save'),
-            ),
-          ),
-          h(
-            'button',
-            {
-              className: 'cq-btn',
-              type: 'button',
-              style: { marginTop: '10px' },
-              onClick: () => setShowBase(!showBase),
-            },
-            showBase ? t('hide') : t('serverOverride'),
-          ),
-          showBase
-            ? h(
-                'div',
-                { className: 'cq-actions', style: { marginTop: '10px' } },
-                h('input', {
-                  className: 'cq-input',
-                  style: { flex: 1, minWidth: '220px' },
-                  placeholder: t('serverOverrideHint'),
-                  value: base,
-                  onChange: (e) => setBase(e.target.value),
-                }),
-                h('button', { className: 'cq-btn', type: 'button', disabled: busy, onClick: () => void call('/config', { cloudBase: base }, t('save')) }, t('save')),
-              )
-            : null,
-        ),
       );
     }
 
@@ -5479,6 +7009,60 @@ function LeaderboardTab({ t, data }) {
     }
 
     /** The standalone page: a back affordance plus the existing view. */
+    /**
+     * 皮肤粒子层：每个 `fx.kind` 一组 emoji，按固定种子撒在页面上，
+     * 纯 CSS 动画飘落（不走 rAF）。与墙面内容共用 `.cq-skin` 的层级。
+     */
+    const SKIN_FX_GLYPHS = {
+      coins: ['🪙', '💰', '✨', '🪙', '💫'],
+      stars: ['⭐', '✦', '🌙', '✧', '⭐'],
+      'void-dust': ['🌌', '✦', '◇', '🌑', '✧'],
+      'dawn-motes': ['☕', '🌅', '✨', '☀️', '🌸'],
+      'toxic-spark': ['💕', '⚡', '💔', '💗', '⚡'],
+      'crown-glint': ['👑', '💎', '✨', '💫', '👑'],
+      'ash-sparks': ['⚔️', '🔥', '💥', '🛠️', '🔥'],
+      spotlight: ['🎭', '✨', '🔦', '🌟', '🎭'],
+      'rune-orbit': ['🏆', '📜', '✦', '🔮', '🏆'],
+      'rocket-trails': ['🚀', '✦', '☄️', '✨', '◇'],
+      'lightning-bolts': ['⚡', '✦', '⛈️', '⚡', '◇'],
+      'awakening-orbs': ['◉', '✦', '🔮', '◇', '✨'],
+      'anniversary-rings': ['🌸', '☀️', '🍂', '❄️', '✨', '🎂'],
+      'neon-chips': ['🎰', '💎', '🪙', '✨', '🎲'],
+      'paper-drift': ['📜', '📖', '✦', '✨', '🕮'],
+      'storm-heat': ['🔥', '💢', '⚡', '💥', '🌋'],
+      'petal-bloom': ['🌸', '🌿', '✿', '✨', '🍃'],
+      'blueprint-grid': ['🔧', '📐', '✦', '◇', '⚙️'],
+    };
+
+    function SkinFx({ fx }) {
+      const kind = fx && fx.kind;
+      const glyphs = SKIN_FX_GLYPHS[kind];
+      if (!glyphs) return null;
+      const intensity = Math.max(1, Math.min(3, Number(fx.intensity) || 1));
+      const count = 6 + intensity * 4; // 10 / 14 / 18 颗
+      const seed = (n) => ((count * 37 + n * 53 + 11) % 97) / 97;
+      return h(
+        'div',
+        { className: 'cq-skinfx', 'data-fx': kind, 'aria-hidden': 'true' },
+        ...Array.from({ length: count }, (_, index) =>
+          h(
+            'i',
+            {
+              key: `${kind}-${index}`,
+              style: {
+                '--x': `${Math.round(seed(index + 1) * 96)}%`,
+                '--s': `${(9 + seed(index + 2) * 9).toFixed(1)}px`,
+                '--d': `${(3.4 + seed(index + 3) * 3.8).toFixed(2)}s`,
+                '--delay': `${(seed(index + 4) * 4.2).toFixed(2)}s`,
+                '--o': `${(0.32 + seed(index + 5) * 0.42).toFixed(2)}`,
+              },
+            },
+            glyphs[index % glyphs.length],
+          ),
+        ),
+      );
+    }
+
     function CodeQuestPage(props) {
       const t = (props && props.t) || pluginT;
       const back = props && props.back;
@@ -5545,6 +7129,8 @@ function LeaderboardTab({ t, data }) {
         'div',
         { className: 'cq-root' },
         h(StyleTag),
+        // 主题皮肤层：氛围壁纸 + 主题色 + 皮肤粒子，纯装饰，不拦点击。
+        h('div', { className: 'cq-skin', 'aria-hidden': 'true' }, h(SkinFx, { fx: currentThemeFx() })),
         h(LevelHeader, { data, t }),
         h(StatCards, { data, t }),
         h(
@@ -5554,7 +7140,7 @@ function LeaderboardTab({ t, data }) {
             'div',
             { className: 'cq-tabs', style: { flex: 1 } },
             tabs.map(([key, label]) =>
-              h('button', { key, type: 'button', className: `cq-tab${tab === key ? ' on' : ''}`, onClick: () => setTab(key) }, label),
+              h('button', { key, type: 'button', className: `cq-tab${tab === key ? ' on' : ''}`, onClick: () => { playUiSound('nav-hover'); setTab(key); } }, label),
             ),
           ),
           h(
@@ -5610,9 +7196,29 @@ function LeaderboardTab({ t, data }) {
         QuestToasts,
         QuestToast,
         DailyDigest,
+        LookPanel,
+        SkinFx,
       },
       /** Test seam: lets the packaged render test seed a snapshot. */
       __store: questStore,
+      /** Test seam: 外观目录、主题变量与解锁规则。 */
+      __look: {
+        catalog: () => cosmeticsCache,
+        setCatalog: (value) => {
+          cosmeticsCache = value;
+          return cosmeticsCache;
+        },
+        unlocked: themeUnlocked,
+        apply: applyTheme,
+        fx: currentThemeFx,
+        skinFx: SkinFx,
+      },
+      /** Test seam: 音效偏好与播放入口（合成器逐字搬自原版）。 */
+      __sound: {
+        prefs: soundPrefs,
+        play: playUiSound,
+        synth: synthesizeUiSound,
+      },
       /** Test seam: 日报的纯计算逻辑（同一天算多次结果一致）。 */
       __daily: {
         build: buildDailyReport,

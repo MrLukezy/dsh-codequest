@@ -40,16 +40,16 @@ export const name = 'dsh-codequest';
 
 const PREFIX = '/dsh-codequest';
 /** Bumped whenever the fold/metrics semantics change; surfaced for diagnostics. */
-const BUILD = '2026-11-13.2';
+const BUILD = '2026-11-25.1';
 
 /**
- * Ships pointing at the project's own leaderboard so a fresh install works out
- * of the box: log in with the DeepSeek account and you are on the board.
- * Override per install with the `DSH_CODEQUEST_CLOUD` environment variable or
- * `POST /config {cloudBase}` (stored in `state.json`) to use your own server.
+ * The leaderboard server is baked into this build: log in with the DeepSeek
+ * account and you are on the board. There is deliberately **no** runtime knob
+ * — no environment variable, no `/config` field, no `state.json` key — so an
+ * install cannot be pointed somewhere else. Moving the board means editing this
+ * constant and shipping a new build.
  */
-const DEFAULT_CLOUD_BASE =
-  process.env.DSH_CODEQUEST_CLOUD || 'https://www.lukezystudio.cn/codequest/api';
+export const CLOUD_BASE = 'https://www.lukezystudio.cn/codequest/api';
 const STATE_VERSION = 1;
 const LIVE_REFRESH_MS = 20_000;
 const AUTO_SCAN_MS = 10 * 60_000;
@@ -67,16 +67,6 @@ const HUD_FX_KEYS = ['laser', 'flow', 'color', 'line'];
  */
 const CRACK_REFUSALS = 5;
 
-/**
- * Shared secret with codequest-server's `DSH_SHARED_SECRET`. The Host signs the
- * DeepSeek account identity it reads locally so the server can tell a real
- * Harness sign-in from a forged one.
- *
- * The value is NOT baked into this package: set it per install through
- * `POST /dsh-codequest/config {sharedSecret}` (stored in `state.json`) or the
- * `DSH_SHARED_SECRET` environment variable. Both sides must match.
- */
-const PLACEHOLDER_SHARED_SECRET = 'change-me-codequest-shared-secret';
 /** The installed package version, also surfaced to the HUD for update checks. */
 function pluginVersion() {
   try {
@@ -91,6 +81,25 @@ function pluginVersion() {
 const ICON_ROOT = fileURLToPath(new URL('./assets/icons/', import.meta.url));
 /** Level-tier portraits, one per title tier (1-7). */
 const LEVEL_ROOT = fileURLToPath(new URL('./assets/levels/', import.meta.url));
+/** Cosmetic art: card frames plus the theme atmospheres behind the page. */
+const COSMETIC_ROOT = fileURLToPath(new URL('./assets/cosmetics/', import.meta.url));
+/**
+ * 外观目录（主题 / 卡框 / 音效包）沿用原版 TokenMonitor 的数据，随包发布。
+ * Host 只负责分发与偏好校验；「解锁了没有」由客户端按成就状态判定，Host
+ * 不拦选择——外观不影响任何成就与排名，没必要在服务端再算一遍。
+ */
+const COSMETICS = (() => {
+  try {
+    return JSON.parse(fs.readFileSync(new URL('./cosmetics.json', import.meta.url), 'utf8'));
+  } catch {
+    // 半个安装（目录文件缺失）不该让整个插件起不来：外观降级成空目录。
+    return { version: 0, themes: [], frames: [], sound: { packs: [], free: [], styles: {} } };
+  }
+})();
+const THEME_IDS = new Set(COSMETICS.themes.map((theme) => theme.id));
+const FRAME_IDS = new Set(COSMETICS.frames.map((frame) => frame.id));
+const SOUND_PACK_IDS = new Set(COSMETICS.sound.packs.map((pack) => pack.id));
+const DEFAULT_SOUND = { enabled: true, volume: 0.35, pack: 'studio' };
 
 function stateDir() {
   const home = process.env.DSH_HOME || path.join(os.homedir(), '.dsh');
@@ -107,14 +116,12 @@ function defaultState() {
     sessions: {},
     unlocked: {},
     cloud: {
-      base: DEFAULT_CLOUD_BASE,
       token: null,
       user: null,
       lastSyncAt: 0,
       lastError: null,
       dsh: null,
       authMode: null,
-      sharedSecret: null,
       syncCount: 0,
       bestRank: 0,
       players: 0,
@@ -125,8 +132,15 @@ function defaultState() {
      * the browser otherwise and a reinstall or a new browser loses them.
      * `hud`: 'pill' | 'open' | 'bar' | 'off' — the floating card's default form.
      * `hudFx`: card motion effects, each switchable from 数据 → 悬浮窗.
+     * `theme` / `frame` / `sound`: 外观（主题、成就卡边框、音效包），衣柜里选。
      */
-    prefs: { hud: 'pill', hudFx: { laser: true, flow: true, color: true, line: true } },
+    prefs: {
+      hud: 'pill',
+      hudFx: { laser: true, flow: true, color: true, line: true },
+      theme: 'default',
+      frame: null,
+      sound: { ...DEFAULT_SOUND },
+    },
     /**
      * 破解请求计数。只增不减：`attempts` 前 5 次只返回劝阻文案，第 6 次写入
      * `unlockedAt` 并解锁隐藏成就「破解者」。破解模式本身只影响客户端展示
@@ -135,6 +149,17 @@ function defaultState() {
     crack: { attempts: 0, unlockedAt: null, lastAt: 0 },
     meta: { firstSeenAt: Date.now() },
   };
+}
+
+/**
+ * Older installs saved the server address and the (now removed) shared secret.
+ * Both are dead keys: drop them so a stale value cannot linger in state.json.
+ */
+function withoutLegacyCloudFields(cloudState) {
+  const next = { ...cloudState };
+  delete next.base;
+  delete next.sharedSecret;
+  return next;
 }
 
 function loadState() {
@@ -148,13 +173,17 @@ function loadState() {
       ...parsed,
       sessions: parsed.sessions && typeof parsed.sessions === 'object' ? parsed.sessions : {},
       unlocked: parsed.unlocked && typeof parsed.unlocked === 'object' ? parsed.unlocked : {},
-      cloud: { ...base.cloud, ...(parsed.cloud || {}) },
+      cloud: withoutLegacyCloudFields({ ...base.cloud, ...(parsed.cloud || {}) }),
       prefs: {
         ...base.prefs,
         ...(parsed.prefs || {}),
         hudFx: {
           ...base.prefs.hudFx,
           ...((parsed.prefs && parsed.prefs.hudFx) || {}),
+        },
+        sound: {
+          ...base.prefs.sound,
+          ...((parsed.prefs && parsed.prefs.sound) || {}),
         },
       },
       crack: { ...base.crack, ...(parsed.crack || {}) },
@@ -246,9 +275,6 @@ function topEntries(counts, limit) {
 
 export function apply(ctx) {
   const state = loadState();
-  // An install that saved an empty base (or predates the default) still ends
-  // up on the project server instead of showing "not configured".
-  if (!state.cloud.base) state.cloud.base = DEFAULT_CLOUD_BASE;
   const runtime = {
     metrics: null,
     evaluation: null,
@@ -272,7 +298,7 @@ export function apply(ctx) {
     save();
   }
 
-  const cloud = new CloudClient(state.cloud.base || DEFAULT_CLOUD_BASE);
+  const cloud = new CloudClient(CLOUD_BASE);
   cloud.setToken(state.cloud.token);
 
   function save() {
@@ -486,17 +512,21 @@ export function apply(ctx) {
       achievements: evaluation.items,
       categories: CATEGORY_LABELS,
       cloud: {
-        base: state.cloud.base,
         loggedIn: Boolean(state.cloud.token),
         user: state.cloud.user,
         lastSyncAt: state.cloud.lastSyncAt,
         lastError: state.cloud.lastError,
         authMode: state.cloud.authMode || null,
         dsh: state.cloud.dsh || null,
-        hasSecret: Boolean(state.cloud.sharedSecret),
         boards: state.cloud.boards || {},
       },
-      prefs: { hud: state.prefs.hud, hudFx: { ...state.prefs.hudFx } },
+      prefs: {
+        hud: state.prefs.hud,
+        hudFx: { ...state.prefs.hudFx },
+        theme: state.prefs.theme,
+        frame: state.prefs.frame,
+        sound: { ...state.prefs.sound },
+      },
       // 破解进度：客户端用它显示「已劝阻 n / 5」和按钮状态。
       crack: crackView(),
     };
@@ -526,12 +556,6 @@ export function apply(ctx) {
       progress: (pushed && pushed.progress) || progress,
       points: evaluation.points,
     };
-  }
-
-  /** @returns {string} per-install shared secret, else the documented placeholder. */
-  function sharedSecret() {
-    const stored = state.cloud && typeof state.cloud.sharedSecret === 'string' ? state.cloud.sharedSecret : '';
-    return stored || process.env.DSH_SHARED_SECRET || PLACEHOLDER_SHARED_SECRET;
   }
 
   /**
@@ -680,6 +704,21 @@ export function apply(ctx) {
         },
       },
       {
+        path: `${PREFIX}/cosmetics`,
+        handler: (req, res) => {
+          if (req.method !== 'GET' && req.method !== 'HEAD') {
+            return json(res, 405, { ok: false, error: 'method_not_allowed' });
+          }
+          const body = JSON.stringify(COSMETICS);
+          res.statusCode = 200;
+          res.setHeader('content-type', 'application/json; charset=utf-8');
+          res.setHeader('content-length', String(Buffer.byteLength(body)));
+          // 目录随包发布，一个版本内不会变；客户端用 pluginVersion 做查询串。
+          res.setHeader('cache-control', 'public, max-age=604800');
+          res.end(req.method === 'HEAD' ? undefined : body);
+        },
+      },
+      {
         path: `${PREFIX}/config`,
         handler: async (req, res) => {
           if (req.method !== 'POST') return json(res, 405, { ok: false, error: 'method_not_allowed' });
@@ -690,20 +729,7 @@ export function apply(ctx) {
           } catch {
             return json(res, 400, { ok: false, error: 'invalid_json' });
           }
-          // An empty string means "go back to the built-in endpoint".
-          if (typeof body.cloudBase === 'string') {
-            const base = body.cloudBase.trim();
-            if (base && !/^https?:\/\//i.test(base)) return json(res, 400, { ok: false, error: 'invalid_url' });
-            state.cloud.base = base ? base.replace(/\/+$/, '') : DEFAULT_CLOUD_BASE;
-            cloud.base = state.cloud.base;
-            save();
-          }
-          if (typeof body.sharedSecret === 'string') {
-            const secret = body.sharedSecret.trim();
-            if (secret && secret.length < 8) return json(res, 400, { ok: false, error: 'secret_too_short' });
-            state.cloud.sharedSecret = secret || null;
-            save();
-          }
+          // The leaderboard address is fixed at build time; `cloudBase` is gone.
           // Floating-card preference: the only knob that has to survive a
           // restart even when the browser storage is wiped.
           if (typeof body.hud === 'string') {
@@ -727,13 +753,51 @@ export function apply(ctx) {
               save();
             }
           }
+          // 外观：主题与卡框只校验 id 是否在目录里，音效包同理。
+          if (typeof body.theme === 'string') {
+            const theme = body.theme.trim();
+            if (!THEME_IDS.has(theme)) return json(res, 400, { ok: false, error: 'invalid_theme' });
+            state.prefs.theme = theme;
+            save();
+          }
+          if (body.frame === null || typeof body.frame === 'string') {
+            const frame = body.frame === null ? null : body.frame.trim();
+            if (frame !== null && frame !== '' && !FRAME_IDS.has(frame)) {
+              return json(res, 400, { ok: false, error: 'invalid_frame' });
+            }
+            state.prefs.frame = frame === '' ? null : frame;
+            save();
+          }
+          if (body.sound && typeof body.sound === 'object' && !Array.isArray(body.sound)) {
+            const next = { ...state.prefs.sound };
+            let changed = false;
+            if (typeof body.sound.enabled === 'boolean') {
+              next.enabled = body.sound.enabled;
+              changed = true;
+            }
+            if (typeof body.sound.volume === 'number' && Number.isFinite(body.sound.volume)) {
+              next.volume = Math.min(1, Math.max(0, body.sound.volume));
+              changed = true;
+            }
+            if (typeof body.sound.pack === 'string') {
+              const pack = body.sound.pack.trim();
+              if (!SOUND_PACK_IDS.has(pack)) return json(res, 400, { ok: false, error: 'invalid_sound_pack' });
+              next.pack = pack;
+              changed = true;
+            }
+            if (changed) {
+              state.prefs.sound = next;
+              save();
+            }
+          }
           return json(res, 200, {
             ok: true,
-            base: state.cloud.base,
-            hasSecret: Boolean(state.cloud.sharedSecret),
             boards: state.cloud.boards || {},
             hud: state.prefs.hud,
             hudFx: state.prefs.hudFx,
+            theme: state.prefs.theme,
+            frame: state.prefs.frame,
+            sound: state.prefs.sound,
           });
         },
       },
@@ -765,17 +829,14 @@ export function apply(ctx) {
           // `contact` is usually a masked phone number; only a real email is
           // worth carrying to the server as the account email.
           const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) ? contact : '';
-          const signature = crypto
-            .createHmac('sha256', sharedSecret())
-            .update(`${accountKey}|${email}`)
-            .digest('hex');
+          // 身份直接上传：本地读到的 DeepSeek 账号就是凭据，服务端不再验签，
+          // 按 `accountKey` 建号/命中同一个账号。
           try {
             const data = await cloud.dshLogin({
               accountKey,
               contact: email,
               name: identity.profile.name || '',
               avatarUrl: identity.profile.avatarUrl || '',
-              signature,
               deviceId: state.deviceId,
               deviceLabel: state.deviceLabel,
             });
@@ -1044,20 +1105,55 @@ export function apply(ctx) {
         res.end();
         return;
       }
-      const file = path.join(root, name);
-      fs.readFile(file, (error, buffer) => {
-        if (error) {
-          res.statusCode = 404;
-          res.end();
-          return;
-        }
-        res.statusCode = 200;
-        res.setHeader('content-type', 'image/webp');
-        res.setHeader('content-length', String(buffer.length));
-        res.setHeader('cache-control', 'public, max-age=604800, immutable');
-        res.end(req.method === 'HEAD' ? undefined : buffer);
-      });
+      sendWebp(req, res, path.join(root, name));
     };
+  }
+
+  /** Read one WebP from disk; a missing file is a 404, never an exception. */
+  function sendWebp(req, res, file) {
+    fs.readFile(file, (error, buffer) => {
+      if (error) {
+        res.statusCode = 404;
+        res.end();
+        return;
+      }
+      res.statusCode = 200;
+      res.setHeader('content-type', 'image/webp');
+      res.setHeader('content-length', String(buffer.length));
+      res.setHeader('cache-control', 'public, max-age=604800, immutable');
+      res.end(req.method === 'HEAD' ? undefined : buffer);
+    });
+  }
+
+  /**
+   * Cosmetic art lives in three folders only:
+   * `/cosmetic/frames/<name>.webp`, `/cosmetic/detail/<name>.webp` (the big
+   * frame art shown in the detail modal) and `/cosmetic/atmospheres/<name>.webp`
+   * (theme wallpapers). The folder is mapped through a fixed table, so a
+   * crafted path can never escape the asset root.
+   */
+  const COSMETIC_KINDS = {
+    frames: 'frames',
+    detail: path.join('frames', 'detail'),
+    atmospheres: 'atmospheres',
+  };
+
+  function serveCosmetic(req, res) {
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      res.statusCode = 405;
+      res.end();
+      return;
+    }
+    const pathname = String(req.url || '').split('?')[0];
+    const parts = pathname.split('/').filter(Boolean);
+    const [kind, name] = parts.slice(-2);
+    const dir = COSMETIC_KINDS[kind];
+    if (!dir || !/^[a-z0-9_]+\.webp$/i.test(String(name || ''))) {
+      res.statusCode = 404;
+      res.end();
+      return;
+    }
+    sendWebp(req, res, path.join(COSMETIC_ROOT, dir, name));
   }
 
   const serveIcon = serveArt(ICON_ROOT);
@@ -1103,6 +1199,11 @@ export function apply(ctx) {
       webCtx.effect(
         () => webCtx.webServer.register({ kind: 'prefix', path: levelPath, handler: serveLevel }),
         `dsh-codequest: levels ${levelPath}`,
+      );
+      const cosmeticPath = `${prefix}${PREFIX}/cosmetic`;
+      webCtx.effect(
+        () => webCtx.webServer.register({ kind: 'prefix', path: cosmeticPath, handler: serveCosmetic }),
+        `dsh-codequest: cosmetics ${cosmeticPath}`,
       );
     }
   });

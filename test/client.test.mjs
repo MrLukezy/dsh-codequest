@@ -7,6 +7,7 @@
  * 要求破解时先劝阻，至少 5 次（第 6 次才放行 `POST /dsh-codequest/crack`）。
  */
 let captured = null;
+import fs from 'node:fs';
 
 /** In-memory stand-ins so the HUD preference rules can be exercised. */
 const store = new Map();
@@ -164,6 +165,8 @@ if (hud.readHudMode() !== 'pill') throw new Error('reopening the card should bri
 // A remembered position outside the current viewport falls back to the corner.
 if (hud.clampHudPos({ x: 5000, y: 5000 }) !== null) throw new Error('an off-screen position must be dropped');
 if (hud.clampHudPos({ x: 100, y: 120 }) === null) throw new Error('an on-screen position must be kept');
+if (hud.clampHudPos({ right: 16, bottom: 92 }) === null) throw new Error('a bottom-right anchor must be kept');
+if (hud.clampHudPos({ right: 5000, bottom: 92 }) !== null) throw new Error('an off-screen bottom-right anchor must be dropped');
 console.log('hud modes:', cases.length + 4, 'checks');
 
 // Card effects default on; each one can be switched off without touching the others.
@@ -255,8 +258,8 @@ if (calls.length === 0) throw new Error('the film never touched the canvas');
 if (film.spec.legendary.count <= film.spec.common.count) throw new Error('legendary must burst harder than common');
 console.log('unlock film:', categories.length, 'recipes,', drawn, 'draws,', calls.length, 'canvas ops');
 
-// --- unlock film: blank closes, content does not --------------------------
-// 点空白直接关闭（播放中也一样），点徽章/文字/按钮不能误关。
+// --- unlock film: blank skips to the end, then opens the detail ------------
+// 播放中点空白 = 先跳到结尾（不关闭、不进详情），点徽章/文字/按钮不能误触。
 const views = clientModule.__views;
 const filmItem = {
   id: 'film_probe',
@@ -305,11 +308,13 @@ if (filmSeam.phaseAt(0.09) !== 'glow' || filmSeam.phaseAt(0.1) !== 'burst' || fi
   || filmSeam.phaseAt(0.46) !== 'desc' || filmSeam.phaseAt(0.72) !== 'settle') {
   throw new Error('the stamp phases must land early and in order');
 }
-// 播放中点空白 = 直接关闭，并补记已看。
+// 播放中点空白 = 跳到结尾并补记已看，但浮层留着。
 playing.props.onClick();
-if (closed !== 1 || done !== 1) throw new Error(`blank click must close and mark seen (done=${done}, closed=${closed})`);
+if (closed !== 0 || detail !== 0 || done !== 1) {
+  throw new Error(`blank click during playback must skip to the end (done=${done}, closed=${closed}, detail=${detail})`);
+}
 
-// 播完（preview 直接给终态）后，关闭与看详情必须真的生效。
+// 播完（preview 直接给终态）后：底部只剩一个分享按钮，点空白才进详情。
 done = 0;
 closed = 0;
 detail = 0;
@@ -320,14 +325,16 @@ const ended = mount({
   onOpenDetail: () => { detail += 1; },
 });
 const actions = actionsOf(ended);
-if (!actions) throw new Error('finished film must show close/detail actions');
-actions.children[0].props.onClick({ stopPropagation() {} });
-if (closed !== 1) throw new Error(`close button must call onClose (got ${closed})`);
+if (!actions) throw new Error('finished film must show the share action');
+if (actions.children.length !== 1) throw new Error('the finished film must offer share only');
+const shareButton = actions.children[0];
+if (!String(shareButton.children[0]).includes('filmShare')) throw new Error('the share action must use the filmShare label');
+shareButton.props.onClick({ stopPropagation() {} });
+if (closed !== 0 || detail !== 0) throw new Error('the share button must not close the film');
 ended.props.onClick();
-if (closed !== 2) throw new Error('backdrop after the film ended should close it');
-actions.children[1].props.onClick({ stopPropagation() {} });
-if (detail !== 1) throw new Error(`detail button must call onOpenDetail (got ${detail})`);
-console.log('unlock film: blank/close/detail wired');
+if (detail !== 1) throw new Error(`backdrop after the film ended must open the detail (got ${detail})`);
+if (closed !== 0) throw new Error('backdrop must not close the film once it has ended');
+console.log('unlock film: skip/share/detail wired');
 
 // --- level up: banner + rolling level + dissolving title --------------------
 const collect = (node, cls, out = []) => {
@@ -470,6 +477,284 @@ if (update.latest([{ version: '0.9.0' }, { version: '0.10.1' }, { version: '0.10
 }
 if (update.latest([]) !== null) throw new Error('an empty market list has no version');
 console.log('update tip: semver compare + newest stable market version');
+
+// --- 外观：主题解锁规则 / 变量写入 / 衣柜格子 ------------------------------
+// 主题来自 Host 的 /cosmetics 目录；解锁只看成就与积分，不影响任何成就判定。
+const look = clientModule.__look;
+if (!look) throw new Error('missing the look test seam');
+const lookData = {
+  progress: { points: 300, unlocked: 4, total: 8 },
+  achievements: [{ id: 'night_owl', unlockedAt: 1 }],
+};
+if (!look.unlocked({ id: 'a', unlock: { type: 'default' } }, lookData)) throw new Error('the default theme is always owned');
+if (!look.unlocked({ id: 'a', unlock: { type: 'achievement', anyOf: ['night_owl'] } }, lookData)) {
+  throw new Error('an unlocked achievement must unlock its theme');
+}
+if (look.unlocked({ id: 'a', unlock: { type: 'achievement', anyOf: ['tokens_1m'] } }, lookData)) {
+  throw new Error('a missing achievement must keep the theme locked');
+}
+if (!look.unlocked({ id: 'a', unlock: { type: 'title', minPoints: 300 } }, lookData)) {
+  throw new Error('points must unlock a title-gated theme');
+}
+if (look.unlocked({ id: 'a', unlock: { type: 'title', minPoints: 301 } }, lookData)) {
+  throw new Error('a theme above the point total must stay locked');
+}
+if (!look.unlocked({ id: 'a', unlock: { type: 'collection', ratio: 0.5 } }, lookData)) {
+  throw new Error('half the collection must unlock a collection theme');
+}
+if (look.unlocked({ id: 'a', unlock: { type: 'collection', ratio: 0.6 } }, lookData)) {
+  throw new Error('a theme above the collection ratio must stay locked');
+}
+
+// 主题变量写到 <html>：默认主题不接管品牌色，选了皮肤才覆盖。
+const cssVars = new Map();
+const attrs = {};
+globalThis.document = {
+  documentElement: {
+    style: {
+      setProperty: (key, value) => cssVars.set(key, value),
+      removeProperty: (key) => cssVars.delete(key),
+    },
+    setAttribute: (key, value) => {
+      attrs[key] = value;
+    },
+  },
+};
+look.apply({
+  id: 'midnight',
+  mode: 'dark',
+  vars: { accent: '#c9b87a', bg0: '#0a0b16' },
+  atmosphere: '/theme-atmospheres/midnight.webp?v=3',
+});
+if (cssVars.get('--cqk-accent') !== '#c9b87a') throw new Error('the theme accent must land in CSS');
+if (attrs['data-cqk-theme'] !== 'midnight') throw new Error('the theme id must be exposed for CSS');
+if (!String(cssVars.get('--cqk-atmo')).includes('/cosmetic/atmospheres/midnight.webp')) {
+  throw new Error(`the atmosphere must resolve to the Host asset route, got ${cssVars.get('--cqk-atmo')}`);
+}
+look.apply({ id: 'default', mode: 'dark', vars: { accent: '#d4a574' } });
+if (cssVars.has('--cqk-accent')) throw new Error('the default theme must leave the DSH brand color alone');
+if (cssVars.has('--cqk-atmo')) throw new Error('the default theme must not paint an atmosphere');
+if (attrs['data-cqk-theme'] !== 'default') throw new Error('the default theme must still be recorded');
+
+// 衣柜：锁住的显示 🔒，当前主题高亮，氛围图用 Host 路由。
+look.setCatalog({
+  themes: [
+    { id: 'default', name: '星渚', unlock: { type: 'default' }, preview: { bg0: '#0a0d12', accent: '#d4a574' } },
+    { id: 'midnight', name: '夜猫子', mode: 'dark', unlock: { type: 'achievement', anyOf: ['night_owl'] }, atmosphere: '/theme-atmospheres/midnight.webp', preview: {} },
+    { id: 'vault', name: '金库', unlock: { type: 'achievement', anyOf: ['tokens_1m'] }, preview: {} },
+  ],
+});
+const lookTree = views.LookPanel({ data: { ...lookData, prefs: { theme: 'midnight' } }, t: (k) => k });
+const lookHtml = JSON.stringify(lookTree);
+for (const text of ['星渚', '夜猫子', '金库', 'lookLocked', 'cq-lookcard on', 'cq-lookcard locked']) {
+  if (!lookHtml.includes(text)) throw new Error(`the wardrobe must render ${text}`);
+}
+if (!lookHtml.includes('/cosmetic/atmospheres/midnight.webp')) {
+  throw new Error('the wardrobe swatch must use the Host atmosphere route');
+}
+console.log('look: theme gates + CSS vars + wardrobe grid');
+
+// --- 卡框：成就自带 / 通用卡框 / 详情大图 ---------------------------------
+// 卡框跟着解锁它的成就走；衣柜里选的通用卡框只补位，不抢专属卡框。
+const themeList = look.catalog().themes;
+look.setCatalog({
+  themes: themeList,
+  frames: [
+    { id: 'frame_report', rarity: 'rare', nameZh: '周报边框', unlock: 'report_writer', contentScale: 0.92 },
+    { id: 'frame_actor', rarity: 'epic', nameZh: '演员边框', unlock: 'actor', contentScale: 1 },
+  ],
+  sound: { packs: [], free: [], styles: {} },
+});
+if (!clientModule.__store.data) throw new Error('the store must be seeded before the card tests');
+clientModule.__store.data.prefs = { theme: 'default', frame: null };
+
+const framedItem = {
+  id: 'report_writer',
+  name: '周报代写',
+  desc: '把周报写成一篇小作文',
+  cond: '写 10 次周报',
+  icon: '📝',
+  rarity: 'rare',
+  category: 'text',
+  points: 10,
+  ratio: 1,
+  value: 10,
+  target: 10,
+  unlockedAt: 1,
+};
+const ownCard = JSON.stringify(views.AchievementCard({ item: framedItem, t: (key) => key }));
+for (const text of ['has-frame', 'cq-frameart', '/cosmetic/frames/frame_report.webp', '--cq-frame-scale']) {
+  if (!ownCard.includes(text)) throw new Error(`an achievement with its own frame must render ${text}`);
+}
+
+// 通用卡框：没有专属卡框的成就也能套上。
+clientModule.__store.data.prefs.frame = 'frame_actor';
+const otherItem = { ...framedItem, id: 'some_other_goal', name: '别的成就' };
+const otherCard = JSON.stringify(views.AchievementCard({ item: otherItem, t: (key) => key }));
+if (!otherCard.includes('/cosmetic/frames/frame_actor.webp')) {
+  throw new Error('the universal frame must apply to cards without their own frame');
+}
+// 专属卡框优先于通用卡框。
+const stillOwn = JSON.stringify(views.AchievementCard({ item: framedItem, t: (key) => key }));
+if (!stillOwn.includes('frame_report')) throw new Error('the own frame must win over the universal one');
+clientModule.__store.data.prefs.frame = null;
+
+// 锁住的成就不挂卡框（会剧透）。
+const lockedCard = JSON.stringify(views.AchievementCard({ item: { ...framedItem, unlockedAt: 0 }, t: (key) => key }));
+if (lockedCard.includes('has-frame')) throw new Error('a locked achievement must not wear its frame yet');
+
+// 详情弹窗用 1200px 大图。
+const detailTree = views.AchievementDetail({
+  item: framedItem,
+  t: (key) => key,
+  data: { achievements: [framedItem], progress: { unlocked: 1, total: 2, points: 10 } },
+  onPick: () => {},
+  onClose: () => {},
+  onPlayFilm: () => {},
+});
+const detailHtml = JSON.stringify(detailTree);
+if (!detailHtml.includes('cq-framedetail')) throw new Error('the detail modal must paint the big frame art');
+if (!detailHtml.includes('/cosmetic/detail/frame_report.webp')) {
+  throw new Error('the detail modal must use the 1200px frame asset');
+}
+
+// 衣柜里列出卡框，并标出锁住的那个。
+const frameLook = JSON.stringify(views.LookPanel({ data: { ...lookData, achievements: [{ id: 'report_writer', unlockedAt: 1 }], prefs: { theme: 'default', frame: null } }, t: (key) => key }));
+for (const text of ['周报边框', '演员边框', 'data-frame-id', '/cosmetic/frames/frame_report.webp', 'lookLocked']) {
+  if (!frameLook.includes(text)) throw new Error(`the wardrobe must list ${text}`);
+}
+console.log('frames: own / universal / detail / wardrobe');
+
+// --- 音效：合成器 + 偏好 + 衣柜试听 ----------------------------------------
+// 28 个音色包都是 WebAudio 现场合成；没有 AudioContext（Node）时必须静默不抛。
+const sound = clientModule.__sound;
+if (typeof sound.synth !== 'function') throw new Error('the inlined synth must be reachable');
+clientModule.__store.data.prefs = { theme: 'default', frame: null, sound: { enabled: true, volume: 0.4, pack: 'tactical' } };
+const prefsNow = sound.prefs();
+if (!prefsNow.enabled || prefsNow.volume !== 0.4 || prefsNow.pack !== 'tactical') {
+  throw new Error(`sound prefs must come from the Host, got ${JSON.stringify(prefsNow)}`);
+}
+sound.play('achievement-hover', { force: true }); // 没有 AudioContext：安静地什么都不做
+console.log('sound: prefs + silent fallback without AudioContext');
+
+// 假 AudioContext：形状对齐 WebAudio，用来验证内联合成器真的能跑完 28 个包。
+function fakeNode() {
+  const param = {
+    value: 0,
+    setValueAtTime() {},
+    linearRampToValueAtTime() {},
+    exponentialRampToValueAtTime() {},
+    setTargetAtTime() {},
+  };
+  const node = {
+    type: 'sine',
+    Q: param,
+    gain: param,
+    frequency: param,
+    detune: param,
+    pan: param,
+    buffer: null,
+    curve: null,
+    connect() {},
+    disconnect() {},
+    start() {},
+    stop() {},
+    setPeriodicWave() {},
+    setValueCurveAtTime() {},
+  };
+  return node;
+}
+globalThis.window.AudioContext = class {
+  constructor() {
+    this.currentTime = 0;
+    this.state = 'running';
+    this.sampleRate = 48000;
+    this.destination = fakeNode();
+  }
+  createGain() { return fakeNode(); }
+  createOscillator() { return fakeNode(); }
+  createBiquadFilter() { return fakeNode(); }
+  createBufferSource() { return fakeNode(); }
+  createStereoPanner() { return fakeNode(); }
+  createBuffer() { return { getChannelData: () => new Float32Array(256), length: 256 }; }
+  createPeriodicWave() { return {}; }
+  resume() { return Promise.resolve(); }
+};
+
+const packs = ['studio', 'tactical', 'arcade', 'vault', 'combo', 'echo'];
+for (const pack of packs) {
+  for (const kind of ['nav-hover', 'session-hover', 'achievement-hover', 'preview']) {
+    sound.play(kind, { pack, force: true });
+  }
+}
+// 目录里 28 个包都必须在合成器里有对应音型（MOTIFS），否则会静默退回 studio。
+const catalogueJson = JSON.parse(fs.readFileSync(new URL('../cosmetics.json', import.meta.url), 'utf8'));
+const allPacks = catalogueJson.sound.packs.map((pack) => pack.id);
+if (allPacks.length !== 28) throw new Error(`expected 28 sound packs, got ${allPacks.length}`);
+const { __sound } = clientModule;
+for (const pack of allPacks) {
+  __sound.synth(pack, 'achievement-hover', {
+    ctx: new globalThis.window.AudioContext(),
+    dest: (() => {
+      const scratch = new globalThis.window.AudioContext();
+      return scratch.createGain();
+    })(),
+    gain: 0.3,
+    seed: 3,
+  });
+}
+console.log('sound: 6 packs × 4 kinds + all', allPacks.length, 'catalogue packs synthesise');
+
+// 衣柜里的音效区：锁住的包显示 🔒，已解锁的包直接列出。
+look.setCatalog({
+  themes: themeList,
+  frames: [],
+  sound: {
+    packs: [
+      { id: 'studio', nameZh: '录音台', descZh: '干净玻璃嘀嗒', unlock: null },
+      { id: 'combo', nameZh: '连击音阶', descZh: '小有规模', unlock: 'tokens_10m' },
+    ],
+    free: ['studio'],
+    styles: {},
+  },
+});
+const soundLook = JSON.stringify(
+  views.LookPanel({
+    data: { ...lookData, achievements: [], prefs: { theme: 'default', frame: null, sound: { enabled: true, volume: 0.5, pack: 'studio' } } },
+    t: (key) => key,
+  }),
+);
+for (const text of ['录音台', '连击音阶', 'data-pack-id', 'soundTitle', 'soundVolume', 'lookLocked']) {
+  if (!soundLook.includes(text)) throw new Error(`the wardrobe must render ${text}`);
+}
+console.log('sound: wardrobe packs + volume row');
+
+// --- 皮肤粒子：19 种 fx.kind 都有粒子配方 ----------------------------------
+// 目录里每个带 fx 的主题都必须能在客户端找到对应 emoji 组，否则皮肤是「哑」的。
+const skinFxKinds = [...new Set(catalogueJson.themes.filter((theme) => theme.fx).map((theme) => theme.fx.kind))];
+if (skinFxKinds.length < 18) throw new Error(`expected the full skin-fx set, got ${skinFxKinds.length}`);
+for (const kind of skinFxKinds) {
+  const layer = clientModule.__views.SkinFx({ fx: { kind, intensity: 2 } });
+  if (!layer || layer.props.className !== 'cq-skinfx') throw new Error(`missing skin fx layer for ${kind}`);
+  if (layer.props['data-fx'] !== kind) throw new Error(`the fx layer must be tagged with ${kind}`);
+  if (layer.children.length !== 14) throw new Error(`${kind} must render 6 + intensity*4 particles, got ${layer.children.length}`);
+  const first = layer.children[0];
+  if (!first.children[0]) throw new Error(`${kind} must render a glyph`);
+  for (const key of ['--x', '--s', '--d', '--delay', '--o']) {
+    if (!(key in first.props.style)) throw new Error(`${kind} particles need ${key}`);
+  }
+}
+if (clientModule.__views.SkinFx({ fx: { kind: 'no-such-fx' } }) !== null) {
+  throw new Error('an unknown fx kind must render nothing');
+}
+if (clientModule.__views.SkinFx({ fx: null }) !== null) throw new Error('no fx means no layer');
+
+// 主题切换会带着 fx 一起走：默认主题清空。
+look.apply({ id: 'midnight', mode: 'dark', vars: {}, fx: { kind: 'stars', intensity: 1 } });
+if (!look.fx() || look.fx().kind !== 'stars') throw new Error('the theme must expose its skin fx');
+look.apply({ id: 'default', mode: 'dark', vars: {}, fx: { kind: 'stars', intensity: 1 } });
+if (look.fx() !== null) throw new Error('the default theme must not carry skin fx');
+console.log('skin fx:', skinFxKinds.length, 'kinds × particles');
 
 // 市场最新版 > 当前版时才提示；同版本、已忽略的版本都不提示。
 globalThis.fetch = async () => ({

@@ -31,6 +31,10 @@ export class CloudClient {
 
   /** @returns {Promise<any>} */
   async request(path, { method = 'GET', body, auth = true } = {}) {
+    // The base is a build-time constant, so an empty one means the build (or a
+    // hand-edited state) is broken. Say that plainly instead of letting fetch
+    // throw "Failed to parse URL from /auth/dsh".
+    if (!this.base) throw new CloudError('cloud_base_missing', 0);
     const url = `${this.base}${path}`;
     const headers = { 'Content-Type': 'application/json' };
     if (auth && this.token) headers.Authorization = `Bearer ${this.token}`;
@@ -82,7 +86,8 @@ export class CloudClient {
 
   /**
    * Passwordless sign-in with the DeepSeek account already signed into the
-   * Harness. The Host computes the signature; this only forwards it.
+   * Harness. The Host uploads the identity it read locally; the server creates
+   * or hits the account by `accountKey` and returns a token.
    */
   async dshLogin(payload) {
     const data = await this.request('/auth/dsh', {

@@ -35,11 +35,6 @@ const STEAM_RETURN =
   process.env.STEAM_RETURN ||
   `${process.env.STEAM_REALM || "http://localhost:3010"}${process.env.BASE_PATH || "/codequest"}/api/auth/steam/callback`;
 /**
- * 与 dsh-codequest 插件共享的签名密钥：插件用它在本地证明「这条身份来自本机
- * 已登录的 DeepSeek 账号」，服务端据此免密建号。留空则该登录方式关闭。
- */
-const DSH_SHARED_SECRET = process.env.DSH_SHARED_SECRET || "change-me-codequest-shared-secret";
-/**
  * 分享页对外用的站点地址。反向代理后面 req.host 是内网地址，所以显式配置，
  * 生成的分享链接形如 `${PUBLIC_BASE}${BASE_PATH}/s/<id>`。
  */
@@ -746,30 +741,18 @@ api.post("/auth/devices/revoke-others", authMiddleware, (req, res) => {
 });
 
 /**
- * DeepSeek 账号免密登录：插件在 Host 侧读到本机已登录的 DeepSeek 身份后，
- * 用共享密钥对 `accountKey|contact` 签名再发过来。首次登录自动建号，
- * 之后按 `dsh_account_id` 直接命中同一个账号。
+ * DeepSeek 账号免密登录：插件把本机已登录的 DeepSeek 身份直接上传
+ * （accountKey / contact / name / avatarUrl），服务端不再验签，按
+ * `dsh_account_id` 建号或命中同一个账号。已有同邮箱账号时自动绑定，
+ * 历史成就不会丢。
  */
 api.post("/auth/dsh", (req, res) => {
-  if (!DSH_SHARED_SECRET) {
-    return res.status(503).json({ ok: false, error: "dsh_login_disabled" });
-  }
   const accountKey = String(req.body?.accountKey || "").trim();
   const contact = String(req.body?.contact || "").trim().toLowerCase();
   const name = String(req.body?.name || "").trim();
   const avatarUrl = String(req.body?.avatarUrl || "").trim() || null;
-  const signature = String(req.body?.signature || "").trim().toLowerCase();
   if (!accountKey || accountKey.length > 128) {
     return res.status(400).json({ ok: false, error: "invalid_account" });
-  }
-  const expected = crypto
-    .createHmac("sha256", DSH_SHARED_SECRET)
-    .update(`${accountKey}|${contact}`)
-    .digest("hex");
-  const given = Buffer.from(signature, "utf8");
-  const want = Buffer.from(expected, "utf8");
-  if (given.length !== want.length || !crypto.timingSafeEqual(given, want)) {
-    return res.status(401).json({ ok: false, error: "bad_signature" });
   }
 
   const now = Date.now();

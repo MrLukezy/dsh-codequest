@@ -30,7 +30,6 @@ const child = spawn(process.execPath, ['server.mjs'], {
     ...process.env,
     PORT: String(port),
     CODEQUEST_DATA_DIR: dataDir,
-    DSH_SHARED_SECRET: 'test-shared-secret',
     ADMIN_PASS: 'test-admin-pass',
   },
   stdio: 'ignore',
@@ -202,6 +201,38 @@ try {
   const legacyRow = legacyDevices.body.items.find((item) => item.deviceId === 'legacyDev');
   assert(legacyRow && legacyRow.legacy === true, 'the adopted row should be flagged as legacy');
   assert(legacyDevices.body.total.totalTokens === 500, `legacy total should stay 500, got ${legacyDevices.body.total.totalTokens}`);
+
+  // --- passwordless login: identity is uploaded, no signature involved -----
+  const dshFirst = await request('/auth/dsh', {
+    method: 'POST',
+    body: {
+      accountKey: 'dsh-account-1',
+      contact: 'dsh@test.dev',
+      name: 'DSH 玩家',
+      avatarUrl: '',
+      deviceId: 'devD1',
+      deviceLabel: 'Windows · x64',
+    },
+  });
+  assert(
+    dshFirst.status === 200 && dshFirst.body.token,
+    `uploading the identity should sign in: ${JSON.stringify(dshFirst.body)}`,
+  );
+  assert(dshFirst.body.created === true, 'the first upload should create the account');
+
+  const dshAgain = await request('/auth/dsh', {
+    method: 'POST',
+    body: { accountKey: 'dsh-account-1', contact: 'dsh@test.dev', name: 'DSH 玩家', deviceId: 'devD2', deviceLabel: 'macOS · arm64' },
+  });
+  assert(dshAgain.status === 200, `second upload failed: ${JSON.stringify(dshAgain.body)}`);
+  assert(dshAgain.body.created === false, 'a known accountKey must not create a second account');
+  assert(
+    dshAgain.body.user && dshAgain.body.user.id === dshFirst.body.user.id,
+    'both uploads must land on the same account',
+  );
+
+  const dshNoKey = await request('/auth/dsh', { method: 'POST', body: { contact: 'x@test.dev' } });
+  assert(dshNoKey.status === 400 && dshNoKey.body.error === 'invalid_account', 'an upload without accountKey must be rejected');
 
   console.log('server multi-device test: ok');
 } finally {
