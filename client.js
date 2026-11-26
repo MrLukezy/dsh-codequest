@@ -2579,6 +2579,37 @@ html[data-cqk-theme]:not([data-cqk-theme="default"]) .cq-film{
 /* 镭射已经跟手了，就别再叠原来那道一次性扫光 */
 .cq-card.holo::after{opacity:0!important;animation:none!important}
 @media (prefers-reduced-motion:reduce){.cq-card.holo{transform:none}.cq-holo,.cq-glare{display:none}}
+/* 竖版收藏卡：3:4.3，上半插画、下半信息；卡面不开 overflow:hidden，
+   否则 preserve-3d 会被压平成 2D，图标与文字的视差就没了。 */
+.cq-grid{grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:10px}
+.cq-card{flex-direction:column;align-items:stretch;gap:0;padding:0;min-height:0;overflow:visible;
+  border-radius:14px;aspect-ratio:3/4.3}
+.cq-cardtop{position:relative;flex:none;height:52%;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;border-radius:13px 13px 0 0;transform:translateZ(10px);
+  background:
+    radial-gradient(120% 92% at 50% 0%,color-mix(in srgb,var(--cq-r) 36%,transparent),transparent 64%),
+    linear-gradient(180deg,color-mix(in srgb,var(--cq-r) 18%,var(--dsw-alias-bg-layer-1,#fff)),
+      color-mix(in srgb,var(--cq-r) 5%,transparent) 96%)}
+.cq-rar{position:absolute;top:6px;left:6px;z-index:2;font-size:8px;font-weight:900;letter-spacing:.09em;
+  text-transform:uppercase;color:#fff;padding:2px 6px;border-radius:6px;
+  background:color-mix(in srgb,var(--cq-r) 82%,#111);box-shadow:0 2px 8px color-mix(in srgb,var(--cq-r) 45%,transparent)}
+.cq-icon{width:62px;height:62px;border-radius:18px;transform:translateZ(34px)}
+.cq-card.has-frame .cq-icon{transform:translateZ(34px) scale(var(--cq-frame-scale,1))}
+.cq-card:hover .cq-icon{transform:translateZ(34px) scale(1.06)}
+.cq-lock{position:absolute;right:6px;bottom:6px;z-index:2;font-size:11px;line-height:1;padding:3px;border-radius:8px;
+  background:color-mix(in srgb,var(--dsw-alias-bg-layer-1,#fff) 84%,transparent)}
+.cq-card .cq-newbadge{top:5px;right:5px;font-size:8px;padding:2px 5px}
+.cq-cardbody{flex:1;min-height:0;display:flex;flex-direction:column;padding:8px 9px 9px;transform:translateZ(18px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.cq-cardbody .cq-cname{font-size:11px;line-height:1.3}
+.cq-cardbody .cq-cdesc{margin-top:2px;font-size:9.5px;line-height:1.35;-webkit-line-clamp:2}
+.cq-cardbody .cq-prog{margin-top:auto}
+.cq-cardbody .cq-meta{margin-top:4px;font-size:9px}
+.cq-secretcard{flex-direction:row;align-items:center;gap:10px;aspect-ratio:auto;min-height:150px;padding:12px}
+/* 悬停兜底：脚本没跑也有固定角度的立体感与一层静态箔（:not 让位给跟手的 .holo） */
+.cq-card:not(.holo):hover{transform:perspective(820px) rotateX(4deg) rotateY(-4deg) translateY(-3px)}
+.cq-card:not(.holo):hover .cq-holo{opacity:calc(var(--holo-k) * .34)}
+.cq-card:not(.holo):hover .cq-glare{opacity:calc(var(--holo-k) * .22)}
 /* 衣柜：卡框格子用真实素材做缩略图 */
 .cq-lookframes .cq-lookswatch{background-size:100% 100%;background-repeat:no-repeat;
   background-color:color-mix(in srgb,var(--dsw-alias-bg-layer-2,#f5f6f8) 88%,transparent)}
@@ -3436,6 +3467,9 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
           // 分层镭射：指针位置驱动倾斜与彩虹箔，离开复位。
           onPointerMove: holoK ? holoTrack : undefined,
           onPointerLeave: holoK ? holoReset : undefined,
+          // 同一套逻辑再挂一遍鼠标事件：某些运行时只派发 MouseEvent，pointer 不触发时也能跟手。
+          onMouseMove: holoK ? holoTrack : undefined,
+          onMouseLeave: holoK ? holoReset : undefined,
           tabIndex: 0,
           title: secret ? t('secretHint') : `${item.cond}\n${fmtInt(item.value)} / ${fmtInt(item.target)}`,
           onClick: activate,
@@ -3449,49 +3483,56 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
         frame ? h('span', { className: 'cq-frameart', 'aria-hidden': 'true' }) : null,
         holoK ? h('span', { className: 'cq-holo', 'aria-hidden': 'true' }) : null,
         holoK ? h('span', { className: 'cq-glare', 'aria-hidden': 'true' }) : null,
+        // 上半：插画区（稀有度封条 + 徽记 + NEW/锁徽标）
         h(
           'div',
-          { className: 'cq-icon' },
-          artUrl && !secret
-            ? h('img', {
-                src: artUrl,
-                alt: '',
-                loading: 'lazy',
-                decoding: 'async',
-                onError: (event) => {
-                  const img = event.currentTarget;
-                  img.style.display = 'none';
-                  const fallback = img.nextElementSibling;
-                  if (fallback) fallback.style.display = 'flex';
-                },
-              })
-            : null,
+          { className: 'cq-cardtop' },
+          h('span', { className: 'cq-rar' }, secret ? '???' : t(item.rarity)),
           h(
-            'span',
-            { style: { display: artUrl && !secret ? 'none' : 'flex' } },
-            secret ? '🔒' : item.icon,
+            'div',
+            { className: 'cq-icon' },
+            artUrl && !secret
+              ? h('img', {
+                  src: artUrl,
+                  alt: '',
+                  loading: 'lazy',
+                  decoding: 'async',
+                  onError: (event) => {
+                    const img = event.currentTarget;
+                    img.style.display = 'none';
+                    const fallback = img.nextElementSibling;
+                    if (fallback) fallback.style.display = 'flex';
+                  },
+                })
+              : null,
+            h(
+              'span',
+              { style: { display: artUrl && !secret ? 'none' : 'flex' } },
+              secret ? '🔒' : item.icon,
+            ),
           ),
-        ),
-        locked ? h('span', { className: 'cq-lock' }, '🔒') : null,
-        isNew
-          ? h(
-              'button',
-              {
-                type: 'button',
-                className: 'cq-newbadge',
-                title: t('filmPlay'),
-                'aria-label': t('filmPlay'),
-                onClick: (event) => {
-                  event.stopPropagation();
-                  if (onPlay) onPlay();
+          locked ? h('span', { className: 'cq-lock' }, '🔒') : null,
+          isNew
+            ? h(
+                'button',
+                {
+                  type: 'button',
+                  className: 'cq-newbadge',
+                  title: t('filmPlay'),
+                  'aria-label': t('filmPlay'),
+                  onClick: (event) => {
+                    event.stopPropagation();
+                    if (onPlay) onPlay();
+                  },
                 },
-              },
-              'NEW!',
-            )
-          : null,
+                'NEW!',
+              )
+            : null,
+        ),
+        // 下半：名字 / 条件 / 进度 / 状态
         h(
           'div',
-          { style: { minWidth: 0, flex: 1 } },
+          { className: 'cq-cardbody' },
           h(
             'div',
             { className: 'cq-cname' },

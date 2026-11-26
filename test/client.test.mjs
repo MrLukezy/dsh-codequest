@@ -689,6 +689,28 @@ if (lockedProps.onPointerMove || lockedProps.onPointerLeave) {
 }
 console.log('holo: per-rarity intensity + pointer tilt + touch/reset guards');
 
+// --- 竖版收藏卡：上半插画 / 下半信息，层级顺序固定 ------------------------
+const portrait = views.AchievementCard({ item: holoItems[0], t: (key) => key });
+const portraitKids = portrait.children.filter(Boolean);
+const topIndex = portraitKids.findIndex((node) => node && node.props && node.props.className === 'cq-cardtop');
+const bodyIndex = portraitKids.findIndex((node) => node && node.props && node.props.className === 'cq-cardbody');
+if (topIndex < 0 || bodyIndex < 0) throw new Error('the card must split into an art panel and an info panel');
+if (topIndex > bodyIndex) throw new Error('the art panel must sit above the info panel');
+const artPanel = portraitKids[topIndex];
+const artKids = artPanel.children.filter(Boolean);
+if (!artKids.some((node) => node && node.props && node.props.className === 'cq-rar')) {
+  throw new Error('the art panel must carry the rarity label');
+}
+if (!artKids.some((node) => node && node.props && node.props.className === 'cq-icon')) {
+  throw new Error('the art panel must hold the badge art');
+}
+const infoPanel = portraitKids[bodyIndex];
+const infoKids = infoPanel.children.filter(Boolean).map((node) => (node.props && node.props.className) || '');
+for (const name of ['cq-cname', 'cq-cdesc', 'cq-prog', 'cq-meta']) {
+  if (!infoKids.includes(name)) throw new Error(`the info panel must keep ${name}`);
+}
+console.log('card: portrait layout (art panel → info panel)');
+
 // --- 音效：合成器 + 偏好 + 衣柜试听 ----------------------------------------
 // 28 个音色包都是 WebAudio 现场合成；没有 AudioContext（Node）时必须静默不抛。
 const sound = clientModule.__sound;
