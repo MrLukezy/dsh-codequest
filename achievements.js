@@ -48,6 +48,29 @@ export const CATEGORY_LABELS = {
 const P = { common: 10, rare: 20, epic: 40, legendary: 80 };
 
 /**
+ * Token 里程分：消耗本身就是第三条积分收入（另两条是成就分、每日任务分）。
+ *
+ * 单价定成 **1 分 / 1000 万 token**，是拿真实用量反推的，不是拍的：
+ *   - 本机实测 102 亿 token / 134 枚徽章 3610 分时，里程分是 1021，约占 28%
+ *     —— 一条天天在涨、看得见的收入，但压不过「打成就」；
+ *   - 要 1050 亿 token 才能追平满图鉴（10,490 分），所以长时间里「挂机刷量」
+ *     都赢不了「把成就点亮」，积分榜不会退化成纯 Token 榜；
+ *   - 口径和 Token 榜、Token 类成就完全同源（都读 `metrics.tokens`，含缓存读），
+ *     不另开一套「有效 token」算法，免得同一件事出现两个数字；
+ *   - 纯函数 + 向下取整：只由累计 token 推出，重扫会话不会重复计分，也不用落库。
+ *
+ * 想更狠就把它调大（20M 时本机约 510 分 ≈ 14%），调小则里程分会盖过成就。
+ */
+export const TOKENS_PER_POINT = 10_000_000;
+
+/** 累计 token → 里程分；异常输入按 0 处理，永远不抛。 */
+export function tokenPointsFor(tokens) {
+  const total = Number(tokens);
+  if (!Number.isFinite(total) || total <= 0) return 0;
+  return Math.floor(total / TOKENS_PER_POINT);
+}
+
+/**
  * Reveal threshold for secret achievements: once a goal is this close (0..1)
  * the card flips from a lock to its real name so the last stretch is visible.
  * Easter eggs ignore this and stay locked until they actually fire.
@@ -435,20 +458,44 @@ export const ACHIEVEMENTS = [
 const BY_ID = new Map(ACHIEVEMENTS.map((def) => [def.id, def]));
 
 /**
- * Level curve: nearly flat on purpose. 301 achievements are worth ~9.4k points
+ * Level curve: nearly flat on purpose. 314 achievements are worth 10,490 points
  * in total, so the level should track completion (about 78% of the points
  * reaches the last title) instead of front-loading cheap early levels.
+ * Token 里程分是加分项（见 TOKENS_PER_POINT）：它让重度用户在没点亮全部
+ * 徽章时也能继续升级，但单价定得很高，撑不起一条纯刷量的捷径。
+ *
+ * 硬上限：**60 级封顶**（`MAX_LEVEL`）。加分渠道（里程分）会让积分无限涨，
+ * 没有顶就会出现「距离下一级 -8,000 分」这种界面，也让等级失去终点。
+ * 到顶之后积分照常累加（积分榜、完成度都用它），但等级不再变，进度条按满。
+ */
+export const MAX_LEVEL = 60;
+
+/** 升到满级需要的总分（各级门槛之和，12,272 分）。 */
+export const MAX_LEVEL_POINTS = (() => {
+  let sum = 0;
+  for (let level = 1; level < MAX_LEVEL; level += 1) sum += 150 + 2 * (level - 1);
+  return sum;
+})();
+
+/**
+ * @returns {{level:number, into:number, need:number, floor:number, maxed:boolean, overflow:number}}
+ *   `into/need` 是当前等级的进度（满级时固定按满算），`floor` 是升到本级已花的分，
+ *   `overflow` 是超出满级线的分（只用来展示，积分总数本来就包含它）。
  */
 export function levelFor(points) {
+  const total = Math.max(0, Number(points) || 0);
   let level = 1;
   let need = 150;
   let spent = 0;
-  while (points >= spent + need && level < 60) {
+  while (level < MAX_LEVEL && total >= spent + need) {
     spent += need;
     level += 1;
     need = 150 + 2 * (level - 1);
   }
-  return { level, into: points - spent, need, floor: spent };
+  if (level >= MAX_LEVEL) {
+    return { level: MAX_LEVEL, into: need, need, floor: spent, maxed: true, overflow: Math.max(0, total - MAX_LEVEL_POINTS) };
+  }
+  return { level, into: total - spent, need, floor: spent, maxed: false, overflow: 0 };
 }
 
 export function titleFor(level) {
@@ -471,6 +518,12 @@ export function titleFor(level) {
  */
 export function evaluate(metrics, unlockedAt, now = Date.now(), extra = {}) {
   const unlocked = { ...unlockedAt };
+  // 每日任务领到的积分：不属于任何成就，但等级、HUD、排行榜的「积分」都读
+  // 同一个 total，所以在这里并进来，不另开一套口径。
+  const bonusPoints = Math.max(0, Math.round(Number(extra.bonusPoints) || 0));
+  // Token 里程分：按累计 token 折算，和 Token 榜同源。见 TOKENS_PER_POINT。
+  const tokenTotal = Math.max(0, Number(metrics && metrics.tokens) || 0);
+  const tokenPoints = tokenPointsFor(tokenTotal);
   const items = [];
   const fresh = [];
   let points = 0;
@@ -546,16 +599,29 @@ export function evaluate(metrics, unlockedAt, now = Date.now(), extra = {}) {
     });
   }
 
-  const { level, into, need, floor } = levelFor(points);
+  const totalPoints = points + bonusPoints + tokenPoints;
+  const { level, into, need, floor, maxed, overflow } = levelFor(totalPoints);
   return {
     items,
     unlocked,
     fresh,
-    points,
+    // `points` 一直是「总积分」= 成就分 + 任务分 + Token 里程分，界面和排行榜都只认这个。
+    points: totalPoints,
+    achievementPoints: points,
+    bonusPoints,
+    tokenPoints,
+    // 距离下一个里程分还差多少 token；界面用，判定不读它。
+    tokenPointsNeed: Math.max(0, (tokenPoints + 1) * TOKENS_PER_POINT - tokenTotal),
+    tokenPointsUnit: TOKENS_PER_POINT,
     level,
     levelInto: into,
     levelNeed: need,
     levelFloor: floor,
+    // 满级（60）后 maxed 为 true：进度条按满画，界面上不再写「距离下一级」。
+    maxed,
+    overflow,
+    maxLevel: MAX_LEVEL,
+    maxLevelPoints: MAX_LEVEL_POINTS,
     title: titleFor(level),
   };
 }

@@ -119,4 +119,34 @@ const bareToast = clientModule.__views.QuestToast({
 bareToast.props.onClick();
 assert(fallback[0] === 'done', 'toast click without open-page wiring should dismiss');
 
+// 浮层组件自己也会收到 slot 绑定的 t：它同样可能是「回显 key」的那种。
+// HUD 上出现 `todayTokens 274.15M · streak 5` 就是这条路径漏了回落。
+const textOf = (node, out = []) => {
+  if (node == null || typeof node === 'boolean') return out;
+  if (Array.isArray(node)) {
+    for (const child of node) textOf(child, out);
+    return out;
+  }
+  if (typeof node === 'object') {
+    if (typeof node.type === 'function') {
+      textOf(node.type(node.props || {}), out);
+      return out;
+    }
+    textOf(node.children, out);
+    return out;
+  }
+  out.push(String(node));
+  return out;
+};
+clientModule.__store.data = {
+  prefs: { hud: 'pill' },
+  progress: { level: 22, title: 'AI 编排官', points: 3610, unlocked: 134, total: 314, levelInto: 40, levelNeed: 192 },
+  stats: { tokensToday: 458105286, maxStreak: 5, dailyTokens: {} },
+};
+const overlayCopy = textOf(clientModule.__views.QuestOverlay({ t: (key) => key })).join(' ');
+for (const raw of ['todayTokens', 'streak', 'unlocked', 'points']) {
+  assert(!overlayCopy.includes(raw), `the overlay must not print the raw key ${raw}: ${overlayCopy}`);
+}
+assert(clientModule.__views.QuestOverlay({}).children.length >= 1, 'the overlay must render without props');
+
 console.log('overlay i18n + open-page: ok');

@@ -161,8 +161,27 @@ export class CloudClient {
     return this.request('/auth/devices/revoke-others', { method: 'POST' });
   }
 
+  /**
+   * 反破解彩蛋留痕：`unlock` = 第 6 次真的打开了门，`reset` = 用户在本机
+   * 清空了破解内容。服务器只记录，不清除——清空本机不影响这份历史。
+   * @param {{kind:'unlock'|'reset', attempts:number, unlockedAt?:number, deviceId?:string, deviceLabel?:string}} payload
+   */
+  reportCrack(payload) {
+    // 匿名也能报（服务器按 deviceId 记），所以 token 只是「有就带上」。
+    return this.request('/crack', { method: 'POST', body: payload });
+  }
+
   publicStats() {
     return this.request('/stats/public', { auth: false });
+  }
+
+  /**
+   * 当天由服务器下发的任务清单。只给「今天有哪些任务、目标多少、值多少分」，
+   * 是否完成由本地按真实折叠指标判定（见 quests.js）。
+   * @param {string} dateKey YYYY-MM-DD（本机时区）
+   */
+  dailyQuests(dateKey) {
+    return this.request(`/quests/daily?date=${encodeURIComponent(dateKey)}`, { auth: false });
   }
 
   /**

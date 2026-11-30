@@ -41,6 +41,12 @@ window.__ModuleLoader__.load({
         level: '等级',
         points: '积分',
         nextLevel: '距离下一级',
+        maxed: '已满级',
+        maxedHint: '{n} 级是终点；到顶后积分继续累计，等级不再变',
+        pointsFromBadges: '徽章',
+        pointsFromQuests: '任务',
+        tokenMileage: 'Token 里程',
+        tokenMileageHint: '累计每 {n} Token 换 1 分',
         achievements: '成就',
         dashboard: '数据',
         leaderboard: '排行榜',
@@ -55,13 +61,36 @@ window.__ModuleLoader__.load({
         board_code: '代码块',
         board_today: '今日 Token',
         board_season: '赛季',
+        more: '更多',
+        moreBoards: '其他榜单',
         account: '账号',
+        quests: '任务',
+        questsToday: '今日任务',
+        questClaim: '领取',
+        questClaimed: '已领取',
+        questInProgress: '进行中',
+        questPoints: '任务积分',
+        questClaimable: '可领',
+        questNoTasks: '今天还没拿到任务',
+        questOffline: '任务由服务器下发，刚才没连上',
+        questRetry: '重新获取',
+        questDoneCount: '已完成',
+        questAllDone: '今日任务全部领完',
+        questGained: '积分 +',
+        crackReset: '清空本机破解',
+        crackResetConfirm: '再点一次确认清空',
+        crackResetHint: '只清本机：破解模式关闭、「破解者」收回；服务器上那条记录保留，正好证明你来过。',
+        crackResetDone: '已清空本机破解内容（服务器记录保留）',
+        crackResetFail: '清空失败',
+        crackReported: '服务器已记录',
         unlocked: '已解锁',
         locked: '未解锁',
         all: '全部',
         search: '搜索成就',
         noMatch: '没有匹配的成就',
         recentUnlocks: '最近解锁',
+        sortOrder: '排序',
+        filterCategory: '分类',
         sort_default: '默认',
         sort_closest: '接近达成',
         sort_rare: '稀有度',
@@ -93,6 +122,10 @@ window.__ModuleLoader__.load({
         models: '模型',
         recent: '最近 30 天流量',
         topTools: '常用工具',
+        linkFlow: '模型 × 工具',
+        linkFlowNote: '悬停一条流看它在跑什么',
+        linkFlowCalls: '次调用',
+        linkFlowOther: '其他',
         hourly: '时段分布',
         sentiment: '情绪关键词',
         persona: '文本性格（从你说过的话里读出来的）',
@@ -206,17 +239,12 @@ window.__ModuleLoader__.load({
         hudFxFlow: '流动',
         hudFxColor: '炫彩',
         hudFxLine: '曲线',
-        lookTitle: '外观',
-        lookHint: '主题、卡框与音效，解锁条件跟着成就走',
-        lookLocked: '未解锁',
         soundTitle: '音效',
-        soundHint: '解锁、升级、悬停的提示音；28 个音色包靠成就解锁，试听不消耗什么',
+        soundHint: '解锁、升级、悬停的提示音；开关与音量会跟着账号保存',
         soundOn: '音效已开',
         soundOff: '音效已关',
         soundVolume: '音量',
-        frameTitle: '成就卡框',
-        frameHint: '解锁对应成就后自动挂到那张卡上；也可以挑一个套在所有卡上',
-        frameAuto: '通用卡框：不选就跟成就走',
+        soundPreview: '试听',
         hudBarOpen: '点一下展开卡片',
         hudReset: '复位位置',
         dshAccount: 'DeepSeek 账号',
@@ -304,6 +332,12 @@ window.__ModuleLoader__.load({
         level: 'Level',
         points: 'Points',
         nextLevel: 'To next level',
+        maxed: 'Max level',
+        maxedHint: 'Level {n} is the end; points keep counting, the level does not',
+        pointsFromBadges: 'Badges',
+        pointsFromQuests: 'Quests',
+        tokenMileage: 'Token mileage',
+        tokenMileageHint: '1 point per {n} tokens used',
         achievements: 'Achievements',
         dashboard: 'Stats',
         leaderboard: 'Leaderboard',
@@ -318,13 +352,36 @@ window.__ModuleLoader__.load({
         board_code: 'Code blocks',
         board_today: 'Today tokens',
         board_season: 'Season',
+        more: 'More',
+        moreBoards: 'Other boards',
         account: 'Account',
+        quests: 'Quests',
+        questsToday: "Today's quests",
+        questClaim: 'Claim',
+        questClaimed: 'Claimed',
+        questInProgress: 'In progress',
+        questPoints: 'Quest points',
+        questClaimable: 'claimable',
+        questNoTasks: 'No quests received today',
+        questOffline: 'Quests come from the server, which did not answer',
+        questRetry: 'Fetch again',
+        questDoneCount: 'Done',
+        questAllDone: 'All of today’s quests are claimed',
+        questGained: 'points +',
+        crackReset: 'Clear local crack',
+        crackResetConfirm: 'Click again to confirm',
+        crackResetHint: 'Local only: crack mode off and the badge is taken back; the server keeps its record.',
+        crackResetDone: 'Local crack cleared (the server record stays)',
+        crackResetFail: 'Clear failed',
+        crackReported: 'Recorded on the server',
         unlocked: 'Unlocked',
         locked: 'Locked',
         all: 'All',
         search: 'Search achievements',
         noMatch: 'No matching achievements',
         recentUnlocks: 'Recently unlocked',
+        sortOrder: 'Sort by',
+        filterCategory: 'Category',
         sort_default: 'Default',
         sort_closest: 'Closest',
         sort_rare: 'Rarity',
@@ -356,6 +413,10 @@ window.__ModuleLoader__.load({
         models: 'Models',
         recent: 'Last 30 days',
         topTools: 'Top tools',
+        linkFlow: 'Model × tool',
+        linkFlowNote: 'Hover a ribbon to see what it drives',
+        linkFlowCalls: 'calls',
+        linkFlowOther: 'others',
         hourly: 'Hourly usage',
         sentiment: 'Sentiment',
         persona: 'Text persona (read from what you actually typed)',
@@ -470,17 +531,12 @@ window.__ModuleLoader__.load({
         hudFxFlow: 'Flow',
         hudFxColor: 'Iridescent',
         hudFxLine: 'Curve',
-        lookTitle: 'Look',
-        lookHint: 'Themes, card frames and sound — unlocked by achievements',
-        lookLocked: 'Locked',
         soundTitle: 'Sound',
-        soundHint: 'Ticks for unlocks, level-ups and hovers; 28 packs unlocked by achievements, previewing is free',
+        soundHint: 'Chimes for unlocks, level-ups and hovers; the switch and volume are saved with your account',
         soundOn: 'Sound on',
         soundOff: 'Sound off',
         soundVolume: 'Volume',
-        frameTitle: 'Card frames',
-        frameHint: 'Each frame sticks to the card that unlocks it; you can also pin one to every card',
-        frameAuto: 'Universal frame: pick one, or leave it to each achievement',
+        soundPreview: 'Preview',
         hudBarOpen: 'Click to expand',
         hudReset: 'Reset position',
         dshAccount: 'DeepSeek account',
@@ -656,116 +712,11 @@ function levelArtUrl(level) {
       }
     }
 
-    /**
-     * 外观目录（主题 / 卡框 / 音效包）由 Host 随包下发，第一次用到时拉一次。
-     * 29 套主题来自原版 TokenMonitor；调色板直接写进 CSS 变量，版面仍走
-     * DSH 的别名变量，所以换主题不会把整个页面变成另一套布局。
-     */
-    const EMPTY_COSMETICS = { version: 0, themes: [], frames: [], sound: { packs: [], free: [], styles: {} } };
-    let cosmeticsCache = null;
-    let cosmeticsRequest = null;
-
-    function cosmeticsCatalog() {
-      if (cosmeticsCache) return Promise.resolve(cosmeticsCache);
-      if (!cosmeticsRequest) {
-        cosmeticsRequest = api('/cosmetics')
-          .then((body) => (body && Array.isArray(body.themes) ? body : EMPTY_COSMETICS))
-          .catch(() => EMPTY_COSMETICS)
-          .then((body) => {
-            cosmeticsCache = body;
-            cosmeticsRequest = null;
-            return body;
-          });
-      }
-      return cosmeticsRequest;
-    }
-
-    /** 主题只改这些变量：主色 + 底色 + 氛围图，字号与布局不动。 */
-    const THEME_VARS = {
-      accent: '--cqk-accent',
-      accent2: '--cqk-accent2',
-      accent3: '--cqk-accent3',
-      bg0: '--cqk-bg0',
-      bgMid: '--cqk-bgmid',
-      bgEnd: '--cqk-bgend',
-      text: '--cqk-text',
-      textDim: '--cqk-textdim',
-      borderStrong: '--cqk-border-strong',
-      accentSoft: '--cqk-accent-soft',
-    };
-
-    /** 把一套主题写到 <html> 上：变量给 CSS，data 属性给特效选择器。 */
-    function applyTheme(theme) {
-      const root = typeof document !== 'undefined' ? document.documentElement : null;
-      if (!root || !root.style) return null;
-      const vars = theme && theme.id !== 'default' ? (theme.vars || {}) : {};
-      for (const [key, name] of Object.entries(THEME_VARS)) {
-        if (vars[key]) root.style.setProperty(name, String(vars[key]));
-        else root.style.removeProperty(name);
-      }
-      if (theme && theme.id !== 'default' && theme.atmosphere) {
-        const file = String(theme.atmosphere).split('/').pop().split('?')[0];
-        root.style.setProperty('--cqk-atmo', `url("${apiBase()}/cosmetic/atmospheres/${file}")`);
-      } else {
-        root.style.removeProperty('--cqk-atmo');
-      }
-      root.setAttribute('data-cqk-theme', (theme && theme.id) || 'default');
-      root.setAttribute('data-cqk-mode', (theme && theme.mode) || 'dark');
-      // 皮肤自带的粒子特效（fx）；默认主题与没有 fx 的主题都清空。
-      appliedThemeFx = theme && theme.id !== 'default' && theme.fx && theme.fx.kind !== 'none' ? theme.fx : null;
-      return (theme && theme.id) || 'default';
-    }
-
-    /** 当前皮肤的特效（`{ kind, intensity }`）；没选皮肤时是 null。 */
-    function currentThemeFx() {
-      return appliedThemeFx;
-    }
-
-    let appliedTheme = null;
-    let appliedThemeFx = null;
-
-    /** /state 每轮都会到；只有主题真的换了才重写样式，轮询不抖。 */
-    function applyLook(prefs) {
-      const wanted = (prefs && prefs.theme) || 'default';
-      return cosmeticsCatalog().then((catalogue) => {
-        if (wanted === appliedTheme) return catalogue;
-        const theme =
-          catalogue.themes.find((entry) => entry.id === wanted) ||
-          catalogue.themes.find((entry) => entry.id === 'default') ||
-          null;
-        appliedTheme = wanted;
-        applyTheme(theme);
-        // 皮肤的粒子层挂在页面上，换主题后要让界面重画一次。
-        if (questStore.data) questStore.notify();
-        return catalogue;
-      });
-    }
-
-    /** 主题解锁规则：默认 / 指定成就 / 积分解锁 / 收集度。 */
-    function themeUnlocked(theme, data) {
-      const rule = (theme && theme.unlock) || { type: 'default' };
-      const achievements = (data && data.achievements) || [];
-      const unlocked = new Set(achievements.filter((item) => item && item.unlockedAt).map((item) => item.id));
-      if (rule.type === 'default') return true;
-      if (rule.type === 'achievement') {
-        const anyOf = rule.anyOf || [];
-        return anyOf.length === 0 || anyOf.some((id) => unlocked.has(id));
-      }
-      if (rule.type === 'title') {
-        const points = (data && data.progress && data.progress.points) || 0;
-        return points >= (Number(rule.minPoints) || 0);
-      }
-      if (rule.type === 'collection') {
-        const progress = (data && data.progress) || {};
-        const total = Number(progress.total) || achievements.length || 1;
-        return (Number(progress.unlocked) || unlocked.size) / total >= (Number(rule.ratio) || 1);
-      }
-      return false;
-    }
 
     /* ===================================================================
      * 原版 TokenMonitor 的 UI 合成器（sound/synth.ts 的编译产物，逐字搬来）。
-     * 28 个音效包都是纯 WebAudio 合成——没有音频文件，也不依赖第三方库。
+     * 音色表仍按包名分组（历史数据），但界面只使用内置的 `studio` 一套；
+     * 全部是纯 WebAudio 合成——没有音频文件，也不依赖第三方库。
      * 入口是 synthesizeUiSound(packId, kind, { ctx, dest, gain, seed })：
      * kind 取 preview / nav-hover / session-hover / achievement-hover。
      * =================================================================== */
@@ -1700,13 +1651,12 @@ function synthesizeUiSound(packId, kind, opts) {
     motif.ach(opts);
 }
 
-    /* ---- 音效引擎：音色包与音量来自 Host 的 prefs.sound，AudioContext 懒创建 ---- */
+    /* ---- 音效引擎：开关与音量来自 Host 的 prefs.sound，音色固定 studio，AudioContext 懒创建 ---- */
     function soundPrefs() {
       const prefs = currentPrefs().sound;
       return {
         enabled: prefs ? prefs.enabled !== false : true,
         volume: prefs && typeof prefs.volume === 'number' ? Math.max(0, Math.min(1, prefs.volume)) : 0.35,
-        pack: (prefs && prefs.pack) || 'studio',
       };
     }
 
@@ -1766,7 +1716,7 @@ function synthesizeUiSound(packId, kind, opts) {
       if (ctx.state === 'suspended') void ctx.resume();
       applySoundGain(ctx);
       try {
-        synthesizeUiSound((options && options.pack) || prefs.pack, kind, {
+        synthesizeUiSound((options && options.pack) || 'studio', kind, {
           ctx,
           dest: soundMaster,
           gain: force ? Math.max(prefs.volume, 0.25) : prefs.volume,
@@ -1954,6 +1904,10 @@ function synthesizeUiSound(packId, kind, opts) {
 .cq-title{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .cq-sub{color:var(--dsw-alias-label-secondary,#5b6472);font-size:11.5px}
 .cq-chip{border:1px solid var(--dsw-alias-border-l2,#e3e6eb);border-radius:999px;padding:1px 8px;font-size:10.5px;color:var(--dsw-alias-label-secondary,#5b6472);font-weight:600;white-space:nowrap}
+/* 积分构成（徽章 / 任务 / Token 里程）：比副标题再淡一档，别抢下一级的视线。 */
+.cq-pointssrc{opacity:.78;font-variant-numeric:tabular-nums;cursor:help}
+/* 满级徽标：60 级封顶后挂在「已满级」右边，金底深字，深浅主题都压得住。 */
+.cq-maxbadge{display:inline-block;margin-left:6px;padding:0 5px;border-radius:5px;font-size:9px;font-weight:800;letter-spacing:.06em;color:#3a2a00;background:linear-gradient(135deg,#ffd76a,#f2a93b);vertical-align:middle;cursor:help}
 .cq-btn{border:1px solid var(--dsw-alias-border-l2,#e3e6eb);background:var(--dsw-alias-bg-layer-1,#fff);color:var(--dsw-alias-label-primary,#1f2328);border-radius:8px;padding:5px 12px;font:inherit;font-size:12px;cursor:pointer;transition:border-color .15s,background-color .15s}
 .cq-btn:hover{border-color:var(--dsw-alias-brand-primary,var(--cqk-accent, #4d6bfe))}
 .cq-btn:disabled{opacity:.5;cursor:default}
@@ -1992,10 +1946,62 @@ function synthesizeUiSound(packId, kind, opts) {
 .cq-recentrow{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
 .cq-recentchip{display:flex;align-items:center;gap:5px;border:1px solid var(--dsw-alias-border-l2,#e3e6eb);background:none;border-radius:999px;padding:2px 9px 2px 6px;font:inherit;font-size:11px;color:var(--dsw-alias-label-primary,#1f2328);cursor:pointer;white-space:nowrap}
 .cq-recentchip:hover{background:color-mix(in srgb,var(--cqk-accent, #4d6bfe) 10%,transparent)}
-.cq-filters{display:flex;gap:6px;flex-wrap:wrap}
 .cq-chips{display:flex;flex-wrap:wrap;gap:6px}
+/* 排序 / 分类收成下拉：一个胶囊装下十几种选项，工具栏不再铺满字。 */
+.cq-select{position:relative;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--dsw-alias-border-l2,#e3e6eb);border-radius:999px;padding:2px 4px 2px 9px;font-size:11px;color:var(--dsw-alias-label-secondary,#5b6472);background:none;cursor:pointer;transition:border-color .15s ease,color .15s ease}
+.cq-select:hover{border-color:color-mix(in srgb,var(--cqk-accent,#4d6bfe) 42%,transparent);color:var(--dsw-alias-label-primary,#1f2328)}
+.cq-selecticon{flex:none;font-size:10px;opacity:.7;line-height:1}
+.cq-selectbox{appearance:none;-webkit-appearance:none;border:0;background:none;font:inherit;font-size:11px;color:inherit;padding:0 2px 0 0;cursor:pointer;max-width:160px}
+.cq-selectbox:focus{outline:none}
+.cq-select:focus-within{border-color:var(--cqk-accent,#4d6bfe);box-shadow:0 0 0 2px color-mix(in srgb,var(--cqk-accent,#4d6bfe) 16%,transparent)}
+.cq-select::after{content:'▾';flex:none;font-size:9px;opacity:.55;margin-left:1px}
 .cq-fchip{border:1px solid var(--dsw-alias-border-l2,#e3e6eb);background:none;border-radius:999px;padding:2px 10px;font:inherit;font-size:11px;color:var(--dsw-alias-label-secondary,#5b6472);cursor:pointer}
 .cq-fchip.on{background:color-mix(in srgb,var(--dsw-alias-brand-primary,var(--cqk-accent, #4d6bfe)) 12%,transparent);border-color:color-mix(in srgb,var(--dsw-alias-brand-primary,var(--cqk-accent, #4d6bfe)) 45%,transparent);color:var(--dsw-alias-brand-primary,var(--cqk-accent, #4d6bfe))}
+/* 排行榜：4 个主榜 + 一个「更多」，其余排成第二行，不占默认视线 */
+.cq-boardnav{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.cq-boardmore{display:inline-flex;align-items:center;gap:5px}
+.cq-caret{display:block;width:0;height:0;border-left:3.4px solid transparent;border-right:3.4px solid transparent;border-top:4.4px solid currentColor;opacity:.7;transition:transform .15s ease}
+.cq-boardmore.open .cq-caret{transform:rotate(180deg)}
+.cq-boardextra{animation:cqDailyIn .18s ease-out both}
+.cq-boardextra .cq-fchip{font-size:10.5px}
+/* 清空本机破解内容：卡片角一颗小按钮 + 详情里一段带确认的动作 */
+.cq-crackreset{display:inline-flex;align-items:center;justify-content:center;gap:4px;width:100%;margin-top:7px;padding:4px 8px;font-size:10px;font-weight:700;font-family:inherit;color:#8b93a3;background:transparent;border:1px dashed color-mix(in srgb,#8b93a3 45%,transparent);border-radius:9px;cursor:pointer;transition:color .15s ease,border-color .15s ease,background .15s ease}
+.cq-crackreset:hover{color:#b45309;border-color:color-mix(in srgb,#b45309 50%,transparent);background:color-mix(in srgb,#b45309 6%,transparent)}
+.cq-crackreset.armed{color:#fff;background:#b45309;border-style:solid;border-color:#b45309}
+.cq-cracksec{margin-top:12px;padding-top:12px;border-top:1px dashed var(--dsw-alias-border-l2,#e3e6eb);display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.cq-cracknote{color:#b45309;font-weight:700}
+.cq-crackreported{color:#16a34a;font-weight:700}
+.cq-crackbanner{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:11px;font-size:12px;font-weight:600;color:#166534;background:color-mix(in srgb,#16a34a 9%,transparent);border:1px solid color-mix(in srgb,#16a34a 28%,transparent)}
+/* 每日任务：服务器下发、本地判定，卡片带进度条与领取按钮 */
+.cq-quests{display:flex;flex-direction:column;gap:10px}
+.cq-questhead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cq-questtitle{font-size:15px;font-weight:800}
+.cq-questsub{margin-top:2px;font-size:10.5px;color:var(--dsw-alias-label-secondary,#5b6472);font-variant-numeric:tabular-nums}
+.cq-questpills{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cq-questpill{border:1px solid var(--dsw-alias-border-l2,#e3e6eb);border-radius:999px;padding:3px 10px;font-size:10.5px;font-weight:700;color:var(--dsw-alias-label-secondary,#5b6472);font-variant-numeric:tabular-nums;background:var(--dsw-alias-bg-layer-1,#fff)}
+.cq-questpill.on{border-color:color-mix(in srgb,#a855f7 45%,transparent);background:color-mix(in srgb,#a855f7 12%,transparent);color:#a855f7}
+.cq-questretry{font-size:10.5px;padding:3px 10px}
+.cq-questhint{font-size:10.5px;color:var(--dsw-alias-label-secondary,#5b6472)}
+.cq-questgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:10px}
+.cq-quest{position:relative;display:flex;flex-direction:column;gap:7px;border:1px solid var(--dsw-alias-border-l2,#e3e6eb);border-radius:14px;padding:12px 13px;background:var(--dsw-alias-bg-layer-1,#fff);animation:cqDailyIn .26s ease-out both;transition:border-color .15s ease,box-shadow .15s ease}
+.cq-quest.ready{border-color:color-mix(in srgb,#a855f7 40%,transparent);box-shadow:0 6px 20px color-mix(in srgb,#a855f7 14%,transparent)}
+.cq-quest.got{opacity:.72}
+.cq-questtop{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.cq-questname{font-size:12.5px;font-weight:700;line-height:1.35}
+.cq-questpoints{flex:none;font-size:10.5px;font-weight:800;color:#a855f7;font-variant-numeric:tabular-nums}
+.cq-questtip{font-size:10.5px;color:var(--dsw-alias-label-secondary,#5b6472);line-height:1.4}
+.cq-questbar{position:relative;height:6px;border-radius:999px;overflow:hidden;background:color-mix(in srgb,var(--dsw-alias-label-secondary,#5b6472) 12%,transparent)}
+.cq-questbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--cqk-accent, #4d6bfe),#a855f7);transform-origin:left;animation:cqBarX .5s cubic-bezier(.2,.8,.2,1) both}
+.cq-quest.ready .cq-questbar i{background:linear-gradient(90deg,#a855f7,#ec4899)}
+.cq-questfoot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cq-questval{font-size:10.5px;color:var(--dsw-alias-label-secondary,#5b6472);font-variant-numeric:tabular-nums}
+.cq-questdone{font-size:10.5px;font-weight:700;color:#16a34a}
+.cq-questwait{font-size:10.5px;color:var(--dsw-alias-label-secondary,#5b6472)}
+.cq-questbtn{border:1px solid color-mix(in srgb,#a855f7 45%,transparent);background:color-mix(in srgb,#a855f7 12%,transparent);color:#a855f7;border-radius:999px;padding:3px 12px;font:inherit;font-size:10.5px;font-weight:800;cursor:pointer;transition:transform .15s ease,background .15s ease}
+.cq-questbtn:hover{background:color-mix(in srgb,#a855f7 22%,transparent);transform:translateY(-1px)}
+.cq-questbtn:disabled{opacity:.5;cursor:default;transform:none}
+.cq-questflash{position:absolute;right:12px;top:2px;font-size:12px;font-weight:800;color:#a855f7;animation:cqQuestFlash 1.6s ease-out both;pointer-events:none}
+@keyframes cqQuestFlash{0%{opacity:0;transform:translateY(6px)}18%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
 .cq-group{display:flex;flex-direction:column;gap:8px}
 .cq-grouphead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:2px 0 1px;border-bottom:1px dashed var(--dsw-alias-border-l2,#e3e6eb)}
 .cq-grouptitle{font-size:12.5px;font-weight:700}
@@ -2083,8 +2089,12 @@ function synthesizeUiSound(packId, kind, opts) {
 .cq-dailydelta.down{background:rgba(239,68,68,.36)}
 .cq-dailycard{animation:cqDailyIn .32s ease-out both}
 @keyframes cqDailyIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.cq-dailyweek{display:flex;gap:6px;align-items:stretch;height:108px;margin-top:6px;overflow-x:auto;overflow-y:hidden;padding:0 10px 2px;scroll-snap-type:x proximity;scrollbar-width:thin;overscroll-behavior-x:contain;mask-image:linear-gradient(90deg,transparent 0,#000 6px,#000 calc(100% - 6px),transparent 100%)}
-.cq-dailycol{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;flex:0 0 46px;height:100%;min-height:0;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;border-radius:10px;transition:background .15s ease;scroll-snap-align:center}
+.cq-dailyweek{display:flex;gap:4px;align-items:stretch;height:108px;margin-top:6px;overflow-x:auto;overflow-y:hidden;padding:0 2px 2px;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain}
+/* 30 根柱子默认铺满一条，不再默认横滑；窄到铺不下时才允许拖/滚（见 -pan）。 */
+.cq-dailyweek::-webkit-scrollbar{width:0;height:0;display:none}
+.cq-dailyweek-pan{mask-image:linear-gradient(90deg,transparent 0,#000 8px,#000 calc(100% - 8px),transparent 100%);cursor:grab}
+.cq-dailyweek-pan.cq-dailyweek-drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.cq-dailycol{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;flex:1 1 0;min-width:20px;max-width:58px;height:100%;min-height:0;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;border-radius:10px;transition:background .15s ease;scroll-snap-align:center}
 .cq-dailycol:hover{background:color-mix(in srgb,var(--cqk-accent, #4d6bfe) 7%,transparent)}
 .cq-dailycol:focus-visible{outline:2px solid var(--cqk-accent, #4d6bfe);outline-offset:2px}
 .cq-dailybar{flex:1;width:100%;display:flex;align-items:flex-end;min-height:0;background:color-mix(in srgb,var(--cqk-accent, #4d6bfe) 5%,transparent);border-radius:6px;overflow:hidden}
@@ -2092,7 +2102,7 @@ function synthesizeUiSound(packId, kind, opts) {
 .cq-dailybar.zero i{background:rgba(120,130,150,.4)}
 .cq-dailycol.on .cq-dailybar i{background:linear-gradient(180deg,#a855f7,#6366f1);box-shadow:0 0 0 1px rgba(168,85,247,.35),0 6px 18px rgba(168,85,247,.32)}
 @keyframes cqBarGrow{from{transform:scaleY(.02);opacity:.35}to{transform:scaleY(1);opacity:1}}
-.cq-dailylbl{font-size:9.5px;color:var(--dsw-alias-label-secondary,#5b6472);font-variant-numeric:tabular-nums}
+.cq-dailylbl{font-size:9.5px;line-height:1.35;color:var(--dsw-alias-label-secondary,#5b6472);font-variant-numeric:tabular-nums;white-space:nowrap}
 .cq-dailycol.on .cq-dailylbl{color:#a855f7;font-weight:800}
 .cq-dailypeek{color:#a855f7;font-weight:700}
 .cq-dailycols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:10px}
@@ -2137,10 +2147,40 @@ function synthesizeUiSound(packId, kind, opts) {
 .cq-rt i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,var(--cqk-accent, #4d6bfe),#8b5cf6)}
 .cq-rv{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;font-size:11px}
 .cq-hourbars{display:grid;grid-template-columns:repeat(24,1fr);align-items:end;gap:3px;height:82px}
-.cq-hourbars i{display:block;border-radius:3px 3px 1px 1px;background:linear-gradient(180deg,color-mix(in srgb,var(--cqk-accent, #4d6bfe) 72%,transparent),color-mix(in srgb,#8b5cf6 42%,transparent));min-height:4px}
+.cq-hourbars i{display:block;border-radius:3px 3px 1px 1px;background:linear-gradient(180deg,color-mix(in srgb,var(--cqk-accent, #4d6bfe) 72%,transparent),color-mix(in srgb,#8b5cf6 42%,transparent));min-height:4px;transform-origin:bottom;animation:cqBarUp .5s cubic-bezier(.2,.8,.2,1) both;transition:filter .15s ease}
+.cq-hourbars i:hover{filter:brightness(1.15)}
 .cq-hourbars i.peak{background:linear-gradient(180deg,#a855f7,var(--cqk-accent, #4d6bfe))}
+.cq-hourbars i.now{box-shadow:0 0 0 1.5px color-mix(in srgb,#a855f7 55%,transparent),0 4px 12px color-mix(in srgb,#a855f7 26%,transparent)}
+@keyframes cqBarUp{from{transform:scaleY(.04);opacity:.4}to{transform:scaleY(1);opacity:1}}
+@keyframes cqDraw{to{stroke-dashoffset:0}}
+.cq-trendline{stroke-dasharray:1;stroke-dashoffset:1;animation:cqDraw 1.2s cubic-bezier(.3,.8,.3,1) forwards}
+.cq-rankrow{border-radius:8px;transition:background .15s ease}
+.cq-rankrow:hover{background:color-mix(in srgb,var(--cqk-accent, #4d6bfe) 6%,transparent)}
+.cq-rt i{transform-origin:left;animation:cqBarX .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cqBarX{from{transform:scaleX(.02)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.cq-hourbars i,.cq-rt i{animation:none}.cq-trendline{animation:none;stroke-dashoffset:0}}
 .cq-hourfoot{display:flex;justify-content:space-between;margin-top:5px;font-size:9.5px;color:var(--dsw-alias-label-secondary,#5b6472)}
 .cq-hourpeak{color:#a855f7;font-weight:700}
+/* 双链图：左列模型、右列工具，带宽 = 该模型在这件工具上的真实调用次数 */
+.cq-flowsvg{display:block;width:100%;max-width:1020px;margin:0 auto;height:auto;overflow:visible}
+.cq-flownode{cursor:pointer}
+.cq-flownode rect{transition:filter .16s ease,opacity .16s ease}
+.cq-flownode.dim{opacity:.34}
+.cq-flownode text{font-size:10.5px;font-variant-numeric:tabular-nums;fill:var(--dsw-alias-label-secondary,#5b6472);transition:fill .16s ease}
+.cq-flownode .cq-flownm{font-size:11px;font-weight:700;fill:var(--dsw-alias-label-primary,#1f2328)}
+.cq-flownode.on text{fill:var(--dsw-alias-label-primary,#1f2328)}
+.cq-flowlink{transition:opacity .16s ease}
+.cq-flowlink.dim{opacity:.1}
+.cq-flowlink .cq-flowband{transition:fill-opacity .16s ease}
+.cq-flowlink.on .cq-flowband{fill-opacity:.56}
+.cq-flowlink .cq-flowline{stroke-dasharray:5 9;animation:cqFlowDash 1.8s linear infinite;opacity:.2;transition:opacity .16s ease}
+.cq-flowlink.on .cq-flowline{opacity:.6}
+@keyframes cqFlowDash{to{stroke-dashoffset:-28}}
+@keyframes cqFlowIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.cq-flowlink,.cq-flownode{animation:cqFlowIn .5s cubic-bezier(.2,.8,.2,1) both}
+.cq-flowfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:10px;color:var(--dsw-alias-label-secondary,#5b6472)}
+.cq-flowfoot b{font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-primary,#1f2328)}
+@media (prefers-reduced-motion:reduce){.cq-flowlink,.cq-flownode{animation:none}.cq-flowlink .cq-flowline{animation:none;opacity:0}}
 .cq-stack{display:flex;height:10px;border-radius:999px;overflow:hidden;background:color-mix(in srgb,var(--dsw-alias-label-secondary,#5b6472) 10%,transparent)}
 .cq-stack i{display:block;height:100%}
 .cq-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:9px;font-size:10.5px;color:var(--dsw-alias-label-secondary,#5b6472)}
@@ -2221,8 +2261,8 @@ html.cq-has-bar #root{padding-bottom:var(--cq-bar-h,40px);box-sizing:border-box}
   .cq-card.cq-locate::after{animation:none}
   .cq-levelup{animation:none}
   .cq-levelupglow{display:none}
-  .cq-levelrollold,.cq-titleold{display:none}
-  .cq-levelrollnew,.cq-titlechar{animation:none!important;opacity:1!important;filter:none!important;transform:none!important}
+  .cq-levelroll.rolling,.cq-titlechar{animation:none!important;opacity:1!important;filter:none!important;transform:none!important}
+  .cq-titleold{display:none}
 }
 .cq-hudcard{width:272px;border:1px solid var(--dsw-alias-border-l2,#e3e6eb);background:color-mix(in srgb,var(--dsw-alias-bg-layer-1,#fff) 94%,transparent);backdrop-filter:blur(12px);border-radius:14px;padding:11px 12px 10px;box-shadow:0 10px 30px rgba(20,26,40,.18)}
 /* 卡片动效：三个开关各自独立，全部只用 CSS，避免 HUD 每帧跑 JS。 */
@@ -2252,11 +2292,9 @@ html.cq-has-bar #root{padding-bottom:var(--cq-bar-h,40px);box-sizing:border-box}
 .cq-hudtitle{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cq-levelup-active{overflow:visible}
 .cq-hudsub{font-size:10.5px;color:var(--dsw-alias-label-secondary,#5b6472);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* 等级数字：旧数字向上滚出，新数字从下方带缩放落位；速度刻意放慢。 */
+/* 等级数字：永远只渲染当前这一个，升级时整块做一次落位动画（没有旧数字残影）。 */
 .cq-levelroll{position:relative;display:inline-block;white-space:nowrap;vertical-align:bottom;line-height:1.15}
-.cq-levelrollold{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none;animation:cqLevelOut 1s cubic-bezier(.4,0,.2,1) both}
-.cq-levelrollnew{display:inline-block;white-space:nowrap;animation:cqLevelIn 1.45s cubic-bezier(.2,.8,.2,1) .18s both}
-@keyframes cqLevelOut{0%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}100%{opacity:0;transform:translateY(-125%) scale(.72);filter:blur(4px)}}
+.cq-levelroll.rolling{animation:cqLevelIn 1.45s cubic-bezier(.2,.8,.2,1) both}
 @keyframes cqLevelIn{0%{opacity:0;transform:translateY(120%) scale(1.55);filter:blur(7px)}
   40%{opacity:1;transform:translateY(0) scale(1.12);filter:blur(0)}
   68%{transform:translateY(0) scale(.98)}
@@ -2313,6 +2351,18 @@ html.cq-has-bar #root{padding-bottom:var(--cq-bar-h,40px);box-sizing:border-box}
 .cq-modalart img{width:100%;height:100%;object-fit:cover}
 .cq-modaltitle{font-size:16px;font-weight:750;line-height:1.3}
 .cq-modalchips{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+/* 详情头部跟小卡同一行：「分类 · 稀有度」 */
+.cq-detailmeta{display:flex;align-items:center;gap:5px;margin-top:6px;font-size:11px;
+  color:var(--dsw-alias-label-secondary,#5b6472)}
+.cq-detailmeta .cq-mtag{max-width:none;font-size:11px;color:inherit}
+.cq-detailmeta .cq-mdot{width:3px;height:3px;background:currentColor;opacity:.45}
+/* 详情里的三行数据：跟卡片同一个 .cq-statrow，读起来是一张卡的正反面 */
+.cq-detailstats{margin:2px 0 10px;padding:7px 11px;border-radius:10px;
+  border:1px solid color-mix(in srgb,var(--cq-r) 26%,var(--dsw-alias-border-l2,#e3e6eb));
+  background:color-mix(in srgb,var(--cq-r) 6%,var(--dsw-alias-bg-layer-1,#fff))}
+.cq-detailstats .cq-statrow{font-size:10.5px;padding:3px 0;color:var(--dsw-alias-label-secondary,#5b6472)}
+.cq-detailstats .cq-statrow+.cq-statrow{border-top:1px dashed color-mix(in srgb,var(--cq-r) 22%,var(--dsw-alias-border-l2,#e3e6eb))}
+.cq-detailstats .cq-statrow b{color:var(--dsw-alias-label-primary,#1f2328)}
 .cq-modalx{margin-left:auto;border:0;background:none;font:inherit;font-size:14px;color:var(--dsw-alias-label-secondary,#5b6472);cursor:pointer;padding:2px 4px}
 .cq-modaldesc{margin-top:12px;font-size:12.5px;line-height:1.6;color:var(--dsw-alias-label-primary,#1f2328)}
 .cq-modalsection{margin-top:12px;border-top:1px dashed var(--dsw-alias-border-l2,#e3e6eb);padding-top:10px}
@@ -2495,47 +2545,9 @@ html.cq-has-bar #root{padding-bottom:var(--cq-bar-h,40px);box-sizing:border-box}
 .cq-brow.me{background:color-mix(in srgb,var(--cqk-accent, #4d6bfe) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cqk-accent, #4d6bfe) 30%,transparent)}
 .cq-rank{font-weight:800;color:var(--dsw-alias-label-secondary,#5b6472);font-variant-numeric:tabular-nums}
 .cq-empty{padding:22px;text-align:center;color:var(--dsw-alias-label-secondary,#5b6472);font-size:12px}
-/* ---- 外观：主题色 / 氛围壁纸 / 稀有度镭射 / 衣柜 ---- */
-/* 主题色接进 DSH 的别名变量：选了主题才接管，默认（跟随 DSH）不动原生品牌色。 */
-html[data-cqk-theme]:not([data-cqk-theme="default"]) .cq-root,
-html[data-cqk-theme]:not([data-cqk-theme="default"]) .cq-hud,
-html[data-cqk-theme]:not([data-cqk-theme="default"]) .cq-toast,
-html[data-cqk-theme]:not([data-cqk-theme="default"]) .cq-film{
-  --dsw-alias-brand-primary:var(--cqk-accent,#4d6bfe);
-  --dsw-alias-button-primary-fill:var(--cqk-accent,#4d6bfe);
-}
+/* ---- 稀有度镭射 / 成就墙 ---- */
 .cq-root{position:relative;isolation:isolate}
-/* 皮肤层：左上主色光晕 + 主题氛围图，向下淡出，不压文字。 */
-.cq-skin{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:16px}
-.cq-skin::before{content:'';position:absolute;inset:-8% -4% auto;height:132%;background:
-  radial-gradient(70% 56% at 14% 0%,color-mix(in srgb,var(--cqk-accent,#4d6bfe) 24%,transparent),transparent 66%),
-  radial-gradient(58% 46% at 86% 6%,color-mix(in srgb,var(--cqk-accent2,#a855f7) 20%,transparent),transparent 70%);
-  opacity:.9}
-.cq-skin::after{content:'';position:absolute;inset:0;background-image:var(--cqk-atmo,none);background-size:cover;background-position:center top;opacity:.22;
-  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 52%,transparent 90%);
-  mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 52%,transparent 90%)}
-.cq-root>*:not(.cq-skin){position:relative;z-index:1}
-/* 皮肤粒子：emoji 按 --x/--s/--d/--delay 落位，CSS 飘落；减少动态效果时直接不显示。 */
-.cq-skinfx{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.cq-skinfx i{position:absolute;top:-8%;left:var(--x);font-size:var(--s,12px);line-height:1;font-style:normal;
-  opacity:0;will-change:transform,opacity;filter:drop-shadow(0 2px 5px rgba(0,0,0,.22));
-  animation:cqFxFall var(--d,4s) linear var(--delay,0s) infinite}
-.cq-skinfx[data-fx="coins"] i,.cq-skinfx[data-fx="stars"] i,.cq-skinfx[data-fx="crown-glint"] i,
-.cq-skinfx[data-fx="awakening-orbs"] i,.cq-skinfx[data-fx="void-dust"] i,.cq-skinfx[data-fx="rune-orbit"] i{
-  top:auto;bottom:-8%;animation-name:cqFxRise}
-@keyframes cqFxFall{
-  0%{transform:translate3d(0,-10%,0) rotate(0);opacity:0}
-  12%{opacity:var(--o,.6)}
-  85%{opacity:var(--o,.6)}
-  100%{transform:translate3d(24px,68vh,0) rotate(26deg);opacity:0}
-}
-@keyframes cqFxRise{
-  0%{transform:translate3d(0,10%,0) rotate(0);opacity:0}
-  12%{opacity:var(--o,.6)}
-  85%{opacity:var(--o,.6)}
-  100%{transform:translate3d(-22px,-68vh,0) rotate(-24deg);opacity:0}
-}
-@media (prefers-reduced-motion:reduce){.cq-skinfx{display:none}}
+
 /* 稀有度镭射：史诗悬停扫一次，传说常驻慢扫；普通与稀有保持安静。 */
 .cq-card[data-r="epic"]::before,.cq-card[data-r="legendary"]::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen;
   background:linear-gradient(112deg,transparent 32%,color-mix(in srgb,var(--cq-r,#4d6bfe) 45%,#fff) 46%,color-mix(in srgb,var(--cqk-accent,#4d6bfe) 55%,#fff) 52%,transparent 66%);
@@ -2545,29 +2557,12 @@ html[data-cqk-theme]:not([data-cqk-theme="default"]) .cq-film{
 .cq-card[data-r="legendary"]:hover::before{opacity:.6;animation-duration:1.6s}
 @keyframes cqFoil{from{background-position:132% 0}to{background-position:-34% 0}}
 @media (prefers-reduced-motion:reduce){.cq-card[data-r="epic"]::before,.cq-card[data-r="legendary"]::before{animation:none;opacity:0}}
-/* 衣柜格子 */
-.cq-look{display:flex;flex-direction:column;gap:6px}
-.cq-lookgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
-.cq-lookcard{position:relative;display:flex;flex-direction:column;gap:5px;padding:7px;border-radius:10px;cursor:pointer;font:inherit;text-align:left;
-  color:var(--dsw-alias-label-primary,#1f2328);border:1px solid var(--dsw-alias-border-l2,#e3e6eb);background:var(--dsw-alias-bg-layer-1,#fff);
-  transition:border-color .16s,box-shadow .16s,transform .16s}
-.cq-lookcard:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--cqk-accent,#4d6bfe) 42%,transparent)}
-.cq-lookcard.on{border-color:var(--cqk-accent,#4d6bfe);box-shadow:0 0 0 1px color-mix(in srgb,var(--cqk-accent,#4d6bfe) 55%,transparent),0 6px 18px color-mix(in srgb,var(--cqk-accent,#4d6bfe) 18%,transparent)}
-.cq-lookcard.locked{cursor:not-allowed;opacity:.52}
-.cq-lookswatch{height:40px;border-radius:7px;border:1px solid rgba(0,0,0,.08);background-size:cover;background-position:center}
-.cq-lookname{font-size:11.5px;font-weight:700;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cq-looktag{font-size:10px;line-height:1.35;color:var(--dsw-alias-label-secondary,#5b6472);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-/* 成就卡卡框：铺在卡面之上、内容之下；图标按素材要求略微缩小。 */
-.cq-card.has-frame{padding:13px 14px}
-.cq-card.has-frame .cq-icon{transform:scale(var(--cq-frame-scale,1))}
-.cq-frameart{position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
-  background-image:var(--cq-frame);background-size:100% 100%;background-repeat:no-repeat;background-position:center}
+/* 卡面内容压在镭射层之上 */
 .cq-card>div{position:relative;z-index:2}
-/* 分层镭射卡：指针位置驱动倾斜（--rx/--ry）、彩虹箔（--px/--py）与高光强度（--hyp）。
+/* 分层镭射卡：指针位置只驱动彩虹箔（--px/--py）与高光强度（--hyp）。
+   卡面不跟指针倾斜——一倾斜插画就像在扭头看鼠标，转向效果只留给详情弹窗的徽记。
    强度由稀有度写入 --holo-k，锁住的卡不参与。素材公式参考 prism-holo-pack。 */
-.cq-card{--holo-k:0;--px:50;--py:50;--hyp:0;--rx:0deg;--ry:0deg;transform-style:preserve-3d}
-.cq-card.holo{transform:perspective(820px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-3px) scale(1.012);
-  transition:transform .08s linear}
+.cq-card{--holo-k:0;--px:50;--py:50;--hyp:0}
 .cq-holo,.cq-glare{position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .22s ease}
 .cq-holo{background:repeating-linear-gradient(112deg,#ff75a8 0%,#ffd166 5%,#9eff87 10%,#66e3ff 15%,#9c8aff 20%,#ff75a8 25%)
   calc(var(--px) * 1%) calc(var(--py) * 1%) / 420% 420%;mix-blend-mode:color-dodge;
@@ -2578,7 +2573,7 @@ html[data-cqk-theme]:not([data-cqk-theme="default"]) .cq-film{
 .cq-card.holo .cq-glare{opacity:calc(var(--holo-k) * (.12 + var(--hyp) * .5))}
 /* 镭射已经跟手了，就别再叠原来那道一次性扫光 */
 .cq-card.holo::after{opacity:0!important;animation:none!important}
-@media (prefers-reduced-motion:reduce){.cq-card.holo{transform:none}.cq-holo,.cq-glare{display:none}}
+@media (prefers-reduced-motion:reduce){.cq-holo,.cq-glare{display:none}}
 /* 竖版收藏卡：3:4.3，上半插画、下半信息；卡面不开 overflow:hidden，
    否则 preserve-3d 会被压平成 2D，图标与文字的视差就没了。 */
 .cq-grid{grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:10px}
@@ -2594,7 +2589,6 @@ html[data-cqk-theme]:not([data-cqk-theme="default"]) .cq-film{
   text-transform:uppercase;color:#fff;padding:2px 6px;border-radius:6px;
   background:color-mix(in srgb,var(--cq-r) 82%,#111);box-shadow:0 2px 8px color-mix(in srgb,var(--cq-r) 45%,transparent)}
 .cq-icon{width:62px;height:62px;border-radius:18px;transform:translateZ(34px)}
-.cq-card.has-frame .cq-icon{transform:translateZ(34px) scale(var(--cq-frame-scale,1))}
 .cq-card:hover .cq-icon{transform:translateZ(34px) scale(1.06)}
 .cq-lock{position:absolute;right:6px;bottom:6px;z-index:2;font-size:11px;line-height:1;padding:3px;border-radius:8px;
   background:color-mix(in srgb,var(--dsw-alias-bg-layer-1,#fff) 84%,transparent)}
@@ -2606,14 +2600,9 @@ html[data-cqk-theme]:not([data-cqk-theme="default"]) .cq-film{
 .cq-cardbody .cq-prog{margin-top:auto}
 .cq-cardbody .cq-meta{margin-top:4px;font-size:9px}
 .cq-secretcard{flex-direction:row;align-items:center;gap:10px;aspect-ratio:auto;min-height:150px;padding:12px}
-/* 悬停兜底：脚本没跑也有固定角度的立体感与一层静态箔（:not 让位给跟手的 .holo） */
-.cq-card:not(.holo):hover{transform:perspective(820px) rotateX(4deg) rotateY(-4deg) translateY(-3px)}
+/* 悬停兜底：脚本没跑也有静态箔（:not 让位给跟手的 .holo）。整卡不倾斜。 */
 .cq-card:not(.holo):hover .cq-holo{opacity:calc(var(--holo-k) * .34)}
 .cq-card:not(.holo):hover .cq-glare{opacity:calc(var(--holo-k) * .22)}
-/* 衣柜：卡框格子用真实素材做缩略图 */
-.cq-lookframes .cq-lookswatch{background-size:100% 100%;background-repeat:no-repeat;
-  background-color:color-mix(in srgb,var(--dsw-alias-bg-layer-2,#f5f6f8) 88%,transparent)}
-.cq-looksub{font-size:11.5px;font-weight:700;margin:14px 0 6px;display:flex;align-items:center;gap:6px}
 /* 音效：音量条一行 */
 .cq-soundrow{display:flex;align-items:center;gap:8px;margin-top:8px}
 .cq-soundvol{flex:1;min-width:120px;height:4px;border-radius:999px;-webkit-appearance:none;appearance:none;
@@ -2621,10 +2610,218 @@ html[data-cqk-theme]:not([data-cqk-theme="default"]) .cq-film{
 .cq-soundvol::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;cursor:pointer;
   background:var(--cqk-accent,#4d6bfe);box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .cq-soundvol::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;cursor:pointer;background:var(--cqk-accent,#4d6bfe)}
-/* 详情弹窗的卡框大图：铺满弹窗内层，内容压在上面。 */
-.cq-framedetail{position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
-  background-size:100% 100%;background-repeat:no-repeat;background-position:center;opacity:.9}
-.cq-modalbox>*:not(.cq-framedetail){position:relative;z-index:1}
+/* 详情弹窗内层：内容压在底图之上 */
+.cq-modalbox>*{position:relative;z-index:1}
+/* ── 成就墙 v4：背包里的道具卡 ────────────────────────────────────────
+   插画吃满整张卡（深色卡面 + 稀有度氛围光），底部压一层暗角；
+   名字居中压金，下面一行「分类 · 稀有度」与三行小数据（完成度 / 积分 / 状态）。
+   条件、说明、ETA 全部留在详情与 tooltip 里，卡面只留一眼读完的字。
+   详情弹窗沿用同一套结构，但底色另算（见 .cq-detailstats）。 */
+.cq-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.cq-card{position:relative;display:flex;flex-direction:column;overflow:hidden;
+  aspect-ratio:1/1.42;padding:0;border-radius:10px;
+  border:1px solid color-mix(in srgb,var(--cq-r) 24%,#232732);color:#eef1f6;
+  background:
+    radial-gradient(112% 66% at 50% 14%,color-mix(in srgb,var(--cq-r) 42%,transparent),transparent 64%),
+    radial-gradient(86% 54% at 14% 96%,color-mix(in srgb,var(--cq-r) 20%,transparent),transparent 72%),
+    linear-gradient(180deg,#1a1e28 0%,#11141b 56%,#0a0c11 100%);
+  box-shadow:0 8px 20px rgba(8,10,16,.34),inset 0 0 0 1px rgba(255,255,255,.03)}
+.cq-card.locked{border-style:solid;border-color:rgba(255,255,255,.07)}
+.cq-card.on{border-color:color-mix(in srgb,var(--cq-r) 58%,transparent);
+  box-shadow:0 10px 24px color-mix(in srgb,var(--cq-r) 24%,rgba(8,10,16,.42)),inset 0 0 0 1px rgba(255,255,255,.04)}
+.cq-card:hover{box-shadow:0 16px 32px color-mix(in srgb,var(--cq-r) 28%,rgba(8,10,16,.5)),inset 0 0 0 1px rgba(255,255,255,.06)}
+/* 插画层：占满上半张卡，徽记居中浮起 */
+.cq-cardart{position:relative;flex:1;min-height:0;z-index:1;display:flex;align-items:center;justify-content:center;padding:10px 10px 2px}
+/* 徽记悬空：不套圆角方块底盘、不描边，投影沿着圆形 alpha 走（跟详情弹窗一致） */
+.cq-card .cq-icon{position:relative;width:76%;height:auto;aspect-ratio:1;border-radius:50%;overflow:hidden;
+  background:none;box-shadow:none;
+  filter:drop-shadow(0 10px 15px rgba(0,0,0,.52))
+    drop-shadow(0 0 18px color-mix(in srgb,var(--cq-r) 34%,transparent))}
+.cq-card .cq-icon span{font-size:30px;line-height:1}
+.cq-card.locked .cq-icon{opacity:.58;filter:grayscale(.6) drop-shadow(0 8px 14px rgba(0,0,0,.42))}
+.cq-lock{right:7px;top:7px;bottom:auto;font-size:9px;padding:2px 4px;border-radius:6px;
+  background:rgba(12,14,20,.66);color:#cfd5e0}
+/* 暗角：盖住插画下半与文字区，名字和数字才压得住 */
+.cq-cardshade{position:absolute;left:0;right:0;bottom:0;height:58%;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,8,12,0) 0%,rgba(6,8,12,.5) 34%,rgba(6,8,12,.86) 70%,rgba(6,8,12,.96) 100%)}
+/* 文字层：在流内贴底，三行数据永远不会被卡片裁掉 */
+.cq-cardfoot{position:relative;z-index:3;flex:none;
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 8px 8px}
+.cq-cardfoot .cq-cname{max-width:100%;font-size:11.5px;font-weight:800;line-height:1.35;text-align:center;
+  color:#f2d8a2;text-shadow:0 1px 0 rgba(0,0,0,.7),0 0 14px color-mix(in srgb,var(--cq-r) 42%,transparent);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cq-card.locked .cq-cardfoot .cq-cname{color:#c9cedb;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+.cq-cmeta{display:flex;align-items:center;gap:4px;font-size:9px;line-height:1.2;color:rgba(255,255,255,.5)}
+.cq-mtag{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:76px}
+.cq-mdot{flex:none;width:2px;height:2px;border-radius:50%;background:rgba(255,255,255,.32)}
+.cq-cardstats{width:100%;margin-top:3px;padding-top:3px;border-top:1px solid rgba(255,255,255,.07)}
+.cq-card.locked .cq-cardstats{opacity:.72}
+.cq-statrow{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:1.5px 0;
+  font-size:9px;line-height:1.4;color:rgba(255,255,255,.44);white-space:nowrap}
+.cq-statrow+.cq-statrow{border-top:1px dashed rgba(255,255,255,.07)}
+.cq-statrow b{font-weight:700;color:rgba(255,255,255,.88);font-variant-numeric:tabular-nums;
+  overflow:hidden;text-overflow:ellipsis}
+.cq-card .cq-crackreset{color:rgba(255,255,255,.66);border-color:rgba(255,255,255,.2)}
+.cq-card .cq-crackreset:hover{color:#ffd9a8;border-color:rgba(255,200,140,.5);background:rgba(180,83,9,.24)}
+/* 详情弹窗 = 同一张道具卡的背面：同样的深色卡面、同样的稀有度光，
+   只换底色不改结构（推进器/条件/下一张/分享都还在）。 */
+.cq-modalbox{border:1px solid color-mix(in srgb,var(--cq-r) 42%,#2a2f3c);color:#eef1f6;
+  background:
+    radial-gradient(120% 54% at 50% 0%,color-mix(in srgb,var(--cq-r) 36%,transparent),transparent 62%),
+    linear-gradient(180deg,#1a1e28 0%,#11141b 58%,#0a0c11 100%);
+  box-shadow:0 30px 70px rgba(6,8,12,.55),inset 0 0 0 1px rgba(255,255,255,.04)}
+.cq-modalbox .cq-modaltitle{color:#f2d8a2}
+.cq-modalbox .cq-modaldesc{color:rgba(255,255,255,.82)}
+.cq-modalbox .cq-modalx{color:rgba(255,255,255,.55)}
+.cq-modalbox .cq-modalx:hover{color:#fff}
+.cq-modalbox .cq-detailmeta{color:rgba(255,255,255,.52)}
+.cq-modalbox .cq-detailstats{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
+.cq-modalbox .cq-detailstats .cq-statrow{color:rgba(255,255,255,.46)}
+.cq-modalbox .cq-detailstats .cq-statrow+.cq-statrow{border-top-color:rgba(255,255,255,.08)}
+.cq-modalbox .cq-detailstats .cq-statrow b{color:rgba(255,255,255,.9)}
+.cq-modalbox .cq-modalsection{border-top-color:rgba(255,255,255,.08)}
+.cq-modalbox .cq-modallabel{color:rgba(255,255,255,.46)}
+.cq-modalbox .cq-modallabel b{color:rgba(255,255,255,.9)}
+.cq-modalbox .cq-modalvalue{color:rgba(255,255,255,.9)}
+.cq-modalbox .cq-modalnote{color:rgba(255,255,255,.5)}
+.cq-modalbox .cq-ring .bg{stroke:rgba(255,255,255,.14)}
+.cq-modalbox .cq-ringtext b{color:#fff}
+.cq-modalbox .cq-ringtext span{color:rgba(255,255,255,.5)}
+.cq-modalbox .cq-nextrow{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:#eef1f6}
+.cq-modalbox .cq-nextrow .pc{color:rgba(255,255,255,.5)}
+.cq-modalbox .cq-footstat{border-color:rgba(255,255,255,.12);color:rgba(255,255,255,.5)}
+.cq-modalbox .cq-footstat b{color:rgba(255,255,255,.88)}
+.cq-modalbox .cq-btn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:rgba(255,255,255,.88)}
+.cq-modalbox .cq-btn:hover{border-color:color-mix(in srgb,var(--cq-r) 55%,transparent);background:rgba(255,255,255,.1)}
+.cq-modalbox .cq-chip{border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.7)}
+.cq-modalbox .cq-cracksec{border-top-color:rgba(255,255,255,.08)}
+.cq-modalbox .cq-crackreset{color:rgba(255,255,255,.62);border-color:rgba(255,255,255,.2)}
+.cq-modalbox .cq-crackreset:hover{color:#ffd9a8;border-color:rgba(255,200,140,.5);background:rgba(180,83,9,.24)}
+.cq-modalbox .cq-crackreported{color:#7ee2b8}
+.cq-modalbox .cq-sharelink{color:color-mix(in srgb,var(--cqk-accent,#4d6bfe) 60%,#ffffff)}
+.cq-modalbox .cq-input{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.88)}
+.cq-modalbox .cq-input::placeholder{color:rgba(255,255,255,.4)}
+/* ── 详情 = 一张立起来的闪卡 ─────────────────────────────────────────
+   布局：大图（占卡面一半以上）→ 艺术字标题 → 元信息 → 三行数据 → 进度条
+   → 条件一行 → 操作按钮。指针在弹窗里移动时，整组景深（辉光 / 地面投影 / 徽记）
+   按位置轻微倾斜，徽记比外层多吃一点角度；镭射彩虹箔与高光跟着指针走
+   （--px/--py/--hyp），离开时缓动回正。 */
+.cq-modal{perspective:1500px}
+.cq-modalbox.cq-showbox{width:min(340px,100%);max-height:92vh;overflow:visible;padding:0 0 14px;
+  border-radius:18px;transform-style:preserve-3d}
+.cq-showbox .cq-modalx{position:absolute;right:8px;top:6px;z-index:9;font-size:15px;
+  background:rgba(10,12,16,.4);border-radius:8px;padding:2px 6px}
+/* 大图 */
+/* 大图：不套方块底盘、不描边——徽记本身是圆形的，直接让它浮起来。
+   三层景深：最外层大辉光（-30px）→ 内层光晕（+4px）→ 地面投影 → 徽记（+56px），
+   指针倾斜时三层拉开视差，才是「立起来」的立体感。 */
+.cq-showart{position:relative;display:flex;align-items:center;justify-content:center;
+  height:336px;padding:6px 0 0;transform-style:preserve-3d;
+  /* 整组景深吃六成倾斜角（±3.6° / ±4.5°）：倾斜时辉光与地面投影跟着一起错位，
+     看起来是一组立体模型在转，而不是一张圆盘自己扭头。 */
+  transform:translateZ(30px) rotateX(calc(var(--rx,0deg) * .6)) rotateY(calc(var(--ry,0deg) * .65));
+  transition:transform .45s cubic-bezier(.22,.61,.36,1);will-change:transform}
+/* 指针在弹窗里时缩短过渡跟手；离开后恢复长过渡，回正才有重量感 */
+.cq-showbox.holo .cq-showart{transition-duration:.1s}
+.cq-showlayer{position:absolute;left:50%;top:48%;border-radius:50%;pointer-events:none;
+  transform:translate(-50%,-50%);will-change:transform}
+.cq-showlayer.l1{width:126%;aspect-ratio:1;filter:blur(34px);opacity:.8;
+  background:radial-gradient(circle,color-mix(in srgb,var(--cq-r) 32%,transparent),transparent 66%);
+  transform:translate(-50%,-50%) translateZ(-44px)}
+.cq-showlayer.l2{width:100%;aspect-ratio:1;filter:blur(20px);opacity:.55;
+  background:radial-gradient(circle,color-mix(in srgb,var(--cq-r) 50%,transparent),transparent 72%);
+  transform:translate(-50%,-50%) translateZ(-4px)}
+/* 徽记背后两层错位的「底盘」：一格一层往下沉，静态也看得出是叠起来的 */
+.cq-showlayer.l3{width:96%;aspect-ratio:1;filter:blur(11px);opacity:.62;
+  background:radial-gradient(circle,color-mix(in srgb,var(--cq-r) 30%,#07090d),#07090d 78%);
+  transform:translate(-50%,-50%) translateY(11px) translateZ(-8px)}
+.cq-showlayer.l4{width:108%;aspect-ratio:1;filter:blur(24px);opacity:.42;
+  background:radial-gradient(circle,color-mix(in srgb,var(--cq-r) 16%,#05070a),#05070a 76%);
+  transform:translate(-50%,-50%) translateY(22px) translateZ(-26px)}
+.cq-showfloor{position:absolute;left:50%;bottom:0;width:58%;height:18px;border-radius:50%;
+  background:rgba(0,0,0,.66);filter:blur(15px);pointer-events:none;
+  transform:translateX(-50%) translateZ(-40px)}
+/* 徽记占满卡宽、略微偏左上（不压住右上角的关闭键），指针在卡上时只有它转 */
+.cq-showicon{position:relative;width:min(296px,88%);aspect-ratio:1;border-radius:50%;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  margin:-9px -3px 0 -7px;
+  /* 在最外层景深之上再叠 ±2.1° / ±2.5°，才有「徽记浮在辉光前面」的厚度 */
+  transform:translateZ(56px) rotateX(calc(var(--rx,0deg) * .3)) rotateY(calc(var(--ry,0deg) * .35));
+  transition:transform .45s cubic-bezier(.22,.61,.36,1);will-change:transform;
+  background:none;box-shadow:none;
+  filter:drop-shadow(0 22px 24px rgba(0,0,0,.6))
+    drop-shadow(0 0 28px color-mix(in srgb,var(--cq-r) 42%,transparent))}
+.cq-showbox.holo .cq-showicon{transition-duration:.1s}
+.cq-showicon img{width:100%;height:100%;object-fit:cover;display:block}
+.cq-showicon span{font-size:118px;line-height:1}
+.cq-showicon.glyph{background:radial-gradient(circle at 50% 36%,color-mix(in srgb,var(--cq-r) 32%,transparent),color-mix(in srgb,var(--cq-r) 8%,transparent) 74%);
+  box-shadow:inset 0 0 46px color-mix(in srgb,var(--cq-r) 34%,transparent)}
+.cq-showicon.locked{filter:saturate(.32) opacity(.72) drop-shadow(0 22px 24px rgba(0,0,0,.6))}
+.cq-showstamp{left:18px;right:auto;bottom:6px;z-index:4;font-size:10px;padding:3px 9px}
+/* 闪卡镭射压在徽记板上：像真箔面，不糊字也不糊背景 */
+.cq-showicon .cq-holo,.cq-showicon .cq-glare{position:absolute;inset:0;border-radius:inherit;z-index:3}
+/* 徽记上的高光按圆盘自身尺寸铺开，是一块会走的柔光，不是一颗小白点 */
+.cq-showicon .cq-glare{background:radial-gradient(closest-side at calc(var(--px,50) * 1%) calc(var(--py,50) * 1%),
+  rgba(255,255,255,.45),rgba(255,255,255,.12) 46%,rgba(255,255,255,0) 72%)}
+.cq-showbox.holoable .cq-holo,.cq-showbox.holoable .cq-glare{opacity:0;transition:opacity .22s ease}
+.cq-showbox.holoable.holo .cq-holo{opacity:calc(var(--holo-k) * (.09 + var(--hyp) * .22))}
+.cq-showbox.holoable.holo .cq-glare{opacity:calc(var(--holo-k) * (.08 + var(--hyp) * .24))}
+/* 艺术字标题 */
+.cq-showtitle{margin:6px 18px 0;text-align:center;font-size:23px;line-height:1.3;font-weight:900;
+  letter-spacing:.05em;transform:translateZ(34px);
+  background:linear-gradient(180deg,#fffaf0 0%,#f6d99f 44%,#c89540 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.7)) drop-shadow(0 0 18px color-mix(in srgb,var(--cq-r) 50%,transparent))}
+.cq-showmeta{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:5px;
+  font-size:10.5px;letter-spacing:.08em;color:rgba(255,255,255,.52);transform:translateZ(24px)}
+.cq-showmeta .cq-mdot{width:3px;height:3px;background:currentColor;opacity:.5}
+.cq-showstats{margin:12px 18px 0;padding:6px 11px;border-radius:10px;transform:translateZ(16px);
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)}
+.cq-showstats .cq-statrow{font-size:10px;padding:3px 0}
+.cq-showbar{height:3px;margin:9px 18px 0;border-radius:999px;overflow:hidden;transform:translateZ(14px);
+  background:rgba(255,255,255,.12)}
+.cq-showbar i{display:block;height:100%;border-radius:999px;background:var(--cq-r);
+  box-shadow:0 0 10px color-mix(in srgb,var(--cq-r) 70%,transparent)}
+.cq-showcond{margin:9px 22px 0;text-align:center;font-size:11px;line-height:1.5;
+  color:rgba(255,255,255,.5);transform:translateZ(12px)}
+.cq-shownext{display:flex;flex-direction:column;gap:6px;margin:12px 18px 0;transform:translateZ(10px)}
+.cq-showactions{display:flex;gap:8px;margin:12px 18px 0;transform:translateZ(12px)}
+.cq-showactions .cq-btn{flex:1;text-align:center;justify-content:center}
+.cq-shownote{margin:8px 18px 0;font-size:10.5px;color:rgba(255,255,255,.5)}
+.cq-showbox .cq-sharebox{margin:10px 18px 0}
+.cq-showbox .cq-cracksec{margin:12px 18px 0}
+@media (prefers-reduced-motion:reduce){
+  .cq-modalbox.cq-showbox{transform:none;transition:none}
+  .cq-showart{transform:translateZ(30px);transition:none}
+  .cq-showicon{transform:translateZ(56px);transition:none}
+  .cq-showart .cq-holo,.cq-showart .cq-glare{display:none}
+}
+/* 未揭晓的合并格：跟卡片同一套比例，深底虚线，不再横向撑成一条 */
+.cq-secretcard{aspect-ratio:1/1.42;flex-direction:column;justify-content:center;align-items:center;
+  gap:7px;padding:10px 8px;text-align:center;border-style:dashed;border-color:rgba(255,255,255,.16);
+  background:linear-gradient(180deg,#181c25,#0b0d12)}
+.cq-secretcard .cq-icon{width:44%}
+.cq-secretcard .cq-cname{display:block;font-size:11px;color:rgba(255,255,255,.78)}
+.cq-secretcard .cq-cdesc{display:block;font-size:9.5px;color:rgba(255,255,255,.45)}
+/* 分组抬头：一行读完，「x/y」变成小胶囊 */
+.cq-grouphead{padding:2px 2px 3px;gap:8px;border-bottom:0}
+.cq-grouptitle{font-size:12px;font-weight:800}
+.cq-groupcount{font-size:10px;font-weight:800;line-height:16px;padding:0 7px;border-radius:999px;
+  background:color-mix(in srgb,var(--cqk-accent, #4d6bfe) 12%,transparent)}
+.cq-grouppts{display:none}
+/* 抬头只留「名字 + x/y」：细线进度不再拉通成一条假分割线 */
+.cq-groupprog{display:none}
+/* 工具栏一行装完：搜索 / 最近解锁 / 排序 / 剧透 / 未揭晓数 */
+.cq-toolbar .cq-search{flex:0 1 280px;min-width:180px}
+.cq-toolbar .cq-chips{margin-left:auto}
+.cq-toolbar .cq-recent{flex:0 1 auto;min-width:0;max-width:260px}
+.cq-toolbar .cq-secretnote{flex:none;border-style:solid;border-radius:999px;padding:2px 10px;font-size:10.5px}
+/* 最近解锁：只留徽记，名字进 tooltip */
+.cq-recentchip{width:30px;height:30px;padding:0;justify-content:center;
+  background-position:center;background-size:cover;
+  background-color:color-mix(in srgb,var(--cqk-accent, #4d6bfe) 10%,transparent);
+  border-color:color-mix(in srgb,var(--cqk-accent, #4d6bfe) 24%,transparent)}
+.cq-recentchip span{display:none}
 `;
 
     /**
@@ -2687,8 +2884,6 @@ html[data-cqk-theme]:not([data-cqk-theme="default"]) .cq-film{
               this.data = next;
               this.dataAt = Date.now();
               this.error = null;
-              // 外观跟着 Host 的 prefs 走；目录只在换主题时才真正用到。
-              void applyLook(next.prefs);
             } else {
               this.error = (next && next.error) || 'state_failed';
             }
@@ -2780,10 +2975,50 @@ html[data-cqk-theme]:not([data-cqk-theme="default"]) .cq-film{
       return useQuestStore();
     }
 
+    /**
+     * 积分构成一行：徽章分 + 任务分 + Token 里程分。三条加起来才是顶部那个
+     * 总积分，所以在这里摊开，别让人以为积分是自己跳上去的。
+     */
+    function pointsBreakdownText(p, t) {
+      const b = p && p.pointsBreakdown;
+      if (!b) return '';
+      return [
+        `${t('pointsFromBadges')} ${fmtInt(b.achievements || 0)}`,
+        `${t('pointsFromQuests')} ${fmtInt(b.quests || 0)}`,
+        `${t('tokenMileage')} ${fmtInt(b.tokens || 0)}`,
+      ].join(' · ');
+    }
+
+    /** 同一份构成的 tooltip：多一行「多少 Token 换 1 分」，解释里程分的单价。 */
+    function pointsBreakdownTitle(p, t) {
+      const text = pointsBreakdownText(p, t);
+      const b = p && p.pointsBreakdown;
+      if (!text || !b || !b.tokensPerPoint) return text;
+      return `${text}\n${t('tokenMileageHint').replace('{n}', fmtInt(b.tokensPerPoint))}`;
+    }
+
+    /** 等级进度百分比：满级永远是 100%，别再按 into/need 算（会超过 100%）。 */
+    function levelPct(p) {
+      if (p && p.maxed) return 100;
+      return p && p.levelNeed > 0 ? Math.min(100, (p.levelInto / p.levelNeed) * 100) : 0;
+    }
+
+    /** 「距离下一级 N 分」——满级换成「已满级」，不留负数。 */
+    function levelProgressText(p, t) {
+      if (p && p.maxed) return t('maxed');
+      return `${t('nextLevel')} ${Math.max(0, p.levelNeed - p.levelInto)} ${t('points')}`;
+    }
+
+    /** 进度条 tooltip：满级写「已满级 · 超出 N 分」，否则是 into/need。 */
+    function levelBarTitle(p, t) {
+      if (p && p.maxed) return `${t('maxed')} · +${fmtInt(p.overflow || 0)} ${t('points')}`;
+      return `${p.levelInto}/${p.levelNeed}`;
+    }
+
     function LevelHeader({ data, t }) {
       const p = data.progress;
       const levelEvent = useLevelUp(p.level, p.title);
-      const pct = p.levelNeed > 0 ? Math.min(100, (p.levelInto / p.levelNeed) * 100) : 0;
+      const pct = levelPct(p);
       const avatar = levelArtUrl(p.level);
       return h(
         'div',
@@ -2802,7 +3037,6 @@ html[data-cqk-theme]:not([data-cqk-theme="default"]) .cq-film{
           h('b', null, h(LevelRoll, {
             key: levelEvent ? levelEvent.id : 'lv',
             level: p.level,
-            from: levelEvent && levelEvent.from,
             active: Boolean(levelEvent),
             prefix: '',
           })),
@@ -2816,10 +3050,14 @@ html[data-cqk-theme]:not([data-cqk-theme="default"]) .cq-film{
         h(
           'div',
           { className: 'cq-headtext' },
-          h('div', { className: 'cq-title' }, t('title'), h('span', { className: 'cq-chip' }, `${p.points} ${t('points')}`)),
+          h('div', { className: 'cq-title' }, t('title'), h('span', { className: 'cq-chip', title: pointsBreakdownTitle(p, t) }, `${p.points} ${t('points')}`)),
           h('div', { className: 'cq-sub' }, t('subtitle')),
-          h(HudLevelBar, { pct, points: p.points, level: p.level, title: `${p.levelInto}/${p.levelNeed}` }),
-          h('div', { className: 'cq-sub', style: { marginTop: '3px' } }, `${t('nextLevel')} ${p.levelNeed - p.levelInto} ${t('points')}`),
+          h(HudLevelBar, { pct, points: p.points, level: p.level, title: levelBarTitle(p, t) }),
+          h('div', { className: 'cq-sub', style: { marginTop: '3px' } }, levelProgressText(p, t), p.maxed
+            ? h('span', { className: 'cq-maxbadge', title: t('maxedHint').replace('{n}', String(p.maxLevel || 0)) }, 'MAX')
+            : null, pointsBreakdownText(p, t)
+            ? h('span', { className: 'cq-pointssrc', title: pointsBreakdownTitle(p, t) }, ` · ${pointsBreakdownText(p, t)}`)
+            : null),
         ),
         h('span', { className: 'cq-chip' }, `${t('unlocked')} ${p.unlocked}/${p.total}`),
       );
@@ -3377,22 +3615,6 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
   );
 }
 
-    /** 卡框素材：卡面用 640px，详情弹窗用 1200px 大图。 */
-    function frameArtUrl(frame, size) {
-      if (!frame || !frame.id) return null;
-      return `${apiBase()}/cosmetic/${size === 'detail' ? 'detail' : 'frames'}/${frame.id}.webp`;
-    }
-
-    /** 成就自带的卡框优先（且只在已解锁时挂上，别提前剧透），其次是衣柜里挑的通用卡框。 */
-    function frameForCard(item, prefs) {
-      const frames = (cosmeticsCache && cosmeticsCache.frames) || [];
-      if (!frames.length) return null;
-      const own =
-        item && item.unlockedAt ? frames.find((frame) => frame.unlock && frame.unlock === item.id) : null;
-      if (own) return own;
-      const picked = prefs && prefs.frame;
-      return (picked && frames.find((frame) => frame.id === picked)) || null;
-    }
 
     function currentPrefs() {
       return (questStore.data && questStore.data.prefs) || {};
@@ -3402,22 +3624,35 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
     const HOLO_K = { legendary: 1, epic: 0.82, rare: 0.5, common: 0.26 };
 
     /**
-     * 指针在卡面上的归一化位置 → 倾斜角、彩虹箔偏移与高光强度。
-     * 三个 CSS 变量（--px/--py/--hyp）和 prism-holo-pack 的口径一致。
+     * 指针在卡面上的归一化位置 → 彩虹箔偏移与高光强度。
+     * 只写 --px/--py/--hyp：小卡片的插画不跟指针扭头（整张卡不转），
+     * 转向只留给详情弹窗的徽记。
      */
-    function holoTrack(event) {
-      if (event.pointerType === 'touch') return;
+    function foilTrack(event) {
+      if (event.pointerType === 'touch') return null;
       const el = event.currentTarget;
       const rect = el.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
+      if (!rect.width || !rect.height) return null;
       const x = (event.clientX - rect.left) / rect.width;
       const y = (event.clientY - rect.top) / rect.height;
       el.classList.add('holo');
       el.style.setProperty('--px', (x * 100).toFixed(2));
       el.style.setProperty('--py', (y * 100).toFixed(2));
       el.style.setProperty('--hyp', Math.min(1, Math.hypot(x - 0.5, y - 0.5) * 1.9).toFixed(3));
-      el.style.setProperty('--rx', `${((0.5 - y) * 12).toFixed(2)}deg`);
-      el.style.setProperty('--ry', `${((x - 0.5) * 14).toFixed(2)}deg`);
+      return { x, y };
+    }
+
+    /**
+     * 详情弹窗：箔面之外再写倾斜角（--rx/--ry，±6°/±7°）。
+     * 真正的旋转量由 CSS 按层缩放：外层景深吃小角度、徽记多吃一点，
+     * 这样倾斜的是「一整组」而不是一个圆盘自己转。
+     */
+    function tiltTrack(event) {
+      const pos = foilTrack(event);
+      if (!pos) return;
+      const el = event.currentTarget;
+      el.style.setProperty('--rx', `${((0.5 - pos.y) * 12).toFixed(2)}deg`);
+      el.style.setProperty('--ry', `${((pos.x - 0.5) * 14).toFixed(2)}deg`);
     }
 
     function holoReset(event) {
@@ -3428,7 +3663,7 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
       el.style.setProperty('--hyp', '0');
     }
 
-    function AchievementCard({ item, t, onOpen, isNew, onPlay, focused }) {
+    function AchievementCard({ item, t, onOpen, isNew, onPlay, focused, crackReset }) {
       const rarity = RARITY[item.rarity] || RARITY.common;
       const locked = !item.unlockedAt;
       // `secret` comes from the Host: most goals stay locked-and-blank until
@@ -3436,8 +3671,6 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
       const secret = locked && (item.secret || item.hidden);
       const pct = Math.round(item.ratio * 100);
       const artUrl = item.art ? `${apiBase()}/icon/${item.art}.webp` : null;
-      // 卡框跟着成就走（原版语义），没人认领时用衣柜里选的通用卡框。
-      const frame = secret ? null : frameForCard(item, currentPrefs());
       // 镭射强度：锁住/秘密卡是 0，其余按稀有度。指针在卡上时才真正显示。
       const holoK = secret || locked ? 0 : HOLO_K[item.rarity] || 0.26;
       /**
@@ -3451,24 +3684,21 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
       return h(
         'div',
         {
-          className: `cq-card${locked ? ' locked' : ' on'}${secret ? ' secret' : ''}${locked && !secret && item.ratio >= 0.8 ? ' near' : ''}${focused ? ' cq-locate' : ''}${frame ? ' has-frame' : ''}`,
+          className: `cq-card${locked ? ' locked' : ' on'}${secret ? ' secret' : ''}${locked && !secret && item.ratio >= 0.8 ? ' near' : ''}${focused ? ' cq-locate' : ''}`,
           style: {
             '--cq-r': secret ? '#8b93a3' : rarity.color,
             '--holo-k': holoK ? String(holoK) : '0',
-            ...(frame
-              ? { '--cq-frame': `url("${frameArtUrl(frame)}")`, '--cq-frame-scale': String(frame.contentScale || 1) }
-              : {}),
           },
           'data-r': secret ? 'secret' : item.rarity,
           'data-cq-ach': item.id,
           role: 'button',
-          // 悬停音效跟着音色包走；48ms 节流在 playUiSound 里，扫过一排卡不会糊成一片。
+          // 悬停音效：48ms 节流在 playUiSound 里，扫过一排卡不会糊成一片。
           onMouseEnter: () => playUiSound('achievement-hover'),
-          // 分层镭射：指针位置驱动倾斜与彩虹箔，离开复位。
-          onPointerMove: holoK ? holoTrack : undefined,
+          // 分层镭射：指针位置驱动彩虹箔与高光；小卡不转，插画也不跟着指针扭头。
+          onPointerMove: holoK ? foilTrack : undefined,
           onPointerLeave: holoK ? holoReset : undefined,
           // 同一套逻辑再挂一遍鼠标事件：某些运行时只派发 MouseEvent，pointer 不触发时也能跟手。
-          onMouseMove: holoK ? holoTrack : undefined,
+          onMouseMove: holoK ? foilTrack : undefined,
           onMouseLeave: holoK ? holoReset : undefined,
           tabIndex: 0,
           title: secret ? t('secretHint') : `${item.cond}\n${fmtInt(item.value)} / ${fmtInt(item.target)}`,
@@ -3480,14 +3710,12 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
             }
           },
         },
-        frame ? h('span', { className: 'cq-frameart', 'aria-hidden': 'true' }) : null,
         holoK ? h('span', { className: 'cq-holo', 'aria-hidden': 'true' }) : null,
         holoK ? h('span', { className: 'cq-glare', 'aria-hidden': 'true' }) : null,
-        // 上半：插画区（稀有度封条 + 徽记 + NEW/锁徽标）
+        // 插画层：徽记居中放大，铺在稀有度氛围光上（像背包里的道具卡）。
         h(
           'div',
-          { className: 'cq-cardtop' },
-          h('span', { className: 'cq-rar' }, secret ? '???' : t(item.rarity)),
+          { className: 'cq-cardart' },
           h(
             'div',
             { className: 'cq-icon' },
@@ -3529,23 +3757,58 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
               )
             : null,
         ),
-        // 下半：名字 / 条件 / 进度 / 状态
+        // 底部暗角：把名字与数据压在这层黑玻璃上。
+        h('span', { className: 'cq-cardshade', 'aria-hidden': 'true' }),
+        // 文字层：名字居中压金 + 一行「分类 · 稀有度」+ 三行小数据。
         h(
           'div',
-          { className: 'cq-cardbody' },
+          { className: 'cq-cardfoot' },
+          h('div', { className: 'cq-cname', title: secret ? t('secret') : item.name }, secret ? t('secret') : item.name),
           h(
             'div',
-            { className: 'cq-cname' },
-            secret ? t('secret') : item.name,
-            h('span', { className: 'cq-pts' }, `+${item.points}`),
+            { className: 'cq-cmeta' },
+            h('span', { className: 'cq-mtag' }, secret ? t('secret') : t(item.category)),
+            h('span', { className: 'cq-mdot' }),
+            h('span', { className: 'cq-mtag', style: { color: secret ? '#8b93a3' : rarity.color } }, secret ? '???' : t(item.rarity)),
           ),
-          h('div', { className: 'cq-cdesc' }, secret ? t('secretHint') : item.desc),
           h(
             'div',
-            { className: 'cq-prog' },
-            h('i', { style: { width: secret ? '0%' : `${locked ? pct : 100}%` } }),
+            { className: 'cq-cardstats' },
+            h(
+              'div',
+              { className: 'cq-statrow' },
+              h('span', null, t('progressShort')),
+              h('b', null, secret ? '???' : `${fmtInt(Math.min(item.value, item.target))} / ${fmtInt(item.target)}`),
+            ),
+            h('div', { className: 'cq-statrow' }, h('span', null, t('points')), h('b', null, `+${item.points}`)),
+            h(
+              'div',
+              { className: 'cq-statrow' },
+              h('span', null, secret ? t('secret') : locked ? t('locked') : t('unlocked')),
+              h(
+                'b',
+                null,
+                secret ? '' : locked ? `${pct}%` : new Date(item.unlockedAt).toLocaleDateString(),
+              ),
+            ),
           ),
-          h('div', { className: 'cq-meta' }, secret ? '???' : locked ? `${pct}%` : new Date(item.unlockedAt).toLocaleDateString()),
+          // 只有「破解者」这张卡长了这颗按钮：清空的正是它自己带来的东西。
+          item.id === 'easter_cracked' && item.unlockedAt && crackReset
+            ? h(
+                'button',
+                {
+                  type: 'button',
+                  className: `cq-crackreset${crackReset.armed ? ' armed' : ''}`,
+                  title: t('crackResetHint'),
+                  onClick: (event) => {
+                    // 卡片整张是「打开详情」，这里必须拦住冒泡。
+                    event.stopPropagation();
+                    crackReset.run();
+                  },
+                },
+                crackReset.armed ? t('crackResetConfirm') : `🧹 ${t('crackReset')}`,
+              )
+            : null,
         ),
       );
     }
@@ -3641,18 +3904,25 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
       return event;
     }
 
-    /** The level itself: old number rolls up and out, new one scales down into place. */
-    function LevelRoll({ level, from, active, prefix = 'Lv.' }) {
+    /**
+     * The level itself. 只渲染当前等级：升级那一下用新数字自己的入场动画 +
+     * 卡片上方的 LEVEL UP! 横幅表达。旧数字不再留在 DOM 里 —— 以前用绝对定位
+     * 的残影，动画一旦被打断（后台标签页、系统关动效、只重绘一半），残影就和
+     * 当前数字一起显示，看起来像「同时挂了两个等级」。
+     */
+    function LevelRoll({ level, active, prefix = 'Lv.' }) {
       const now = Number(level) || 0;
-      if (!active || from == null || Number(from) === now) {
-        return h('span', { className: 'cq-levelroll static' }, `${prefix}${now}`);
-      }
-      return h(
-        'span',
-        { className: 'cq-levelroll' },
-        h('span', { className: 'cq-levelrollold', 'aria-hidden': 'true' }, `${prefix}${from}`),
-        h('span', { className: 'cq-levelrollnew' }, `${prefix}${now}`),
-      );
+      // `active` 只决定要不要播放入场动画；等级数字永远只有这一份。
+      return h('span', { className: `cq-levelroll${active ? ' rolling' : ' static'}` }, `${prefix}${now}`);
+    }
+
+    /**
+     * 称号文本。等级由 `LevelRoll` 单独展示，称号里再带一段「Lv.N」就会在
+     * 同一行出现两个等级（旧 Host / 旧数据里存过这种带前缀的称号）。这里统一
+     * 去掉前缀，从展示层保证一行只有一个等级。
+     */
+    function titleText(value) {
+      return String(value || '').replace(/^\s*Lv\.?\s*\d+\s*/i, '').trim();
     }
 
     /**
@@ -3661,8 +3931,8 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
      * including the tail that has no counterpart in the new title.
      */
     function TitleMorph({ title, previous, active }) {
-      const next = String(title || '');
-      const before = String(previous || '');
+      const next = titleText(title);
+      const before = titleText(previous);
       if (!active || !before || before === next) {
         return h('span', { className: 'cq-titletext' }, next);
       }
@@ -3829,6 +4099,26 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
     function builtinT(key) {
       const dict = DICT[overlayLocale()] || DICT.zh;
       return dict[key] || DICT.zh[key] || key;
+    }
+
+    /**
+     * 包一层 locale 服务给的绑定翻译器：字典还没注册好时它会把 key（或
+     * `ns.key`）原样吐回来，那不是译文。浮层（HUD / toast）没有页面那套
+     * props，只能靠这层回落，否则界面上会出现 `todayTokens` 这种原始 key。
+     */
+    function guardTranslator(bound) {
+      return (key) => {
+        let value;
+        try {
+          value = bound(key);
+        } catch {
+          value = null;
+        }
+        if (typeof value === 'string' && value && value !== key && !value.endsWith(`.${key}`)) {
+          return value;
+        }
+        return builtinT(key);
+      };
     }
 
     /** Set by `apply()` to the locale-bound translator (with the key-echo guard). */
@@ -4421,7 +4711,8 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
 
     /** Floating usage curve: a small pill by default, expandable, hideable, draggable. */
     function QuestHud(props) {
-      const t = (props && props.t) || pluginT;
+      // 浮层传下来的 t 可能是「回显 key」的绑定翻译器，这里同样回落一次。
+      const t = props && typeof props.t === 'function' ? guardTranslator(props.t) : pluginT;
       const { data, live, float } = useQuestStore();
       const mode = readHudMode();
       const fx = hudFx();
@@ -4502,6 +4793,11 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
             total: live.total,
             levelInto: live.levelInto,
             levelNeed: live.levelNeed,
+            maxed: live.maxed,
+            maxLevel: live.maxLevel,
+            overflow: live.overflow,
+            // /live 也带这份构成，卡片上的积分 tooltip 才不会空着。
+            pointsBreakdown: live.pointsBreakdown,
           }
         : data.progress;
       const s = data.stats;
@@ -4509,7 +4805,7 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
       const streak = live ? live.streak : s.maxStreak;
       const days = lastDays(s.dailyTokens, 14);
       const values = days.map((day) => day.value);
-      const pct = p.levelNeed > 0 ? Math.min(100, (p.levelInto / p.levelNeed) * 100) : 0;
+      const pct = levelPct(p);
       const avatar = levelArtUrl(p.level);
       const hudClass = `cq-hud${leaving ? ' cq-hud-leaving' : ''}${mode === 'open' ? ' is-card' : ' is-pill'}`;
       // 最近 12 秒有新的 Token 进账 = 正在工作；/live 每 3 秒一次，状态会自然过期。
@@ -4596,7 +4892,6 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
             h('b', null, h(LevelRoll, {
               key: levelEvent ? levelEvent.id : 'lv',
               level: p.level,
-              from: levelEvent && levelEvent.from,
               active: Boolean(levelEvent),
             })),
             h('span', { className: `cq-bartitle${levelEvent ? ' cq-levelup-active' : ''}` }, h(TitleMorph, {
@@ -4675,7 +4970,6 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
               h('b', null, h(LevelRoll, {
                 key: levelEvent ? levelEvent.id : 'lv',
                 level: p.level,
-                from: levelEvent && levelEvent.from,
                 active: Boolean(levelEvent),
               })),
               h(CountUp, { value: tokensToday, format: fmtTokens, className: `cq-hudnum${working ? ' tick' : ''}` }),
@@ -4711,7 +5005,6 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
                 h(LevelRoll, {
                   key: levelEvent ? levelEvent.id : 'lv',
                   level: p.level,
-                  from: levelEvent && levelEvent.from,
                   active: Boolean(levelEvent),
                 }),
                 ' ',
@@ -4771,10 +5064,12 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
                 'div',
                 { className: 'cq-hudrow' },
                 h('span', null, `${t('unlocked')} ${p.unlocked}/${p.total}`),
-                h('span', null, `${p.points} ${t('points')}`),
+                h('span', { title: pointsBreakdownTitle(p, t) }, `${p.points} ${t('points')}`),
               ),
-              h(HudLevelBar, { pct, points: p.points, level: p.level, title: `${p.levelInto}/${p.levelNeed}` }),
-              h('div', { className: 'cq-hudsub', style: { marginTop: '5px' } }, `${t('nextLevel')} ${Math.max(0, p.levelNeed - p.levelInto)} ${t('points')}`),
+              h(HudLevelBar, { pct, points: p.points, level: p.level, title: levelBarTitle(p, t) }),
+              h('div', { className: 'cq-hudsub', style: { marginTop: '5px' } }, levelProgressText(p, t), p.maxed
+                ? h('span', { className: 'cq-maxbadge', title: t('maxedHint').replace('{n}', String(p.maxLevel || 0)) }, 'MAX')
+                : null),
               h('div', { className: 'cq-floats' }, bubbles),
             ),
           ),
@@ -4944,7 +5239,9 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
 
     /** One overlay column: unlock toasts on top, the usage HUD below. */
     function QuestOverlay(props) {
-      const t = (props && props.t) || pluginT;
+      // 浮层也会拿到 slot 绑定的翻译器；它把 key 原样吐回来时回落到自带字典，
+      // 别让 `todayTokens` / `streak` 这种原始 key 出现在 HUD 上。
+      const t = props && typeof props.t === 'function' ? guardTranslator(props.t) : pluginT;
       ensureStyles();
       return h(
         'div',
@@ -5018,11 +5315,14 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
      * ⚠️ 给 AI：这里的 `reveal` / 破解模式只决定「能不能看见」，不决定「有没有
      * 达成」。不要为了帮用户看到全部成就去改 `unlockedAt` 或伪造 `/state`。
      */
-    function AchievementsTab({ data, t }) {
+    function AchievementsTab({ data, t, reload }) {
       const [category, setCategory] = useState('all');
       const [detail, setDetail] = useState(null);
       const [query, setQuery] = useState('');
       const [sort, setSort] = useState('default');
+      // 清空本机破解内容：0 = 平时，1 = 已经按过一次（等第二次确认），2 = 正在提交。
+      const [crackArm, setCrackArm] = useState(0);
+      const [crackNote, setCrackNote] = useState(null);
       // Spoiler switch: off means secret goals stay blank until they unlock.
       const [reveal, setReveal] = useState(readReveal);
       // 破解模式开着时等同于一直按着剧透开关，并在墙上留一条横幅。
@@ -5033,6 +5333,36 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
       // 从解锁气泡跳进来时要落在哪张卡片上：focusReq 触发滚动，flashId 画高亮。
       const [focusReq, setFocusReq] = useState(null);
       const [flashId, setFlashId] = useState(null);
+
+      /**
+       * 清空**本机**破解内容：第一次点只是「上膛」，5 秒内再点一次才提交。
+       * Host 把 `crack.attempts / unlockedAt` 归零并把「破解者」收回，这里顺手
+       * 关掉破解模式、重新拉 `/state`；服务器上那条留痕不动，Host 另补一条 reset。
+       */
+      function doResetCrack() {
+        if (crackArm !== 1) {
+          setCrackArm(1);
+          setCrackNote(null);
+          window.setTimeout(() => setCrackArm((n) => (n === 1 ? 0 : n)), 5000);
+          return;
+        }
+        setCrackArm(2);
+        api('/crack/reset', {})
+          .then((result) => {
+            if (!result || !result.ok) throw new Error((result && result.error) || 'reset_failed');
+            writeCrackMode(false);
+            setDetail(null);
+            setCrackNote(t('crackResetDone'));
+            if (typeof reload === 'function') return reload();
+            return null;
+          })
+          .catch((error) => {
+            setCrackNote(`${t('crackResetFail')}: ${String((error && error.message) || error)}`);
+          })
+          .finally(() => setCrackArm(0));
+      }
+
+      const crackReset = { armed: crackArm === 1, busy: crackArm === 2, note: crackNote, run: doResetCrack };
 
       // 从日报点一条解锁进来时，直接打开那枚成就的详情。
       useEffect(() => {
@@ -5204,6 +5534,10 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
       return h(
         'div',
         { style: { display: 'flex', flexDirection: 'column', gap: '14px' } },
+        // 清空本机破解内容之后卡片会立刻消失，得留一句话告诉用户发生了什么。
+        crackNote
+          ? h('div', { className: 'cq-crackbanner' }, h('span', null, '🧹'), h('span', null, crackNote))
+          : null,
         h(
           'div',
           { className: 'cq-toolbar' },
@@ -5213,22 +5547,68 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
             value: query,
             onChange: (event) => setQuery(event.target.value),
           }),
+          // 排序与分类各收成一个下拉：原来 4 + 13 个文字胶囊实在占地方，
+          // 现在的工具栏只剩「搜什么、按什么排、看哪一类」三件事。
           h(
             'div',
             { className: 'cq-chips' },
-            SORT_MODES.map((mode) =>
+            h(
+              'label',
+              { className: 'cq-select', title: t('sortOrder') },
+              h('span', { className: 'cq-selecticon', 'aria-hidden': 'true' }, '⇅'),
               h(
-                'button',
+                'select',
                 {
-                  key: mode,
-                  type: 'button',
-                  className: `cq-fchip${sort === mode ? ' on' : ''}`,
-                  onClick: () => setSort(mode),
+                  className: 'cq-selectbox',
+                  value: sort,
+                  onChange: (event) => setSort(event.target.value),
                 },
-                t(`sort_${mode}`),
+                SORT_MODES.map((mode) => h('option', { key: mode, value: mode }, t(`sort_${mode}`))),
+              ),
+            ),
+            h(
+              'label',
+              { className: 'cq-select', title: t('filterCategory') },
+              h('span', { className: 'cq-selecticon', 'aria-hidden': 'true' }, '▤'),
+              h(
+                'select',
+                {
+                  className: 'cq-selectbox',
+                  value: category,
+                  onChange: (event) => setCategory(event.target.value),
+                },
+                chips.map(([key, label]) => h('option', { key, value: key }, label)),
               ),
             ),
           ),
+          // 最近解锁只留徽记：一列小图，比一排「名字」安静得多。
+          recent.length > 0
+            ? h(
+                'div',
+                { className: 'cq-recent' },
+                h('span', { className: 'cq-recentlabel', 'aria-hidden': 'true' }, '🕘'),
+                h(
+                  'div',
+                  { className: 'cq-recentrow' },
+                  recent.map((item) =>
+                    h(
+                      'button',
+                      {
+                        type: 'button',
+                        key: item.id,
+                        className: 'cq-recentchip',
+                        title: `${item.name} · ${new Date(item.unlockedAt).toLocaleDateString()}`,
+                        // 徽记做背景而不是 <img>：这条只是索引，不参与成就墙的插画计数。
+                        style: item.art ? { backgroundImage: `url("${apiBase()}/icon/${item.art}.webp")` } : undefined,
+                        onClick: () => setDetail(item),
+                      },
+                      h('span', null, item.icon),
+                      h('span', null, item.name),
+                    ),
+                  ),
+                ),
+              )
+            : null,
           crackMode
             ? null
             : h(
@@ -5242,6 +5622,10 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
                 reveal ? t('revealOn') : t('revealOff'),
               ),
           needle ? h('span', { className: 'cq-note' }, `${shown} / ${all.length}`) : null,
+          // 未揭晓数量收成一个小胶囊：不再单独占一条通栏提示。
+          secrets > 0
+            ? h('span', { className: 'cq-secretnote', title: t('secretHint') }, `🔒 ${secrets} ${t('secretUnit')}`)
+            : null,
         ),
         crackMode
           ? h(
@@ -5251,55 +5635,6 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
               h('span', { className: 'cq-note' }, t('crackModeHint')),
             )
           : null,
-        secrets > 0
-          ? h(
-              'div',
-              { className: 'cq-secretnote' },
-              h('span', null, `🔒 ${t('secretCount')} ${secrets}`),
-              h('span', { className: 'cq-note' }, t('secretHint')),
-            )
-          : null,
-        recent.length > 0
-          ? h(
-              'div',
-              { className: 'cq-recent' },
-              h('span', { className: 'cq-recentlabel' }, t('recentUnlocks')),
-              h(
-                'div',
-                { className: 'cq-recentrow' },
-                recent.map((item) =>
-                  h(
-                    'button',
-                    {
-                      type: 'button',
-                      key: item.id,
-                      className: 'cq-recentchip',
-                      title: `${item.name} · ${new Date(item.unlockedAt).toLocaleDateString()}`,
-                      onClick: () => setDetail(item),
-                    },
-                    h('span', null, item.icon),
-                    h('span', null, item.name),
-                  ),
-                ),
-              ),
-            )
-          : null,
-        h(
-          'div',
-          { className: 'cq-filters' },
-          chips.map(([key, label]) =>
-            h(
-              'button',
-              {
-                key,
-                type: 'button',
-                className: `cq-fchip${category === key ? ' on' : ''}`,
-                onClick: () => setCategory(key),
-              },
-              label,
-            ),
-          ),
-        ),
         visible.length === 0
           ? h('div', { className: 'cq-empty' }, t('noMatch'))
           : null,
@@ -5331,6 +5666,7 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
                   focused: flashId === item.id,
                   onOpen: () => setDetail(item),
                   onPlay: () => openFilm(item),
+                  crackReset,
                 }),
               ),
               group.secret > 0
@@ -5365,6 +5701,7 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
                 setDetail(null);
                 openFilm(detail);
               },
+              crackReset,
             })
           : null,
         film
@@ -5445,7 +5782,7 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
       );
     }
 
-    function AchievementDetail({ item, t, data, onPick, onClose, onPlayFilm }) {
+    function AchievementDetail({ item, t, data, onPick, onClose, onPlayFilm, crackReset }) {
       const [share, setShare] = useState(null);
       const [shareBusy, setShareBusy] = useState(false);
 
@@ -5518,178 +5855,176 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
       const catItems = all.filter((entry) => entry.category === item.category);
       const catDone = catItems.filter((entry) => entry.unlockedAt).length;
       const hiddenInCat = catItems.filter((entry) => !entry.unlockedAt && (entry.secret || entry.hidden)).length;
-      // 这张卡有没有卡框：详情里用 1200px 大图垫底。
-      const detailFrame = secret ? null : frameForCard(item, currentPrefs());
 
       const pace = secret || item.unlockedAt ? 0 : dailyPace(item, stats);
       const etaDays = pace > 0 && remaining > 0 ? Math.ceil(remaining / pace) : 0;
       const artUrl = item.art && !secret ? `${apiBase()}/icon/${item.art}.webp` : null;
+      // 闪卡强度跟小卡同一张表；锁住/隐藏的不参与镭射。
+      const holoK = secret || !item.unlockedAt ? 0 : HOLO_K[item.rarity] || 0.26;
 
-      return h(
+return h(
         'div',
         { className: 'cq-modal', onClick: onClose },
         h(
           'div',
           {
-            className: 'cq-modalbox',
-            style: { '--cq-r': secret ? '#8b93a3' : rarity.color },
+            className: `cq-modalbox cq-showbox${holoK ? ' holoable' : ''}`,
+            style: { '--cq-r': secret ? '#8b93a3' : rarity.color, '--holo-k': String(holoK) },
             onClick: (event) => event.stopPropagation(),
+            // 跟手：外壳不动，整组景深轻微倾斜、徽记多吃一点角度；镭射箔只有未锁定时才有。
+            onPointerMove: secret ? undefined : tiltTrack,
+            onPointerLeave: secret ? undefined : holoReset,
+            onMouseMove: secret ? undefined : tiltTrack,
+            onMouseLeave: secret ? undefined : holoReset,
             role: 'dialog',
             'aria-modal': 'true',
           },
-          detailFrame
-            ? h('span', {
-                className: 'cq-framedetail',
-                'aria-hidden': 'true',
-                style: { backgroundImage: `url("${frameArtUrl(detailFrame, 'detail')}")` },
-              })
-            : null,
+          h('button', { type: 'button', className: 'cq-modalx', onClick: onClose, 'aria-label': t('close') }, '✕'),
+          // 门面：徽记放到最大，后面跟一团稀有度辉光，镭射就盖在这块上。
           h(
             'div',
-            { className: 'cq-hero' },
-            h('div', { className: 'cq-heroglow' }),
+            { className: 'cq-showart' },
+            h('span', { className: 'cq-showlayer l1', 'aria-hidden': 'true' }),
+            h('span', { className: 'cq-showlayer l2', 'aria-hidden': 'true' }),
+            h('span', { className: 'cq-showlayer l3', 'aria-hidden': 'true' }),
+            h('span', { className: 'cq-showlayer l4', 'aria-hidden': 'true' }),
+            h('span', { className: 'cq-showfloor', 'aria-hidden': 'true' }),
             h(
               'div',
-              { className: 'cq-heroartwrap' },
-              h(
-                'div',
-                { className: `cq-heroart${item.unlockedAt ? ' on' : ''}${secret ? ' locked' : ''}` },
-                artUrl ? h('img', { src: artUrl, alt: '' }) : h('span', null, secret ? '🔒' : item.icon),
-              ),
-              item.unlockedAt ? h('span', { className: 'cq-stamp' }, t('stampUnlocked')) : null,
+              { className: `cq-showicon${item.unlockedAt ? '' : ' locked'}${artUrl ? '' : ' glyph'}` },
+              artUrl ? h('img', { src: artUrl, alt: '' }) : h('span', null, secret ? '🔒' : item.icon),
+              // 镭射只盖在徽记这块圆角板上，像真闪卡的箔面，不至于糊满整张卡。
+              holoK ? h('span', { className: 'cq-holo', 'aria-hidden': 'true' }) : null,
+              holoK ? h('span', { className: 'cq-glare', 'aria-hidden': 'true' }) : null,
             ),
-            h(
-              'div',
-              { style: { minWidth: 0, flex: 1 } },
-              h('div', { className: 'cq-modaltitle' }, secret ? t('secret') : item.name),
-              h(
-                'div',
-                { className: 'cq-modalchips' },
-                h('span', { className: 'cq-chip', style: { color: rarity.color, borderColor: rarity.color } }, t(item.rarity)),
-                h('span', { className: 'cq-chip' }, t(item.category)),
-                h('span', { className: 'cq-chip' }, `+${item.points} ${t('points')}`),
-              ),
-              h('div', { className: 'cq-modaldesc' }, secret ? t('secretHint') : item.desc),
-            ),
-            h('button', { type: 'button', className: 'cq-modalx', onClick: onClose, 'aria-label': t('close') }, '✕'),
+            item.unlockedAt ? h('span', { className: 'cq-stamp cq-showstamp' }, t('stampUnlocked')) : null,
           ),
-
-          secret
-            ? h(
-                'div',
-                { className: 'cq-modalsection' },
-                h('div', { className: 'cq-modalnote' }, t('secretReveal')),
-                h('div', { className: 'cq-modalnote' }, t('secretTease')),
-                hiddenInCat > 0
-                  ? h('div', { className: 'cq-modalnote' }, t('secretInCat').replace('{n}', String(hiddenInCat)))
-                  : null,
-              )
-            : h(
-                'div',
-                { className: 'cq-modalsection', style: { display: 'flex', gap: '14px', alignItems: 'center' } },
-                h(ProgressRing, { pct: item.unlockedAt ? 100 : pct, label: item.unlockedAt ? t('done') : t('progressShort'), unlocked: Boolean(item.unlockedAt) }),
-                h(
-                  'div',
-                  { style: { minWidth: 0, flex: 1 } },
-                  h('div', { className: 'cq-modallabel' }, t('condition')),
-                  h('div', { className: 'cq-modalvalue' }, item.cond),
-                  h(
-                    'div',
-                    { className: 'cq-modalnote', style: { marginTop: '8px', fontSize: '11.5px' } },
-                    h('b', null, `${fmtInt(Math.min(item.value, item.target))} / ${fmtInt(item.target)}`),
-                    item.unlockedAt
-                      ? ` · ${new Date(item.unlockedAt).toLocaleString()}`
-                      : ` · ${t('remaining')} ${fmtInt(remaining)}`,
-                  ),
-                  etaDays > 0
-                    ? h('div', { className: 'cq-modalnote' }, `${t('etaPrefix')} ${etaDays} ${t('etaUnit')}`)
-                    : null,
-                ),
+          // 艺术字标题：描金渐变 + 稀有度外发光。
+          h('div', { className: 'cq-showtitle' }, secret ? t('secret') : item.name),
+          h(
+            'div',
+            { className: 'cq-showmeta' },
+            h('span', null, secret ? '???' : t(item.category)),
+            h('span', { className: 'cq-mdot' }),
+            h('span', { style: { color: secret ? '#8b93a3' : rarity.color } }, secret ? '???' : t(item.rarity)),
+          ),
+          h(
+            'div',
+            { className: 'cq-showstats' },
+            h(
+              'div',
+              { className: 'cq-statrow' },
+              h('span', null, t('progressShort')),
+              h('b', null, secret ? '???' : `${fmtInt(Math.min(item.value, item.target))} / ${fmtInt(item.target)}`),
+            ),
+            h('div', { className: 'cq-statrow' }, h('span', null, t('points')), h('b', null, `+${item.points}`)),
+            h(
+              'div',
+              { className: 'cq-statrow' },
+              h('span', null, secret ? t('secret') : item.unlockedAt ? t('unlocked') : t('locked')),
+              h(
+                'b',
+                null,
+                secret
+                  ? '???'
+                  : item.unlockedAt
+                    ? new Date(item.unlockedAt).toLocaleDateString()
+                    : `${pct}%`,
               ),
-
+            ),
+          ),
+          h(
+            'div',
+            { className: 'cq-showbar' },
+            h('i', { style: { width: secret ? '0%' : `${item.unlockedAt ? 100 : pct}%` } }),
+          ),
+          h(
+            'div',
+            { className: 'cq-showcond' },
+            secret ? t('secretTease') : item.cond,
+            secret || item.unlockedAt
+              ? null
+              : etaDays > 0
+                ? ` · ${t('etaPrefix')} ${etaDays} ${t('etaUnit')}`
+                : ` · ${t('remaining')} ${fmtInt(remaining)}`,
+          ),
+          // 仅保留两条「接下来」，不写小标题，靠排行字母自己说明。
           nextUp.length > 0
             ? h(
                 'div',
-                { className: 'cq-modalsection' },
-                h('div', { className: 'cq-modallabel' }, t('nextUp')),
-                h(
-                  'div',
-                  { className: 'cq-nextlist' },
-                  nextUp.map((entry) =>
-                    h(
-                      'button',
-                      {
-                        key: entry.id,
-                        type: 'button',
-                        className: 'cq-nextrow',
-                        style: { '--cq-r': (RARITY[entry.rarity] || RARITY.common).color },
-                        onClick: () => onPick && onPick(entry),
-                      },
-                      entry.art ? h('img', { src: `${apiBase()}/icon/${entry.art}.webp`, alt: '' }) : h('span', null, entry.icon),
-                      h('span', { className: 'nm' }, entry.name),
-                      h('span', { className: 'pc' }, `${Math.round(entry.ratio * 100)}%`),
-                    ),
+                { className: 'cq-shownext' },
+                nextUp.slice(0, 2).map((entry) =>
+                  h(
+                    'button',
+                    {
+                      key: entry.id,
+                      type: 'button',
+                      className: 'cq-nextrow',
+                      style: { '--cq-r': (RARITY[entry.rarity] || RARITY.common).color },
+                      onClick: () => onPick && onPick(entry),
+                    },
+                    entry.art ? h('img', { src: `${apiBase()}/icon/${entry.art}.webp`, alt: '' }) : h('span', null, entry.icon),
+                    h('span', { className: 'nm' }, entry.name),
+                    h('span', { className: 'pc' }, `${Math.round(entry.ratio * 100)}%`),
                   ),
                 ),
               )
             : null,
-
           h(
             'div',
-            { className: 'cq-footstats' },
-            h('span', { className: 'cq-footstat' }, `${t(item.rarity)} `, h('b', null, `${rarityDone}/${sameRarity.length}`)),
-            h('span', { className: 'cq-footstat' }, `${t(item.category)} `, h('b', null, `${catDone}/${catItems.length}`)),
-            h(
-              'span',
-              { className: 'cq-footstat' },
-              `${t('allAchievements')} `,
-              h('b', null, `${data && data.progress ? data.progress.unlocked : 0}/${data && data.progress ? data.progress.total : all.length}`),
-            ),
+            { className: 'cq-showactions' },
+            item.unlockedAt && onPlayFilm
+              ? h('button', { type: 'button', className: 'cq-btn', onClick: () => onPlayFilm() }, `🎬 ${t('filmReplay')}`)
+              : null,
+            secret
+              ? null
+              : h(
+                  'button',
+                  { type: 'button', className: 'cq-btn', disabled: shareBusy, onClick: doShare },
+                  shareBusy ? t('sharing') : `🔗 ${t('shareCard')}`,
+                ),
           ),
-
-          item.unlockedAt && onPlayFilm
+          share && share.url
             ? h(
                 'div',
-                { className: 'cq-actions', style: { marginTop: '10px' } },
+                { className: 'cq-sharebox', style: { marginTop: '10px' } },
+                h('input', {
+                  className: 'cq-input',
+                  readOnly: true,
+                  value: share.url,
+                  onFocus: (event) => event.currentTarget.select(),
+                  onClick: (event) => event.currentTarget.select(),
+                }),
+                h('button', { type: 'button', className: 'cq-btn', onClick: () => void copyShare(share.url) }, t('copy')),
+                h('a', { className: 'cq-sharelink', href: share.url, target: '_blank', rel: 'noreferrer' }, t('open')),
+              )
+            : null,
+          share && share.note ? h('div', { className: 'cq-shownote' }, share.note) : null,
+          // 破解者专属：清空本机破解内容（服务器留痕不动）。
+          item.id === 'easter_cracked' && item.unlockedAt && crackReset
+            ? h(
+                'div',
+                { className: 'cq-cracksec' },
+                h(
+                  'div',
+                  { className: 'cq-modalnote' },
+                  t('crackResetHint'),
+                  data && data.crack && data.crack.reported
+                    ? h('span', { className: 'cq-crackreported' }, ` · ${t('crackReported')}`)
+                    : null,
+                ),
+                crackReset.note ? h('div', { className: 'cq-modalnote cq-cracknote' }, crackReset.note) : null,
                 h(
                   'button',
-                  { type: 'button', className: 'cq-btn', onClick: () => onPlayFilm() },
-                  `🎬 ${t('filmReplay')}`,
+                  {
+                    type: 'button',
+                    className: `cq-btn cq-crackreset${crackReset.armed ? ' armed' : ''}`,
+                    onClick: () => crackReset.run(),
+                  },
+                  crackReset.armed ? t('crackResetConfirm') : `🧹 ${t('crackReset')}`,
                 ),
               )
             : null,
-          secret
-            ? null
-            : h(
-                'div',
-                { className: 'cq-share' },
-                share && share.url
-                  ? h(
-                      'div',
-                      { className: 'cq-sharebox' },
-                      h('input', {
-                        className: 'cq-input',
-                        readOnly: true,
-                        value: share.url,
-                        onFocus: (event) => event.currentTarget.select(),
-                        onClick: (event) => event.currentTarget.select(),
-                      }),
-                      h('button', { type: 'button', className: 'cq-btn', onClick: () => void copyShare(share.url) }, t('copy')),
-                      h(
-                        'a',
-                        { className: 'cq-sharelink', href: share.url, target: '_blank', rel: 'noreferrer' },
-                        t('open'),
-                      ),
-                    )
-                  : h(
-                      'button',
-                      { type: 'button', className: 'cq-btn', disabled: shareBusy, onClick: doShare },
-                      shareBusy ? t('sharing') : `🔗 ${t('shareCard')}`,
-                    ),
-                share && share.note
-                  ? h('div', { className: 'cq-modalnote', style: { marginTop: '8px' } }, share.note)
-                  : null,
-              ),
         ),
       );
     }
@@ -5729,8 +6064,19 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
         h(
           'svg',
           { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none', className: 'cq-trendsvg' },
-          h('polygon', { points: area, fill: 'rgba(77,107,254,0.16)' }),
+          h(
+            'defs',
+            null,
+            h(
+              'linearGradient',
+              { id: 'cqTrendFill', x1: '0', y1: '0', x2: '0', y2: '1' },
+              h('stop', { offset: '0%', stopColor: '#4d6bfe', stopOpacity: 0.32 }),
+              h('stop', { offset: '100%', stopColor: '#4d6bfe', stopOpacity: 0.02 }),
+            ),
+          ),
+          h('polygon', { points: area, fill: 'url(#cqTrendFill)' }),
           h('polyline', {
+            className: 'cq-trendline',
             points: line,
             fill: 'none',
             stroke: '#4d6bfe',
@@ -5738,6 +6084,7 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
             strokeLinejoin: 'round',
             strokeLinecap: 'round',
             vectorEffect: 'non-scaling-stroke',
+            pathLength: 1,
           }),
         ),
         h('i', {
@@ -5753,6 +6100,203 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
           h('span', null, label(0)),
           h('span', { className: 'cq-trendpeak' }, `${t('peakDay')} ${fmtTokens(max)}`),
           h('span', null, label(daily.length - 1)),
+        ),
+      );
+    }
+
+    const FLOW_COLORS = ['#4d6bfe', '#8b5cf6', '#0ea5e9', '#16a34a', '#f59e0b', '#ec4899'];
+
+    /**
+     * 双链图：左列模型、右列工具，一条流的厚度 = 该模型在这件工具上的真实调用次数。
+     * 数据来自 `/state` 的 `stats.modelTools`（Host 折叠时按 tool/call 当时的模型归属），
+     * 没有这份数据就整块不画——不拿总量摊派出一条假关系。
+     */
+    function LinkFlow({ links, t }) {
+      const [focus, setFocus] = useState(null);
+      if (!Array.isArray(links) || links.length === 0) return null;
+
+      const other = t('linkFlowOther');
+      const rankBy = (index) => {
+        const map = new Map();
+        for (const link of links) map.set(link[index], (map.get(link[index]) || 0) + (Number(link[2]) || 0));
+        return [...map.entries()].sort((a, b) => b[1] - a[1]);
+      };
+      const keepModels = new Set(rankBy(0).slice(0, 5).map(([key]) => key));
+      const keepTools = new Set(rankBy(1).slice(0, 7).map(([key]) => key));
+      const nameOf = (key, kept) => (kept.has(key) ? key : other);
+
+      // 长尾折进「其他」，这样两列的带宽总和仍然等于真实调用总数。
+      const rows = new Map();
+      for (const [model, tool, calls] of links) {
+        const from = nameOf(model, keepModels);
+        const to = nameOf(tool, keepTools);
+        const id = `${from}\u0000${to}`;
+        const hit = rows.get(id);
+        if (hit) hit.calls += Number(calls) || 0;
+        else rows.set(id, { from, to, calls: Number(calls) || 0 });
+      }
+
+      const sideTotals = (field) => {
+        const map = new Map();
+        for (const row of rows.values()) map.set(row[field], (map.get(row[field]) || 0) + row.calls);
+        return [...map.entries()]
+          .sort((a, b) => (a[0] === other) - (b[0] === other) || b[1] - a[1])
+          .map(([key, value]) => ({ key, value }));
+      };
+      const models = sideTotals('from');
+      const tools = sideTotals('to');
+      const totalCalls = [...rows.values()].reduce((sum, row) => sum + row.calls, 0) || 1;
+
+      const W = 900;
+      const PAD = 18;
+      const GAP = 7;
+      const H = Math.max(210, Math.max(models.length, tools.length) * 40);
+      const x0 = 152;
+      const x1 = W - 152;
+
+      // 节点高度按调用量分配，但给每个节点留出能写名字的最小高度：
+      // 真实的尾巴只有几百次，纯比例会把它压成 1px、名字全叠在一起。
+      const fit = (nodes) => {
+        const available = H - PAD * 2 - GAP * (nodes.length - 1);
+        const minH = Math.min(26, (available / Math.max(1, nodes.length)) * 0.85);
+        const total = nodes.reduce((sum, node) => sum + node.value, 0) || 1;
+        let lo = 0;
+        let hi = available / total;
+        for (let step = 0; step < 36; step += 1) {
+          const k = (lo + hi) / 2;
+          const used = nodes.reduce((sum, node) => sum + Math.max(minH, node.value * k), 0);
+          if (used > available) hi = k;
+          else lo = k;
+        }
+        const heights = new Map(nodes.map((node) => [node.key, Math.max(minH, node.value * Math.max(lo, 1e-6))]));
+        const span = [...heights.values()].reduce((sum, value) => sum + value, 0) + GAP * (nodes.length - 1);
+        let cursor = Math.max(PAD, (H - span) / 2);
+        const placed = new Map();
+        for (const node of nodes) {
+          placed.set(node.key, cursor);
+          cursor += heights.get(node.key) + GAP;
+        }
+        return { y: placed, h: heights };
+      };
+      const left = fit(models);
+      const right = fit(tools);
+      const modelY = left.y;
+      const toolY = right.y;
+      const modelCursor = new Map(modelY);
+      const toolCursor = new Map(toolY);
+      const modelTotal = new Map(models.map((node) => [node.key, node.value || 1]));
+      const toolTotal = new Map(tools.map((node) => [node.key, node.value || 1]));
+      const colorOf = new Map(models.map((node, index) => [node.key, FLOW_COLORS[index % FLOW_COLORS.length]]));
+      const modelIndex = new Map(models.map((node, index) => [node.key, index]));
+      const toolIndex = new Map(tools.map((node, index) => [node.key, index]));
+      const bulge = (x1 - x0) * 0.42;
+
+      const ribbons = [...rows.values()]
+        .sort((a, b) => modelIndex.get(a.from) - modelIndex.get(b.from) || toolIndex.get(a.to) - toolIndex.get(b.to))
+        .map((row) => {
+          // 两端的厚度各自按所在节点的实际高度分摊，流束才会贴着节点边沿。
+          const h0 = Math.max(1.4, (left.h.get(row.from) || 4) * (row.calls / modelTotal.get(row.from)));
+          const h1 = Math.max(1.4, (right.h.get(row.to) || 4) * (row.calls / toolTotal.get(row.to)));
+          const y0 = modelCursor.get(row.from);
+          const y1 = toolCursor.get(row.to);
+          modelCursor.set(row.from, y0 + h0);
+          toolCursor.set(row.to, y1 + h1);
+          const band = [
+            `M${x0},${y0.toFixed(2)}`,
+            `C${(x0 + bulge).toFixed(2)},${y0.toFixed(2)} ${(x1 - bulge).toFixed(2)},${y1.toFixed(2)} ${x1},${y1.toFixed(2)}`,
+            `L${x1},${(y1 + h1).toFixed(2)}`,
+            `C${(x1 - bulge).toFixed(2)},${(y1 + h1).toFixed(2)} ${(x0 + bulge).toFixed(2)},${(y0 + h0).toFixed(2)} ${x0},${(y0 + h0).toFixed(2)}`,
+            'Z',
+          ].join(' ');
+          const mid = `M${x0},${(y0 + h0 / 2).toFixed(2)} C${(x0 + bulge).toFixed(2)},${(y0 + h0 / 2).toFixed(2)} ${(x1 - bulge).toFixed(2)},${(y1 + h1 / 2).toFixed(2)} ${x1},${(y1 + h1 / 2).toFixed(2)}`;
+          return { ...row, band, mid, color: colorOf.get(row.from) || FLOW_COLORS[0] };
+        });
+
+      const related = focus
+        ? new Set(ribbons.filter((row) => row[focus.side === 'from' ? 'from' : 'to'] === focus.key).flatMap((row) => [row.from, row.to]))
+        : null;
+
+      const node = (item, side) => {
+        const isModel = side === 'from';
+        const y = (isModel ? modelY : toolY).get(item.key);
+        const height = (isModel ? left.h : right.h).get(item.key) || 4;
+        const x = isModel ? x0 - 8 : x1;
+        const active = focus && focus.side === side && focus.key === item.key;
+        return h(
+          'g',
+          {
+            key: `${side}-${item.key}`,
+            className: `cq-flownode${related && !related.has(item.key) ? ' dim' : ''}${active ? ' on' : ''}`,
+            onMouseEnter: () => setFocus({ side, key: item.key }),
+            onMouseLeave: () => setFocus(null),
+          },
+          h('title', null, `${item.key} · ${fmtInt(item.value)} ${t('linkFlowCalls')}`),
+          h('rect', {
+            x,
+            y,
+            width: 8,
+            height,
+            rx: 3.5,
+            fill: isModel ? colorOf.get(item.key) || FLOW_COLORS[0] : '#5b6472',
+            fillOpacity: isModel ? 1 : 0.45,
+          }),
+          h(
+            'text',
+            {
+              className: 'cq-flownm',
+              x: isModel ? x - 10 : x + 16,
+              y: y + height / 2 - 6,
+              textAnchor: isModel ? 'end' : 'start',
+              dominantBaseline: 'middle',
+            },
+            item.key.length > 20 ? `${item.key.slice(0, 19)}…` : item.key,
+          ),
+          h(
+            'text',
+            {
+              x: isModel ? x - 10 : x + 16,
+              y: y + height / 2 + 7,
+              textAnchor: isModel ? 'end' : 'start',
+              dominantBaseline: 'middle',
+            },
+            fmtInt(item.value),
+          ),
+        );
+      };
+
+      return h(
+        'div',
+        { className: 'cq-flow' },
+        h(
+          'svg',
+          {
+            className: 'cq-flowsvg',
+            viewBox: `0 0 ${W} ${H}`,
+            role: 'img',
+            'aria-label': `${t('linkFlow')}：${models.length} 个模型 → ${tools.length} 件工具，共 ${fmtInt(totalCalls)} ${t('linkFlowCalls')}`,
+          },
+          ribbons.map((row, index) => {
+            const on = focus && row[focus.side === 'from' ? 'from' : 'to'] === focus.key;
+            return h(
+              'g',
+              {
+                key: `${row.from}\u0000${row.to}`,
+                className: `cq-flowlink${focus ? (on ? ' on' : ' dim') : ''}`,
+                style: { animationDelay: `${Math.min(index, 14) * 22}ms` },
+              },
+              h('title', null, `${row.from} → ${row.to} · ${fmtInt(row.calls)} ${t('linkFlowCalls')}`),
+              h('path', { className: 'cq-flowband', d: row.band, fill: row.color, fillOpacity: 0.3 }),
+              h('path', { className: 'cq-flowline', d: row.mid, fill: 'none', stroke: row.color, strokeWidth: 1.5, strokeLinecap: 'round' }),
+            );
+          }),
+          models.map((item) => node(item, 'from')),
+          tools.map((item) => node(item, 'to')),
+        ),
+        h(
+          'div',
+          { className: 'cq-flowfoot' },
+          h('span', null, t('linkFlowNote')),
+          h('span', null, `${models.length} × ${tools.length} · ${fmtInt(totalCalls)} ${t('linkFlowCalls')}`),
         ),
       );
     }
@@ -5781,6 +6325,7 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
     function HourBars({ hourly, t }) {
       const max = Math.max(1, ...hourly);
       const peakHour = hourly.indexOf(max);
+      const nowHour = new Date().getHours();
       return h(
         'div',
         null,
@@ -5790,9 +6335,9 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
           hourly.map((value, hour) =>
             h('i', {
               key: hour,
-              className: value === max ? 'peak' : '',
+              className: `${value === max ? 'peak' : ''}${hour === nowHour ? ' now' : ''}`.trim(),
               title: `${String(hour).padStart(2, '0')}:00 · ${fmtTokens(value)}`,
-              style: { height: `${Math.max(4, (value / max) * 100)}%` },
+              style: { height: `${Math.max(4, (value / max) * 100)}%`, animationDelay: `${hour * 16}ms` },
             }),
           ),
         ),
@@ -6013,6 +6558,87 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
         if (active && typeof active.scrollIntoView === 'function') active.scrollIntoView({ inline: 'center', block: 'nearest' });
       }, [dayKey]);
 
+      /**
+       * 30 根柱子在正常面板宽度下铺满一条，不出现原生滚动条。
+       * 只在真的铺不下（窄面板）时才允许横滚，并补两件事：
+       * 竖向滚轮换成横向、按住拖动平移；拖完那一下不能算成「点了某一天」。
+       */
+      useEffect(() => {
+        const box = stripRef.current;
+        if (!box || typeof box.addEventListener !== 'function') return undefined;
+
+        const overflowing = () => box.scrollWidth - box.clientWidth > 1;
+        const sync = () => box.classList.toggle('cq-dailyweek-pan', overflowing());
+        sync();
+
+        const onWheel = (event) => {
+          if (!overflowing()) return;
+          // 主要用竖直滚轮，也认触控板的横向增量。
+          const delta = Math.abs(event.deltaY) > Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+          if (!delta) return;
+          const max = box.scrollWidth - box.clientWidth;
+          const want = box.scrollLeft + delta;
+          // 到头的方向不再拦截，页面还能继续往下滚。
+          if ((delta < 0 && box.scrollLeft <= 0) || (delta > 0 && box.scrollLeft >= max - 1)) return;
+          event.preventDefault();
+          box.scrollLeft = Math.max(0, Math.min(max, want));
+        };
+
+        let dragging = false;
+        let dragged = false;
+        let startX = 0;
+        let startLeft = 0;
+        const onDown = (event) => {
+          if (!overflowing() || event.button !== 0) return;
+          dragging = true;
+          dragged = false;
+          startX = event.clientX;
+          startLeft = box.scrollLeft;
+          box.classList.add('cq-dailyweek-drag');
+        };
+        const onMove = (event) => {
+          if (!dragging) return;
+          const dx = event.clientX - startX;
+          if (Math.abs(dx) > 4) dragged = true;
+          box.scrollLeft = startLeft - dx;
+        };
+        const onUp = () => {
+          if (!dragging) return;
+          dragging = false;
+          box.classList.remove('cq-dailyweek-drag');
+        };
+        // 拖动结束时浏览器仍会在按钮上补一次 click：吞掉它，否则会误切到别的一天。
+        const onClick = (event) => {
+          if (!dragged) return;
+          dragged = false;
+          event.stopPropagation();
+          event.preventDefault();
+        };
+
+        box.addEventListener('wheel', onWheel, { passive: false });
+        box.addEventListener('pointerdown', onDown);
+        box.addEventListener('pointermove', onMove);
+        box.addEventListener('pointerup', onUp);
+        box.addEventListener('pointercancel', onUp);
+        box.addEventListener('pointerleave', onUp);
+        box.addEventListener('click', onClick, true);
+        window.addEventListener('resize', sync);
+        const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(sync) : null;
+        if (observer) observer.observe(box);
+
+        return () => {
+          box.removeEventListener('wheel', onWheel);
+          box.removeEventListener('pointerdown', onDown);
+          box.removeEventListener('pointermove', onMove);
+          box.removeEventListener('pointerup', onUp);
+          box.removeEventListener('pointercancel', onUp);
+          box.removeEventListener('pointerleave', onUp);
+          box.removeEventListener('click', onClick, true);
+          window.removeEventListener('resize', sync);
+          if (observer) observer.disconnect();
+        };
+      }, []);
+
       const badges = [];
       if (report.best) badges.push(t('dailyHeadlineBest'));
       if (report.streak > 1) badges.push(t('dailyStreak').replace('{n}', String(report.streak)));
@@ -6192,54 +6818,11 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
     }
 
     /**
-     * 衣柜：主题（卡框与音效包下一步接进来）。选中的主题写回 Host 的
-     * `prefs.theme`，刷新页面、换浏览器都还在。
+     * 音效开关与音量。以前和主题、卡框一起摆在「外观」页；外观整块移除后
+     * 只留这三样，跟着「数据」页走，音色固定用内置的一套。
      */
-    function LookPanel({ data, t, reload }) {
-      const [catalogue, setCatalogue] = useState(cosmeticsCache);
+    function SoundPanel({ t, reload }) {
       const [busy, setBusy] = useState(false);
-
-      useEffect(() => {
-        if (catalogue) return undefined;
-        let alive = true;
-        cosmeticsCatalog().then((body) => {
-          if (alive) setCatalogue(body);
-        });
-        return () => {
-          alive = false;
-        };
-      }, [catalogue]);
-
-      const current = (data && data.prefs && data.prefs.theme) || 'default';
-
-      const pick = async (theme) => {
-        if (busy || !themeUnlocked(theme, data)) return;
-        setBusy(true);
-        try {
-          const result = await api('/config', { theme: theme.id });
-          if (result && result.ok) {
-            // 立刻生效，不等下一次 /state 轮询。
-            applyTheme(theme);
-            appliedTheme = theme.id;
-            if (questStore.data && questStore.data.prefs) questStore.data.prefs.theme = theme.id;
-            if (reload) await reload();
-          }
-        } finally {
-          setBusy(false);
-        }
-      };
-
-      const themes = (catalogue && catalogue.themes) || [];
-      const owned = themes.filter((theme) => themeUnlocked(theme, data)).length;
-      const frames = (catalogue && catalogue.frames) || [];
-      const currentFrame = (data && data.prefs && data.prefs.frame) || null;
-      const unlockedIds = new Set(
-        ((data && data.achievements) || []).filter((item) => item && item.unlockedAt).map((item) => item.id),
-      );
-      const frameOwned = (frame) => !frame.unlock || unlockedIds.has(frame.unlock);
-
-      // 音效：开关/音量/音色包都写回 Host；拖动音量先本地生效再落盘。
-      const sound = (catalogue && catalogue.sound) || { packs: [], free: [] };
       const prefsSound = soundPrefs();
       const [volumeUi, setVolumeUi] = useState(null);
       const volumeTimer = useRef(0);
@@ -6272,160 +6855,50 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
         }, 260);
       };
 
-      /** 试听永远可用；只有解锁过的音色包才能选中。 */
-      const pickSoundPack = async (pack) => {
-        playUiSound('preview', { pack: pack.id, force: true });
-        if (!pack.unlock || unlockedIds.has(pack.unlock)) await sendSound({ pack: pack.id });
-      };
-
-      const pickFrame = async (frame) => {
-        if (busy || !frameOwned(frame)) return;
-        const next = currentFrame === frame.id ? null : frame.id;
-        setBusy(true);
-        try {
-          const result = await api('/config', { frame: next });
-          if (result && result.ok) {
-            if (questStore.data && questStore.data.prefs) questStore.data.prefs.frame = next;
-            if (reload) await reload();
-          }
-        } finally {
-          setBusy(false);
-        }
-      };
-
       return h(
         'section',
         { className: 'cq-panel' },
         h(
           'div',
           { className: 'cq-panelhead' },
-          h('h4', null, `🎨 ${t('lookTitle')}`),
-          h('span', { className: 'cq-note' }, themes.length ? `${owned}/${themes.length}` : t('lookHint')),
+          h('h4', null, `🔊 ${t('soundTitle')}`),
+          h(
+            'button',
+            {
+              type: 'button',
+              className: `cq-fchip${prefsSound.enabled ? ' on' : ''}`,
+              style: { marginLeft: 'auto' },
+              onClick: () => void sendSound({ enabled: !prefsSound.enabled }),
+            },
+            prefsSound.enabled ? t('soundOn') : t('soundOff'),
+          ),
         ),
-        h('div', { className: 'cq-look' }, h('div', { className: 'cq-note' }, t('lookHint'))),
         h(
           'div',
-          { className: 'cq-lookgrid', style: { marginTop: '8px' } },
-          themes.map((theme) => {
-            const locked = !themeUnlocked(theme, data);
-            const preview = theme.preview || {};
-            const atmosphere = theme.atmosphere
-              ? `${apiBase()}/cosmetic/atmospheres/${String(theme.atmosphere).split('/').pop().split('?')[0]}`
-              : null;
-            const swatch = atmosphere
-              ? { backgroundImage: `linear-gradient(135deg, ${preview.bg0 || '#111'}bb, ${preview.accent || '#4d6bfe'}44), url("${atmosphere}")` }
-              : { backgroundImage: `linear-gradient(135deg, ${preview.bg0 || '#111'}, ${preview.accent2 || preview.accent || '#4d6bfe'})` };
-            return h(
-              'button',
-              {
-                key: theme.id,
-                type: 'button',
-                className: `cq-lookcard${current === theme.id ? ' on' : ''}${locked ? ' locked' : ''}`,
-                title: theme.tagline || theme.name,
-                'data-theme-id': theme.id,
-                disabled: busy,
-                onClick: () => void pick(theme),
-              },
-              h('span', { className: 'cq-lookswatch', style: swatch }),
-              h('span', { className: 'cq-lookname' }, `${locked ? '🔒 ' : ''}${theme.name}`),
-              h('span', { className: 'cq-looktag' }, locked ? t('lookLocked') : theme.tagline || ''),
-            );
+          { className: 'cq-soundrow' },
+          h('span', { className: 'cq-note' }, t('soundVolume')),
+          h('input', {
+            type: 'range',
+            min: '0',
+            max: '1',
+            step: '0.05',
+            value: String(shownVolume),
+            className: 'cq-soundvol',
+            onChange: onVolume,
+            onInput: onVolume,
           }),
+          h('span', { className: 'cq-chip' }, `${Math.round(shownVolume * 100)}%`),
+          h(
+            'button',
+            {
+              type: 'button',
+              className: 'cq-btn',
+              onClick: () => playUiSound('preview', { force: true }),
+            },
+            t('soundPreview'),
+          ),
         ),
-        frames.length
-          ? h(
-              'div',
-              null,
-              h('div', { className: 'cq-looksub' }, `🖼️ ${t('frameTitle')}`),
-              h('div', { className: 'cq-note' }, t('frameHint')),
-              h(
-                'div',
-                { className: 'cq-lookgrid cq-lookframes', style: { marginTop: '8px' } },
-                frames.map((frame) => {
-                  const ownedFrame = frameOwned(frame);
-                  const active = currentFrame === frame.id;
-                  return h(
-                    'button',
-                    {
-                      key: frame.id,
-                      type: 'button',
-                      className: `cq-lookcard${active ? ' on' : ''}${ownedFrame ? '' : ' locked'}`,
-                      title: `${frame.descZh || ''}${frame.unlock ? ` · ${frame.unlock}` : ''}`,
-                      'data-frame-id': frame.id,
-                      disabled: busy,
-                      onClick: () => void pickFrame(frame),
-                    },
-                    h('span', {
-                      className: 'cq-lookswatch',
-                      style: { backgroundImage: `url("${frameArtUrl(frame)}")` },
-                    }),
-                    h('span', { className: 'cq-lookname' }, `${ownedFrame ? '' : '🔒 '}${frame.nameZh}`),
-                    h('span', { className: 'cq-looktag' }, ownedFrame ? frame.rarity : t('lookLocked')),
-                  );
-                }),
-              ),
-              h('div', { className: 'cq-note', style: { marginTop: '6px' } }, t('frameAuto')),
-            )
-          : null,
-        sound.packs.length
-          ? h(
-              'div',
-              null,
-              h(
-                'div',
-                { className: 'cq-looksub' },
-                `🔊 ${t('soundTitle')}`,
-                h(
-                  'button',
-                  {
-                    type: 'button',
-                    className: `cq-fchip${prefsSound.enabled ? ' on' : ''}`,
-                    style: { marginLeft: 'auto' },
-                    onClick: () => void sendSound({ enabled: !prefsSound.enabled }),
-                  },
-                  prefsSound.enabled ? t('soundOn') : t('soundOff'),
-                ),
-              ),
-              h('div', { className: 'cq-note' }, t('soundHint')),
-              h(
-                'div',
-                { className: 'cq-soundrow' },
-                h('span', { className: 'cq-note' }, t('soundVolume')),
-                h('input', {
-                  type: 'range',
-                  min: '0',
-                  max: '1',
-                  step: '0.05',
-                  value: String(shownVolume),
-                  className: 'cq-soundvol',
-                  onChange: onVolume,
-                  onInput: onVolume,
-                }),
-                h('span', { className: 'cq-chip' }, `${Math.round(shownVolume * 100)}%`),
-              ),
-              h(
-                'div',
-                { className: 'cq-lookgrid', style: { marginTop: '8px' } },
-                sound.packs.map((pack) => {
-                  const ownedPack = !pack.unlock || unlockedIds.has(pack.unlock);
-                  const active = prefsSound.pack === pack.id;
-                  return h(
-                    'button',
-                    {
-                      key: pack.id,
-                      type: 'button',
-                      className: `cq-lookcard${active ? ' on' : ''}${ownedPack ? '' : ' locked'}`,
-                      title: pack.descZh || pack.nameZh,
-                      'data-pack-id': pack.id,
-                      onClick: () => void pickSoundPack(pack),
-                    },
-                    h('span', { className: 'cq-lookname' }, `${ownedPack ? '🔊 ' : '🔒 '}${pack.nameZh}`),
-                    h('span', { className: 'cq-looktag' }, pack.descZh || pack.rarity || ''),
-                  );
-                }),
-              ),
-            )
-          : null,
+        h('div', { className: 'cq-note' }, t('soundHint')),
       );
     }
 
@@ -6485,6 +6958,15 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
           h(StatTile, { label: t('streak'), value: `${s.maxStreak}`, sub: `${t('activeDays')} ${s.activeDays}`, tone: '#f59e0b' }),
           h(StatTile, { label: t('turns'), value: fmtInt(s.turns), sub: `${fmtInt(s.humanPrompts)} ${t('prompts')}`, tone: '#ec4899' }),
         ),
+        // 双链图放在最上面：这是「数据」页唯一一张关系图，先让人看到模型在干什么活。
+        s.modelTools && s.modelTools.length > 0
+          ? h(
+              'section',
+              { className: 'cq-panel' },
+              h('div', { className: 'cq-panelhead' }, h('h4', null, t('linkFlow')), h('span', { className: 'cq-note' }, t('linkFlowNote'))),
+              h(LinkFlow, { links: s.modelTools, t }),
+            )
+          : null,
         h(
           'section',
           { className: 'cq-panel' },
@@ -6659,7 +7141,7 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
             ),
           ),
         ),
-        h(LookPanel, { data, t, reload }),
+        h(SoundPanel, { t, reload }),
         /**
          * 反破解入口。按钮一直在，但前 5 次只会弹出劝阻；第 6 次 Host 才放行，
          * 这里随之打开破解模式（只影响展示）。
@@ -6725,10 +7207,14 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
       { key: 'today', field: 'value' },
       { key: 'season', field: 'value' },
     ];
-function LeaderboardTab({ t, data }) {
+    // 一上来只摆 4 个主榜，其余收进「更多」——11 个胶囊排一行没人看得下去。
+    const PRIMARY_BOARDS = ['achievements', 'points', 'level', 'tokens'];
+
+    function LeaderboardTab({ t, data }) {
       const [board, setBoard] = useState('achievements');
       const [items, setItems] = useState(null);
       const [error, setError] = useState(null);
+      const [more, setMore] = useState(false);
 
       const load = useCallback(async () => {
         setItems(null);
@@ -6747,32 +7233,55 @@ function LeaderboardTab({ t, data }) {
 
       const field = (BOARDS.find((entry) => entry.key === board) || BOARDS[0]).field;
       const myId = data && data.cloud && data.cloud.user ? data.cloud.user.id : null;
+      const primary = BOARDS.filter((entry) => PRIMARY_BOARDS.includes(entry.key));
+      const extra = BOARDS.filter((entry) => !PRIMARY_BOARDS.includes(entry.key));
+      const extraActive = extra.find((entry) => entry.key === board) || null;
+
+      const chip = (entry) =>
+        h(
+          'button',
+          {
+            type: 'button',
+            key: entry.key,
+            className: `cq-fchip${board === entry.key ? ' on' : ''}`,
+            onClick: () => setBoard(entry.key),
+          },
+          t(`board_${entry.key}`),
+        );
 
       const chips = h(
         'div',
-        { className: 'cq-chips', style: { marginBottom: '10px' } },
-        BOARDS.map((entry) =>
-          h(
-            'button',
-            {
-              type: 'button',
-              key: entry.key,
-              className: `cq-fchip${board === entry.key ? ' on' : ''}`,
-              onClick: () => setBoard(entry.key),
-            },
-            t(`board_${entry.key}`),
-          ),
+        { className: 'cq-chips cq-boardchips' },
+        primary.map(chip),
+        h(
+          'button',
+          {
+            type: 'button',
+            className: `cq-fchip cq-boardmore${more ? ' open' : ''}${extraActive ? ' on' : ''}`,
+            onClick: () => setMore(!more),
+            'aria-expanded': more ? 'true' : 'false',
+            title: t('moreBoards'),
+          },
+          extraActive ? t(`board_${extraActive.key}`) : t('more'),
+          h('i', { className: 'cq-caret', 'aria-hidden': 'true' }),
         ),
       );
 
-      if (error) return h('div', null, chips, h('div', { className: 'cq-empty' }, `${t('error')}: ${error}`));
-      if (!items) return h('div', null, chips, h('div', { className: 'cq-empty' }, t('loading')));
-      if (items.length === 0) return h('div', null, chips, h('div', { className: 'cq-empty' }, t('emptyBoard')));
+      const boardNav = h(
+        'div',
+        { className: 'cq-boardnav' },
+        chips,
+        more ? h('div', { className: 'cq-chips cq-boardchips cq-boardextra' }, extra.map(chip)) : null,
+      );
+
+      if (error) return h('div', null, boardNav, h('div', { className: 'cq-empty' }, `${t('error')}: ${error}`));
+      if (!items) return h('div', null, boardNav, h('div', { className: 'cq-empty' }, t('loading')));
+      if (items.length === 0) return h('div', null, boardNav, h('div', { className: 'cq-empty' }, t('emptyBoard')));
 
       return h(
         'div',
         { className: 'cq-board' },
-        chips,
+        boardNav,
         h(
           'div',
           { className: 'cq-brow', style: { color: 'var(--dsw-alias-label-secondary)', fontSize: '10.5px' } },
@@ -6796,6 +7305,164 @@ function LeaderboardTab({ t, data }) {
             h('span', { style: { textAlign: 'right', fontVariantNumeric: 'tabular-nums' } }, fmtInt(row[field])),
           ),
         ),
+      );
+    }
+
+    /**
+     * 每日任务：清单由服务器下发（`GET /quests/daily`），完成与否由 Host 用本机
+     * 真实折叠指标判定，这里只负责展示与「领取」。
+     */
+    function QuestTab({ t, data, reload }) {
+      const [view, setView] = useState(null);
+      const [busy, setBusy] = useState(null);
+      const [error, setError] = useState(null);
+      const [flash, setFlash] = useState(null);
+      const totalPoints = (data && data.quests && data.quests.points) || 0;
+
+      const load = useCallback(async (refresh) => {
+        try {
+          const result = await api(`/quests${refresh ? '?refresh=1' : ''}`);
+          if (result && result.ok) {
+            setView(result);
+            setError(null);
+          } else {
+            setError((result && result.error) || 'quests_failed');
+          }
+        } catch (caught) {
+          setError(String((caught && caught.message) || caught));
+        }
+      }, []);
+
+      useEffect(() => {
+        void load(false);
+      }, [load]);
+
+      const claim = async (task) => {
+        if (busy) return;
+        setBusy(task.id);
+        try {
+          const result = await api('/quests/claim', { taskId: task.id });
+          if (result && result.quests) setView(result.quests);
+          if (result && result.ok) {
+            setFlash({ id: task.id, points: result.gained });
+            if (typeof reload === 'function') void reload();
+            window.setTimeout(() => setFlash(null), 1600);
+          } else {
+            setError((result && result.error) || 'claim_failed');
+          }
+        } finally {
+          setBusy(null);
+        }
+      };
+
+      const tasks = (view && view.tasks) || [];
+      const claimed = view ? view.claimedCount : 0;
+      const claimable = view ? view.claimable : 0;
+
+      const head = h(
+        'div',
+        { className: 'cq-questhead' },
+        h(
+          'div',
+          null,
+          h('div', { className: 'cq-questtitle' }, t('questsToday')),
+          h(
+            'div',
+            { className: 'cq-questsub' },
+            `${view ? view.date : (data && data.quests && data.quests.date) || ''} · ${t('questDoneCount')} ${
+              view ? view.doneCount : 0
+            }/${tasks.length || 0}`,
+          ),
+        ),
+        h(
+          'div',
+          { className: 'cq-questpills' },
+          h('span', { className: 'cq-questpill' }, `${t('questPoints')} ${fmtInt(totalPoints || (view && view.points) || 0)}`),
+          claimable > 0 ? h('span', { className: 'cq-questpill on' }, `${t('questClaimable')} +${view.claimablePoints}`) : null,
+          h(
+            'button',
+            { type: 'button', className: 'cq-btn cq-questretry', onClick: () => void load(true) },
+            t('questRetry'),
+          ),
+        ),
+      );
+
+      if (error && !tasks.length) {
+        // 网络/接口错误只说人话，别把 http_404 这种字符串甩给用户。
+        const reason = /^(http_|network_error|cloud_base_missing)/.test(error) ? t('questOffline') : error;
+        return h(
+          'div',
+          { className: 'cq-quests' },
+          head,
+          h('div', { className: 'cq-empty' }, `${t('questNoTasks')}：${reason}`),
+          h(
+            'div',
+            { className: 'cq-note cq-questhint' },
+            h('button', { type: 'button', className: 'cq-btn cq-questretry', onClick: () => void load(true) }, t('questRetry')),
+          ),
+        );
+      }
+
+      if (!view) return h('div', { className: 'cq-quests' }, head, h('div', { className: 'cq-empty' }, t('loading')));
+
+      return h(
+        'div',
+        { className: 'cq-quests' },
+        head,
+        tasks.length === 0
+          ? h('div', { className: 'cq-empty' }, t('questNoTasks'))
+          : h(
+              'div',
+              { className: 'cq-questgrid' },
+              tasks.map((task) =>
+                h(
+                  'div',
+                  {
+                    key: task.id,
+                    className: `cq-quest${task.claimed ? ' got' : ''}${task.done && !task.claimed ? ' ready' : ''}`,
+                    title: `${task.title} · ${task.value}/${task.target}`,
+                  },
+                  h(
+                    'div',
+                    { className: 'cq-questtop' },
+                    h('b', { className: 'cq-questname' }, task.title),
+                    h('span', { className: 'cq-questpoints' }, `+${task.points}`),
+                  ),
+                  task.hint ? h('div', { className: 'cq-questtip' }, task.hint) : null,
+                  h(
+                    'div',
+                    { className: 'cq-questbar' },
+                    h('i', { style: { width: `${Math.max(2, Math.round(task.ratio * 100))}%` } }),
+                  ),
+                  h(
+                    'div',
+                    { className: 'cq-questfoot' },
+                    h('span', { className: 'cq-questval' }, `${fmtInt(task.value)} / ${fmtInt(task.target)}`),
+                    task.claimed
+                      ? h('span', { className: 'cq-questdone' }, `✓ ${t('questClaimed')}`)
+                      : task.done
+                        ? h(
+                            'button',
+                            {
+                              type: 'button',
+                              className: 'cq-questbtn',
+                              disabled: busy === task.id,
+                              onClick: () => void claim(task),
+                            },
+                            t('questClaim'),
+                          )
+                        : h('span', { className: 'cq-questwait' }, t('questInProgress')),
+                  ),
+                  flash && flash.id === task.id
+                    ? h('span', { className: 'cq-questflash' }, `${t('questGained')}${flash.points}`)
+                    : null,
+                ),
+              ),
+            ),
+        claimed > 0 && claimed === tasks.length
+          ? h('div', { className: 'cq-note cq-questhint' }, t('questAllDone'))
+          : null,
+        error ? h('div', { className: 'cq-note cq-questhint' }, `${error}`) : null,
       );
     }
 
@@ -7086,6 +7753,26 @@ function LeaderboardTab({ t, data }) {
       );
     }
 
+    /**
+     * 侧栏入口的彩色奖杯：`assets/icons/logo.webp`（由 Host 的 `/icon` 路由直出）。
+     * 图片缺失或加载失败时回落到线稿奖杯，入口不会变成空白。
+     */
+    function CodeQuestLogo({ size }) {
+      const px = size || 16;
+      const [broken, setBroken] = useState(false);
+      if (broken) return h(CodeQuestGlyph, { size: 16 });
+      return h('img', {
+        src: `${apiBase()}/icon/logo.webp`,
+        width: px,
+        height: px,
+        alt: '',
+        draggable: false,
+        'aria-hidden': 'true',
+        onError: () => setBroken(true),
+        style: { display: 'block', objectFit: 'contain' },
+      });
+    }
+
     /** Entry in the session header: jump to the standalone CodeQuest page. */
     function CodeQuestHeaderAction({ t, open }) {
       return h(
@@ -7104,59 +7791,6 @@ function LeaderboardTab({ t, data }) {
     }
 
     /** The standalone page: a back affordance plus the existing view. */
-    /**
-     * 皮肤粒子层：每个 `fx.kind` 一组 emoji，按固定种子撒在页面上，
-     * 纯 CSS 动画飘落（不走 rAF）。与墙面内容共用 `.cq-skin` 的层级。
-     */
-    const SKIN_FX_GLYPHS = {
-      coins: ['🪙', '💰', '✨', '🪙', '💫'],
-      stars: ['⭐', '✦', '🌙', '✧', '⭐'],
-      'void-dust': ['🌌', '✦', '◇', '🌑', '✧'],
-      'dawn-motes': ['☕', '🌅', '✨', '☀️', '🌸'],
-      'toxic-spark': ['💕', '⚡', '💔', '💗', '⚡'],
-      'crown-glint': ['👑', '💎', '✨', '💫', '👑'],
-      'ash-sparks': ['⚔️', '🔥', '💥', '🛠️', '🔥'],
-      spotlight: ['🎭', '✨', '🔦', '🌟', '🎭'],
-      'rune-orbit': ['🏆', '📜', '✦', '🔮', '🏆'],
-      'rocket-trails': ['🚀', '✦', '☄️', '✨', '◇'],
-      'lightning-bolts': ['⚡', '✦', '⛈️', '⚡', '◇'],
-      'awakening-orbs': ['◉', '✦', '🔮', '◇', '✨'],
-      'anniversary-rings': ['🌸', '☀️', '🍂', '❄️', '✨', '🎂'],
-      'neon-chips': ['🎰', '💎', '🪙', '✨', '🎲'],
-      'paper-drift': ['📜', '📖', '✦', '✨', '🕮'],
-      'storm-heat': ['🔥', '💢', '⚡', '💥', '🌋'],
-      'petal-bloom': ['🌸', '🌿', '✿', '✨', '🍃'],
-      'blueprint-grid': ['🔧', '📐', '✦', '◇', '⚙️'],
-    };
-
-    function SkinFx({ fx }) {
-      const kind = fx && fx.kind;
-      const glyphs = SKIN_FX_GLYPHS[kind];
-      if (!glyphs) return null;
-      const intensity = Math.max(1, Math.min(3, Number(fx.intensity) || 1));
-      const count = 6 + intensity * 4; // 10 / 14 / 18 颗
-      const seed = (n) => ((count * 37 + n * 53 + 11) % 97) / 97;
-      return h(
-        'div',
-        { className: 'cq-skinfx', 'data-fx': kind, 'aria-hidden': 'true' },
-        ...Array.from({ length: count }, (_, index) =>
-          h(
-            'i',
-            {
-              key: `${kind}-${index}`,
-              style: {
-                '--x': `${Math.round(seed(index + 1) * 96)}%`,
-                '--s': `${(9 + seed(index + 2) * 9).toFixed(1)}px`,
-                '--d': `${(3.4 + seed(index + 3) * 3.8).toFixed(2)}s`,
-                '--delay': `${(seed(index + 4) * 4.2).toFixed(2)}s`,
-                '--o': `${(0.32 + seed(index + 5) * 0.42).toFixed(2)}`,
-              },
-            },
-            glyphs[index % glyphs.length],
-          ),
-        ),
-      );
-    }
 
     function CodeQuestPage(props) {
       const t = (props && props.t) || pluginT;
@@ -7214,6 +7848,7 @@ function LeaderboardTab({ t, data }) {
 
       const tabs = [
         ['achievements', t('achievements')],
+        ['quests', t('quests')],
         ['daily', t('daily')],
         ['dashboard', t('dashboard')],
         ['leaderboard', t('leaderboard')],
@@ -7224,8 +7859,6 @@ function LeaderboardTab({ t, data }) {
         'div',
         { className: 'cq-root' },
         h(StyleTag),
-        // 主题皮肤层：氛围壁纸 + 主题色 + 皮肤粒子，纯装饰，不拦点击。
-        h('div', { className: 'cq-skin', 'aria-hidden': 'true' }, h(SkinFx, { fx: currentThemeFx() })),
         h(LevelHeader, { data, t }),
         h(StatCards, { data, t }),
         h(
@@ -7256,7 +7889,8 @@ function LeaderboardTab({ t, data }) {
             data.scan.scanning ? `${t('scanning')} ${data.scan.done}/${data.scan.total}` : t('scanIdle'),
           ),
         ),
-        tab === 'achievements' ? h(AchievementsTab, { data, t }) : null,
+        tab === 'achievements' ? h(AchievementsTab, { data, t, reload }) : null,
+        tab === 'quests' ? h(QuestTab, { t, data, reload }) : null,
         tab === 'daily' ? h(DailyTab, { data, t, locale }) : null,
         tab === 'dashboard' ? h(DashboardTab, { data, t, reload }) : null,
         tab === 'leaderboard' ? h(LeaderboardTab, { t, data }) : null,
@@ -7274,6 +7908,10 @@ function LeaderboardTab({ t, data }) {
         AchievementsTab,
         DailyTab,
         DashboardTab,
+        QuestTab,
+        AchievementCard,
+        AchievementDetail,
+        LinkFlow,
         CrackDialog,
         LeaderboardTab,
         AccountTab,
@@ -7286,28 +7924,15 @@ function LeaderboardTab({ t, data }) {
         CodeQuestPage,
         CodeQuestHeaderAction,
         CodeQuestGlyph,
+        CodeQuestLogo,
         QuestOverlay,
         QuestHud,
         QuestToasts,
         QuestToast,
         DailyDigest,
-        LookPanel,
-        SkinFx,
       },
       /** Test seam: lets the packaged render test seed a snapshot. */
       __store: questStore,
-      /** Test seam: 外观目录、主题变量与解锁规则。 */
-      __look: {
-        catalog: () => cosmeticsCache,
-        setCatalog: (value) => {
-          cosmeticsCache = value;
-          return cosmeticsCache;
-        },
-        unlocked: themeUnlocked,
-        apply: applyTheme,
-        fx: currentThemeFx,
-        skinFx: SkinFx,
-      },
       /** Test seam: 音效偏好与播放入口（合成器逐字搬自原版）。 */
       __sound: {
         prefs: soundPrefs,
@@ -7373,22 +7998,7 @@ function LeaderboardTab({ t, data }) {
           if (ctx.locale && typeof ctx.locale.register === 'function') {
             ctx.effect(() => ctx.locale.register(NS, DICT), 'dsh-codequest: dictionaries');
             const bound = typeof ctx.locale.bind === 'function' ? ctx.locale.bind(NS) : null;
-            if (typeof bound === 'function') {
-              t = (key) => {
-                let value;
-                try {
-                  value = bound(key);
-                } catch {
-                  value = null;
-                }
-                // 字典还没注册好时 bound() 会把 key（或 `ns.key`）原样吐回来；
-                // 那不是译文，必须回落到自带字典。
-                if (typeof value === 'string' && value && value !== key && !value.endsWith(`.${key}`)) {
-                  return value;
-                }
-                return builtinT(key);
-              };
-            }
+            if (typeof bound === 'function') t = guardTranslator(bound);
           }
         } catch {
           /* fall back to the built-in dictionary */
@@ -7463,7 +8073,7 @@ function LeaderboardTab({ t, data }) {
         ctx.slots.inject('sidebar.panellist', () =>
           ctx.slots.register(
             { name: 'sidebar.panellist', id: PANEL_ID, order: 5, locale: NS, label: () => t('tab') },
-            CodeQuestGlyph,
+            CodeQuestLogo,
           ),
         );
 
@@ -7480,6 +8090,7 @@ function LeaderboardTab({ t, data }) {
     };
   },
 });
+
 
 
 

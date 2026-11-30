@@ -179,7 +179,12 @@ function walk(node, out = { texts: [], classes: [] }) {
 const views = mod.__views;
 assert(typeof views.DailyTab === 'function', 'missing DailyTab');
 assert(typeof views.DailyDigest === 'function', 'missing DailyDigest');
+// DailyTab 的「昨天」按真实时钟算（dayKeyOf(Date.now())）：把时钟钉在 2026-11-20，
+// 否则上面这份 11-19 的 fixture 只有在 2026-11-20 那天才对得上，测试会隔天自己变红。
+const realNow = Date.now;
+Date.now = () => at(2026, 11, 20, 12);
 const tree = views.DailyTab({ data, t: (key) => key, locale: 'zh' });
+Date.now = realNow;
 const walked = walk(tree);
 assert(walked.classes.some((name) => name.includes('cq-dailyhero')), 'daily tab must render the hero');
 assert(

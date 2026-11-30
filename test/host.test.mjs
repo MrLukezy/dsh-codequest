@@ -257,90 +257,186 @@ if (JSON.stringify(fxState.body.prefs.hudFx) !== JSON.stringify(fxExpected)) {
 }
 console.log('hud effects:', JSON.stringify(fxState.body.prefs.hudFx));
 
-// --- 外观：主题目录、卡框/氛围图、音效偏好 --------------------------------
-// 目录随包发布，客户端只读；解锁判定在客户端，Host 只校验 id 是否存在。
-const catalogue = await invoke('/dsh-codequest/cosmetics', 'GET');
-if (catalogue.status !== 200) throw new Error(`cosmetics catalogue failed: ${catalogue.status}`);
-if (!Array.isArray(catalogue.body.themes) || catalogue.body.themes.length < 20) {
-  throw new Error(`cosmetics catalogue is missing themes: ${catalogue.body.themes?.length}`);
+// --- 外观已移除：没有目录路由，没有主题/卡框/音效包字段 -------------------
+// 用户要求「皮肤、外观都去掉」：Host 不再发 /cosmetics 与 /cosmetic/*，
+// /config 只留音效开关与音量。
+if (routes.has('/dsh-codequest/cosmetics')) throw new Error('/cosmetics must not be registered');
+if (routes.has('/dsh/dsh-codequest/cosmetics')) throw new Error('/dsh/cosmetics must not be registered');
+if ([...routes.values()].some((entry) => String(entry.path).endsWith('/cosmetic'))) {
+  throw new Error('/cosmetic art prefix must not be registered');
 }
-if (!Array.isArray(catalogue.body.frames) || catalogue.body.frames.length < 10) {
-  throw new Error(`cosmetics catalogue is missing frames: ${catalogue.body.frames?.length}`);
-}
-if (!catalogue.body.sound || catalogue.body.sound.packs.length < 20) {
-  throw new Error(`cosmetics catalogue is missing sound packs: ${catalogue.body.sound?.packs?.length}`);
-}
-const defaultTheme = catalogue.body.themes.find((theme) => theme.id === 'default');
-if (!defaultTheme || !defaultTheme.vars || !defaultTheme.vars.accent) {
-  throw new Error('the default theme must carry its palette');
-}
-const atmosphereTheme = catalogue.body.themes.find((theme) => theme.atmosphere);
-if (!atmosphereTheme) throw new Error('achievement skins must reference an atmosphere');
 
-const frameArt = await invokeRaw('/dsh-codequest/cosmetic/frames/frame_report.webp', 'GET');
-if (frameArt.status !== 200 || frameArt.headers['content-type'] !== 'image/webp') {
-  throw new Error(`frame art must be served as webp, got ${frameArt.status}`);
+// 老客户端传来的 theme / frame / sound.pack 一律当未知字段：200，但不落盘。
+const legacy = await invoke('/dsh-codequest/config', 'POST', { theme: 'lv-dusk', frame: 'frame_fifty', sound: { pack: 'lv-clockwork', volume: 0.5 } });
+if (legacy.status !== 200) throw new Error(`legacy look fields must be ignored, got ${legacy.status}`);
+if (legacy.body && ("theme" in legacy.body || "frame" in legacy.body)) {
+  throw new Error(`config must not echo removed look fields: ${JSON.stringify(legacy.body)}`);
 }
-if (!frameArt.body || frameArt.body.length < 2000) throw new Error('frame art looks empty');
-const missingArt = await invokeRaw('/dsh-codequest/cosmetic/frames/nope.webp', 'GET');
-if (missingArt.status !== 404) throw new Error(`a missing frame must 404, got ${missingArt.status}`);
-const traversal = await invokeRaw('/dsh-codequest/cosmetic/frames/..%2F..%2Fpackage.json', 'GET');
-if (traversal.status !== 404) throw new Error(`path traversal must 404, got ${traversal.status}`);
-console.log('cosmetic art:', frameArt.body.length, 'bytes;', catalogue.body.themes.length, 'themes,', catalogue.body.frames.length, 'frames,', catalogue.body.sound.packs.length, 'sound packs');
+if (legacy.body.sound && "pack" in legacy.body.sound) {
+  throw new Error(`sound prefs must not keep a pack: ${JSON.stringify(legacy.body.sound)}`);
+}
 
-const themeUpdate = await invoke('/dsh-codequest/config', 'POST', { theme: 'midnight', frame: 'frame_report' });
-if (themeUpdate.status !== 200) throw new Error(`theme config failed: ${themeUpdate.status}`);
-if (themeUpdate.body.theme !== 'midnight' || themeUpdate.body.frame !== 'frame_report') {
-  throw new Error(`config must echo the new look: ${JSON.stringify(themeUpdate.body)}`);
-}
-const badTheme = await invoke('/dsh-codequest/config', 'POST', { theme: 'no-such-theme' });
-if (badTheme.status !== 400 || badTheme.body.error !== 'invalid_theme') {
-  throw new Error(`unknown themes must be rejected, got ${badTheme.status}`);
-}
-const badFrame = await invoke('/dsh-codequest/config', 'POST', { frame: 'no-such-frame' });
-if (badFrame.status !== 400 || badFrame.body.error !== 'invalid_frame') {
-  throw new Error(`unknown frames must be rejected, got ${badFrame.status}`);
-}
 const soundUpdate = await invoke('/dsh-codequest/config', 'POST', { sound: { enabled: false, volume: 0.8 } });
 if (soundUpdate.status !== 200) throw new Error(`sound config failed: ${soundUpdate.status}`);
-if (soundUpdate.body.sound.enabled !== false || soundUpdate.body.sound.volume !== 0.8 || !soundUpdate.body.sound.pack) {
+if (soundUpdate.body.sound.enabled !== false || soundUpdate.body.sound.volume !== 0.8) {
   throw new Error(`sound prefs must merge: ${JSON.stringify(soundUpdate.body.sound)}`);
 }
-const badPack = await invoke('/dsh-codequest/config', 'POST', { sound: { pack: 'no-such-pack' } });
-if (badPack.status !== 400 || badPack.body.error !== 'invalid_sound_pack') {
-  throw new Error(`unknown sound packs must be rejected, got ${badPack.status}`);
-}
-const cleared = await invoke('/dsh-codequest/config', 'POST', { frame: null });
-if (cleared.status !== 200 || cleared.body.frame !== null) {
-  throw new Error(`a cleared frame must stay null, got ${JSON.stringify(cleared.body.frame)}`);
-}
+
 const lookState = await invoke('/dsh-codequest/state', 'GET');
-if (lookState.body.prefs.theme !== 'midnight' || lookState.body.prefs.sound.enabled !== false) {
-  throw new Error(`/state must expose the saved look: ${JSON.stringify(lookState.body.prefs)}`);
+if (lookState.body.prefs.sound.enabled !== false) {
+  throw new Error(`/state must expose the saved sound switch: ${JSON.stringify(lookState.body.prefs)}`);
+}
+if ("theme" in lookState.body.prefs || "frame" in lookState.body.prefs) {
+  throw new Error(`/state must not expose removed look prefs: ${JSON.stringify(lookState.body.prefs)}`);
+}
+if (lookState.body.prefs.sound && "pack" in lookState.body.prefs.sound) {
+  throw new Error(`/state must not expose a sound pack: ${JSON.stringify(lookState.body.prefs.sound)}`);
 }
 // 恢复默认，避免影响后面用真数据跑渲染的 /state 快照。
-await invoke('/dsh-codequest/config', 'POST', { theme: 'default', frame: null, sound: { enabled: true, volume: 0.35, pack: 'studio' } });
-console.log('look prefs: theme/frame/sound persisted and validated');
+await invoke('/dsh-codequest/config', 'POST', { sound: { enabled: true, volume: 0.35 } });
+console.log('look removed: no /cosmetics, no cosmetic art, sound switch + volume only');
 
 const leaderboard = await invoke('/dsh-codequest/cloud/leaderboard', 'POST', {});
 console.log('\nleaderboard:', leaderboard.status, JSON.stringify(leaderboard.body).slice(0, 300));
 
+// 每日任务：清单由服务器下发（这里用假 fetch 顶掉网络），判定与领取在本机。
+const realFetch = globalThis.fetch;
+const questDay = '2026-12-02';
+globalThis.fetch = async (url, init) => {
+  if (String(url).includes('/quests/daily')) {
+    return new Response(
+      JSON.stringify({
+        ok: true,
+        date: questDay,
+        version: 1,
+        tasks: [
+          { id: 'q-done', metric: 'activeDays', target: 1, points: 30, title: '活跃一天', hint: '' },
+          { id: 'q-todo', metric: 'toolCallsToday', target: 999999, points: 10, title: '不可能完成', hint: '' },
+          { id: 'q-bad', metric: 'no_such_metric', target: 1, points: 10, title: '坏任务', hint: '' },
+        ],
+      }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } },
+    );
+  }
+  return realFetch(url, init);
+};
+try {
+  const pointsBefore = (await invoke('/dsh-codequest/state', 'GET')).body.progress.points;
+  const quests = await invoke('/dsh-codequest/quests', 'GET');
+  if (quests.status !== 200 || quests.body.ok !== true) throw new Error(`/quests failed: ${JSON.stringify(quests.body)}`);
+  if (!quests.body.hasCatalog) throw new Error('the quest catalog should be cached after the first fetch');
+  if (quests.body.tasks.length !== 2) {
+    throw new Error(`unknown metrics must be dropped, got ${JSON.stringify(quests.body.tasks.map((task) => task.id))}`);
+  }
+  const notDone = await invoke('/dsh-codequest/quests/claim', 'POST', { taskId: 'q-todo' });
+  if (notDone.body.ok !== false || notDone.body.error !== 'not_done') {
+    throw new Error(`an unfinished quest must not pay out: ${JSON.stringify(notDone.body)}`);
+  }
+  const unknown = await invoke('/dsh-codequest/quests/claim', 'POST', { taskId: 'q-missing' });
+  if (unknown.body.error !== 'unknown_task') throw new Error(`unknown taskId must be refused: ${JSON.stringify(unknown.body)}`);
+  const claim = await invoke('/dsh-codequest/quests/claim', 'POST', { taskId: 'q-done' });
+  if (claim.body.ok !== true || claim.body.gained !== 30) throw new Error(`claim failed: ${JSON.stringify(claim.body)}`);
+  const again = await invoke('/dsh-codequest/quests/claim', 'POST', { taskId: 'q-done' });
+  if (again.body.ok !== false || again.body.error !== 'already_claimed') {
+    throw new Error(`double claim must be refused: ${JSON.stringify(again.body)}`);
+  }
+  const after = await invoke('/dsh-codequest/quests', 'GET');
+  if (after.body.points !== 30 || after.body.claimedCount !== 1 || after.body.claimable !== 0) {
+    throw new Error(`claim state must persist: ${JSON.stringify({ points: after.body.points, claimed: after.body.claimedCount })}`);
+  }
+  const withQuests = await invoke('/dsh-codequest/state', 'GET');
+  if (withQuests.body.quests.points !== 30) {
+    throw new Error(`/state must expose quest points: ${JSON.stringify(withQuests.body.quests)}`);
+  }
+  // 任务积分要进总积分（等级同源），不是另开一本账。
+  if (withQuests.body.progress.points !== pointsBefore + 30) {
+    throw new Error(`quest points must join the total: ${pointsBefore} -> ${withQuests.body.progress.points}`);
+  }
+  console.log('\nquests: claimed q-done (+30), refused q-todo/q-missing, unknown metric dropped');
+} finally {
+  globalThis.fetch = realFetch;
+}
+
 // 反破解闸门：前 5 次只劝阻，第 6 次才解锁隐藏成就「破解者」。
-const crackRuns = [];
-for (let i = 1; i <= 6; i += 1) {
-  const result = await invoke('/dsh-codequest/crack', 'POST', {});
-  crackRuns.push({ attempt: i, unlocked: result.body.unlocked, attempts: result.body.attempts, remaining: result.body.remaining });
+// 同时抓一次「服务器留痕」的请求：解锁报 unlock，清空本机报 reset。
+const crackReports = [];
+globalThis.fetch = async (url, init) => {
+  if (String(url).includes('/crack')) {
+    let body = {};
+    try {
+      body = JSON.parse((init && init.body) || '{}');
+    } catch {
+      body = {};
+    }
+    crackReports.push({ url: String(url), body });
+    return new Response(JSON.stringify({ ok: true, id: 'evt-crack' }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+  return realFetch(url, init);
+};
+const settle = (ms = 60) => new Promise((resolve) => setTimeout(resolve, ms));
+try {
+  const crackRuns = [];
+  for (let i = 1; i <= 6; i += 1) {
+    const result = await invoke('/dsh-codequest/crack', 'POST', {});
+    crackRuns.push({ attempt: i, unlocked: result.body.unlocked, attempts: result.body.attempts, remaining: result.body.remaining });
+  }
+  console.log('\ncrack gate:', JSON.stringify(crackRuns));
+  for (let i = 0; i < 5; i += 1) {
+    if (crackRuns[i].unlocked) throw new Error(`crack attempt ${i + 1} should have been refused`);
+  }
+  if (!crackRuns[5].unlocked) throw new Error('the 6th crack attempt should open the door');
+  const crackedState = await invoke('/dsh-codequest/state', 'GET');
+  const crackedItem = crackedState.body.achievements.find((item) => item.id === 'easter_cracked');
+  if (!crackedItem || !crackedItem.unlockedAt) throw new Error('easter_cracked did not unlock after the 6th attempt');
+  if (crackedState.body.crack.unlocked !== true) throw new Error('state.crack.unlocked should be true');
+  console.log('cracked achievement:', crackedItem.name, 'attempts:', crackedItem.value);
+
+  // 解锁要留痕到服务器（unlock），并且 /state 如实说「服务器已记录」。
+  await settle();
+  const unlockReport = crackReports.find((report) => report.body.kind === 'unlock');
+  if (!unlockReport) throw new Error(`the crack unlock must be reported: ${JSON.stringify(crackReports)}`);
+  if (unlockReport.body.attempts !== 6) throw new Error(`the report must carry the attempts: ${unlockReport.body.attempts}`);
+  if (!unlockReport.body.unlockedAt) throw new Error('the report must carry unlockedAt');
+  const reportedState = await invoke('/dsh-codequest/state', 'GET');
+  if (reportedState.body.crack.reported !== true) throw new Error('state.crack.reported should be true after the report');
+  console.log('crack reported:', JSON.stringify(unlockReport.body));
+
+  // 清空本机破解内容：成就收回、计数归零、破解模式由客户端自己关。
+  const pointsWithCrack = reportedState.body.progress.points;
+  const reset = await invoke('/dsh-codequest/crack/reset', 'POST', {});
+  if (reset.status !== 200 || reset.body.ok !== true) throw new Error(`/crack/reset failed: ${JSON.stringify(reset.body)}`);
+  if (reset.body.removedAchievement !== true) throw new Error('the reset must report that the badge was taken back');
+  if (reset.body.crack.attempts !== 0 || reset.body.crack.unlocked !== false) {
+    throw new Error(`the reset must zero the counter: ${JSON.stringify(reset.body.crack)}`);
+  }
+  const afterReset = await invoke('/dsh-codequest/state', 'GET');
+  const resetItem = afterReset.body.achievements.find((item) => item.id === 'easter_cracked');
+  if (!resetItem || resetItem.unlockedAt) throw new Error('easter_cracked must be locked again after the reset');
+  if (afterReset.body.crack.attempts !== 0 || afterReset.body.crack.unlocked !== false) {
+    throw new Error(`/state must show the cleared counter: ${JSON.stringify(afterReset.body.crack)}`);
+  }
+  if (afterReset.body.progress.points >= pointsWithCrack) {
+    throw new Error(`points must drop with the badge: ${pointsWithCrack} -> ${afterReset.body.progress.points}`);
+  }
+  // 服务器那条 uncel 留痕不动，另外补一条 reset。
+  await settle();
+  const resetReport = crackReports.find((report) => report.body.kind === 'reset');
+  if (!resetReport) throw new Error(`the local reset must be reported: ${JSON.stringify(crackReports)}`);
+  if (resetReport.body.attempts !== 6) throw new Error(`the reset report must keep the old attempts: ${resetReport.body.attempts}`);
+  console.log('crack reset reported:', JSON.stringify(resetReport.body));
+
+  // 清空 ≠ 放宽闸门：想再开门，还得重新劝满 5 次。
+  const afterResetTry = await invoke('/dsh-codequest/crack', 'POST', {});
+  if (afterResetTry.body.unlocked !== false || afterResetTry.body.attempts !== 1) {
+    throw new Error(`the gate must re-arm after a reset: ${JSON.stringify(afterResetTry.body)}`);
+  }
+  console.log('crack gate re-armed after reset: attempts=1, unlocked=false');
+} finally {
+  globalThis.fetch = realFetch;
 }
-console.log('\ncrack gate:', JSON.stringify(crackRuns));
-for (let i = 0; i < 5; i += 1) {
-  if (crackRuns[i].unlocked) throw new Error(`crack attempt ${i + 1} should have been refused`);
-}
-if (!crackRuns[5].unlocked) throw new Error('the 6th crack attempt should open the door');
-const crackedState = await invoke('/dsh-codequest/state', 'GET');
-const crackedItem = crackedState.body.achievements.find((item) => item.id === 'easter_cracked');
-if (!crackedItem || !crackedItem.unlockedAt) throw new Error('easter_cracked did not unlock after the 6th attempt');
-if (crackedState.body.crack.unlocked !== true) throw new Error('state.crack.unlocked should be true');
-console.log('cracked achievement:', crackedItem.name, 'attempts:', crackedItem.value);
 
 for (const dispose of cleanups) {
   try {

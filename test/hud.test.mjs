@@ -103,6 +103,10 @@ function find(node, predicate, hit = { value: null }) {
   return hit.value;
 }
 
+// 图标按钮按字形找：文案一律走翻译（自带字典），tooltip 不再是裸 key。
+const byGlyph = (root, glyph) => find(root, (node) => Array.isArray(node.children) && node.children[0] === glyph);
+const copy = (key) => mod.__i18n.builtin(key);
+
 mod.__store.data = {
   prefs: { hud: 'open' },
   progress: { level: 16, title: '资深提示工程师', points: 2550, unlocked: 97, total: 314, levelInto: 60, levelNeed: 150 },
@@ -155,19 +159,19 @@ assert(mod.__hud.readHudMode() === 'pill', 'the card should read back as a pill 
 const pill = mod.__views.QuestHud({ t: (key) => key });
 assert(pill && String(pill.props.className || '').includes('cq-hud'), 'the pill must still render');
 assert(String(pill.props.className).includes('is-pill'), 'the collapsed HUD must carry its collapsed mode class');
-const pillDown = find(pill, (node) => node.props && node.props.title === 'hudOpen');
+const pillDown = byGlyph(pill, '↓');
 assert(pillDown, 'the pill must show a down arrow that expands it');
 assert(pillDown.children[0] === '↓', `pill expand glyph should be a down arrow, got ${JSON.stringify(pillDown.children[0])}`);
 
 // The card's collapse button is an up arrow; find it by its hudClose tooltip.
 store.set('dsh-codequest.hud', 'open');
 const card = mod.__views.QuestHud({ t: (key) => key });
-const collapse = find(card, (node) => node.props && node.props.title === 'hudClose');
+const collapse = byGlyph(card, '↑');
 assert(collapse, 'the card must keep a collapse button');
 assert(collapse.children[0] === '↑', `collapse glyph should be an up arrow, got ${JSON.stringify(collapse.children[0])}`);
 
 // Next to it: a square button that opens the standalone CodeQuest page.
-const openBtn = find(card, (node) => node.props && node.props.title === 'openPage');
+const openBtn = byGlyph(card, '▣');
 assert(openBtn, 'the card must offer a button that opens the page');
 assert(openBtn.children[0] === '▣', `open-page glyph should be a square, got ${JSON.stringify(openBtn.children[0])}`);
 openBtn.props.onClick({ stopPropagation() {} });
@@ -181,7 +185,7 @@ const livePill = mod.__views.QuestHud({ t: (key) => key });
 const liveDot = find(livePill, (node) => String(node.props.className || '').includes('cq-hudlive'));
 assert(liveDot, 'the pill must render an activity dot');
 assert(String(liveDot.props.className).includes('on'), 'a fresh token gain must light the activity dot');
-assert(liveDot.props.title === 'hudWorking', `the working dot should be labelled, got ${liveDot.props.title}`);
+assert(liveDot.props.title === copy('hudWorking'), `the working dot should be labelled, got ${liveDot.props.title}`);
 const liveSpark = find(livePill, (node) => String(node.props.className || '').includes('cq-sparkdot'));
 assert(liveSpark && String(liveSpark.props.className).includes('on'), 'the sparkline end dot must pulse while working');
 const liveNum = find(livePill, (node) => String(node.props.className || '').includes('cq-hudnum'));
@@ -194,7 +198,7 @@ const idlePill = mod.__views.QuestHud({ t: (key) => key });
 const idleDot = find(idlePill, (node) => String(node.props.className || '').includes('cq-hudlive'));
 assert(idleDot, 'the idle pill must keep its dot');
 assert(!String(idleDot.props.className).includes('on'), 'a stale gain must return the dot to idle');
-assert(idleDot.props.title === 'hudIdle', `the idle dot should be labelled, got ${idleDot.props.title}`);
+assert(idleDot.props.title === copy('hudIdle'), `the idle dot should be labelled, got ${idleDot.props.title}`);
 
 // Bar mode: a full-width docked strip at the bottom of the window.
 store.set('dsh-codequest.hud', 'bar');
@@ -205,7 +209,7 @@ const barDot = find(barTree, (node) => String(node.props.className || '').includ
 assert(barDot, 'the bar must show the activity dot');
 const barSpark = find(barTree, (node) => String(node.props.className || '').includes('cq-spark'));
 assert(barSpark, 'the bar must show the mini curve');
-const barOpen = find(barTree, (node) => node.props && node.props.title === 'openPage');
+const barOpen = byGlyph(barTree, '▣');
 assert(barOpen && barOpen.children[0] === '▣', 'the bar must offer the open-page button');
 // Clicking the strip itself (not one of its buttons) expands the card.
 barTree.props.onClick({ target: { closest: () => null } });
@@ -221,7 +225,7 @@ const barTree3 = mod.__views.QuestHud({ t: (key) => key });
 barTree3.props.onClick({ target: { closest: () => null } });
 assert(mod.__hud.readHudMode() === 'open', 'the bar should expand into the card');
 const cardFromBar = mod.__views.QuestHud({ t: (key) => key });
-const upFromBar = find(cardFromBar, (node) => node.props && node.props.title === 'hudClose');
+const upFromBar = byGlyph(cardFromBar, '↑');
 assert(upFromBar, 'the card must keep its collapse button');
 upFromBar.props.onClick({ stopPropagation() {} });
 assert(mod.__hud.readHudMode() === 'bar', `the card opened from the bar must collapse back to the bar, got ${mod.__hud.readHudMode()}`);

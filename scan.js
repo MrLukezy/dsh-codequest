@@ -21,7 +21,7 @@ const MAX_PROMPT_CHARS = 600;
  * Bumped when fold semantics change, so cached folds from an older build are
  * discarded and rebuilt instead of being read with the new metric meanings.
  */
-export const FOLD_VERSION = 5;
+export const FOLD_VERSION = 7;
 
 const SENTIMENT_KEYWORDS = {
   praise: ['谢谢', '感谢', '太好了', '完美', '厉害', '牛逼', '牛啊', '真棒', '优秀', '漂亮', '赞', '辛苦了', '给力', '靠谱', 'great', 'thanks', 'thank you', 'perfect', 'awesome', 'nice work', 'well done'],
@@ -82,6 +82,9 @@ export function emptyFold() {
     tools: {},
     models: {},
     providers: {},
+    // 模型 → 工具的真实归属：每次工具调用记到当时生效的模型上，
+    // 供「数据」页的双链图使用（不是按总量摊派出来的假关系）。
+    pairs: {},
     prompts: [],
     promptChars: 0,
     humanPrompts: 0,
@@ -93,6 +96,12 @@ export function emptyFold() {
     cmds: {},
     daily: {},
     dailyPrompts: {},
+    // 每天的工具 / 轮次 / 代码块计数：每日任务要判「今天做了多少」，
+    // 而 `tools`、`turns` 这些只有全会话总量。只按天存小整数，体积可控。
+    dayCalls: {},
+    dayTurns: {},
+    dayCode: {},
+    dayTools: {},
     turnUsage: {},
     maxTurnTokens: 0,
     hourly: new Array(24).fill(0),
@@ -137,6 +146,9 @@ export function foldSession(header, events) {
   fold.createdAt = Number(header && header.createdAt) || 0;
   fold.cwd = header && header.cwd ? String(header.cwd) : null;
   const seenTools = new Set();
+  // 事件流里最近一次出现的模型：request/header 与 assistant/message 都会带来，
+  // 后面的 tool/call 就归它，这样「哪个模型在跑哪些工具」是真实归属。
+  let activeModel = null;
 
   for (const event of events || []) {
     if (!event || typeof event.type !== 'string') continue;
@@ -144,10 +156,12 @@ export function foldSession(header, events) {
     if (!fold.firstAt || time < fold.firstAt) fold.firstAt = time;
     if (time > fold.lastAt) fold.lastAt = time;
     const data = event.data || {};
+    const day = localDateKey(time);
 
     switch (event.type) {
       case 'turn/start':
         fold.turns += 1;
+        fold.dayTurns[day] = (fold.dayTurns[day] || 0) + 1;
         break;
       case 'step/start':
         fold.steps += 1;
@@ -177,7 +191,9 @@ export function foldSession(header, events) {
         const text = textOf(data.message);
         if (text) {
           fold.assistantChars += text.length;
-          fold.codeBlocks += countCodeFences(text);
+          const fences = countCodeFences(text);
+          fold.codeBlocks += fences;
+          if (fences) fold.dayCode[day] = (fold.dayCode[day] || 0) + fences;
           const signals = assistantSignals(text);
           for (const key of ['table', 'list', 'apology', 'hedge', 'todo', 'emoji', 'long']) {
             if (signals[key]) fold.assistant[key] += 1;
@@ -188,7 +204,10 @@ export function foldSession(header, events) {
         }
         const source = data.message && data.message.source;
         if (source && source.kind === 'model') {
-          if (source.model) fold.models[source.model] = (fold.models[source.model] || 0) + 1;
+          if (source.model) {
+            fold.models[source.model] = (fold.models[source.model] || 0) + 1;
+            activeModel = source.model;
+          }
           if (source.provider) fold.providers[source.provider] = (fold.providers[source.provider] || 0) + 1;
         }
         break;
@@ -196,7 +215,10 @@ export function foldSession(header, events) {
       case 'request/header': {
         const config = data.header && data.header.config;
         if (config) {
-          if (config.model) fold.models[config.model] = (fold.models[config.model] || 0) + 1;
+          if (config.model) {
+            fold.models[config.model] = (fold.models[config.model] || 0) + 1;
+            activeModel = config.model;
+          }
           if (config.provider) fold.providers[config.provider] = (fold.providers[config.provider] || 0) + 1;
         }
         break;
@@ -205,6 +227,13 @@ export function foldSession(header, events) {
         fold.toolCalls += 1;
         const name = typeof data.name === 'string' ? data.name : 'unknown';
         fold.tools[name] = (fold.tools[name] || 0) + 1;
+        fold.dayCalls[day] = (fold.dayCalls[day] || 0) + 1;
+        const dayBucket = fold.dayTools[day] || (fold.dayTools[day] = {});
+        dayBucket[name] = (dayBucket[name] || 0) + 1;
+        if (activeModel) {
+          const bucket = fold.pairs[activeModel] || (fold.pairs[activeModel] = {});
+          bucket[name] = (bucket[name] || 0) + 1;
+        }
         seenTools.add(name);
         const signals = toolSignals(name, data.arguments);
         if (signals.ext) fold.exts[signals.ext] = (fold.exts[signals.ext] || 0) + 1;
@@ -268,6 +297,7 @@ export function aggregate(sessions) {
   const tools = {};
   const models = {};
   const providers = {};
+  const pairs = {};
   const signals = {};
   const assistant = { fences: {}, table: 0, list: 0, apology: 0, hedge: 0, todo: 0, emoji: 0, long: 0 };
   const exts = {};
@@ -277,6 +307,11 @@ export function aggregate(sessions) {
   const dailyTokens = {};
   const dailySessions = {};
   const dailyPrompts = {};
+  // 每日任务用：这几张表按天存，聚合时只取「今天」那一格。
+  const dayCalls = {};
+  const dayTurns = {};
+  const dayCode = {};
+  const dayTools = {};
   let maxTurnTokens = 0;
   let maxSessionTurns = 0;
   let maxSessionErrors = 0;
@@ -330,9 +365,26 @@ export function aggregate(sessions) {
     for (const [date, count] of Object.entries(fold.dailyPrompts || {})) {
       dailyPrompts[date] = (dailyPrompts[date] || 0) + (Number(count) || 0);
     }
+    for (const [date, count] of Object.entries(fold.dayCalls || {})) {
+      dayCalls[date] = (dayCalls[date] || 0) + (Number(count) || 0);
+    }
+    for (const [date, count] of Object.entries(fold.dayTurns || {})) {
+      dayTurns[date] = (dayTurns[date] || 0) + (Number(count) || 0);
+    }
+    for (const [date, count] of Object.entries(fold.dayCode || {})) {
+      dayCode[date] = (dayCode[date] || 0) + (Number(count) || 0);
+    }
+    for (const [date, bucket] of Object.entries(fold.dayTools || {})) {
+      const target = dayTools[date] || (dayTools[date] = {});
+      mergeCounts(target, bucket);
+    }
     mergeCounts(tools, fold.tools);
     mergeCounts(models, fold.models);
     mergeCounts(providers, fold.providers);
+    for (const [model, bucket] of Object.entries(fold.pairs || {})) {
+      const target = pairs[model] || (pairs[model] = {});
+      mergeCounts(target, bucket);
+    }
     mergeCounts(signals, fold.signals);
     mergeCounts(exts, fold.exts);
     mergeCounts(cmds, fold.cmds);
@@ -377,6 +429,22 @@ export function aggregate(sessions) {
   const maxDailyPrompts = Object.values(dailyPrompts).reduce((max, value) => Math.max(max, value), 0);
   const lateNightTokens = hourly.slice(0, 5).reduce((sum, value) => sum + value, 0);
   const cacheBase = cacheRead + input;
+  // 今天这一格：每日任务的判定全部读这里，没有值就是 0。
+  const todayTools = dayTools[todayKey] || {};
+  const today = {
+    key: todayKey,
+    tokens: dailyTokens[todayKey] || 0,
+    sessions: dailySessions[todayKey] || 0,
+    prompts: dailyPrompts[todayKey] || 0,
+    turns: dayTurns[todayKey] || 0,
+    toolCalls: dayCalls[todayKey] || 0,
+    codeBlocks: dayCode[todayKey] || 0,
+    distinctTools: Object.keys(todayTools).length,
+    edits: (todayTools.edit || 0) + (todayTools.write || 0),
+    reads: (todayTools.read || 0) + (todayTools.read_image || 0),
+    searches: (todayTools.grep || 0) + (todayTools.glob || 0),
+    shells: (todayTools.pwsh || 0) + (todayTools.bash || 0) + (todayTools.shell || 0),
+  };
 
   return {
     tokens,
@@ -428,7 +496,15 @@ export function aggregate(sessions) {
     dailyTokens,
     dailySessions,
     dailyPrompts,
+    // 每日任务：今天的真实计数（见上面的 `today`）。按天的原始表只在这里用，
+    // 不往外传，`/state` 不会被这些历史格子撑大。
+    today,
     hourly,
+    // 双链图的数据源：[模型, 工具, 调用次数]，按次数降序；由 Host 再截一次长度。
+    modelTools: Object.entries(pairs)
+      .flatMap(([model, bucket]) => Object.entries(bucket).map(([tool, calls]) => [model, tool, Number(calls) || 0]))
+      .filter(([, , calls]) => calls > 0)
+      .sort((a, b) => b[2] - a[2]),
     firstAt,
     lastAt,
     activeDates: [...activeDates].sort(),

@@ -120,10 +120,24 @@ CREATE TABLE IF NOT EXISTS shares (
   views INTEGER NOT NULL DEFAULT 0
 );
 
+-- 反破解彩蛋的服务器留痕：插件第 6 次请求破解时上报一条 unlock；
+-- 之后用户在成就卡上「清空本机破解内容」时再上报一条 reset。
+-- 本机的 state.json 可以清，这里的记录不清——这是「记录到服务器」的意义。
+CREATE TABLE IF NOT EXISTS crack_events (
+  id TEXT PRIMARY KEY,
+  user_id TEXT REFERENCES users(id) ON DELETE CASCADE,
+  device_id TEXT,
+  kind TEXT NOT NULL,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  unlocked_at INTEGER,
+  created_at INTEGER NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_ach_user ON achievements(user_id);
 CREATE INDEX IF NOT EXISTS idx_score_ach ON minigame_scores(achievement_id, best_score DESC);
 CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
 CREATE INDEX IF NOT EXISTS idx_devprog_user ON device_progress(user_id);
+CREATE INDEX IF NOT EXISTS idx_crack_events ON crack_events(user_id, created_at);
 `);
 
 /** 迁移：赛季起点 + 进度快照（幂等） */
@@ -510,6 +524,18 @@ function authMiddleware(req, res, next) {
   req.user = user;
   req.token = token;
   next();
+}
+
+/**
+ * 「有 token 就认人，没有也算数」：破解留痕允许匿名（按 deviceId 记），
+ * 登录了就挂到账号上。
+ */
+function optionalUser(req) {
+  const header = req.headers.authorization || "";
+  const token = header.startsWith("Bearer ")
+    ? header.slice(7)
+    : req.headers["x-auth-token"] || req.query.token;
+  return getUserByToken(token);
 }
 
 function adminMiddleware(req, res, next) {
@@ -1243,13 +1269,115 @@ api.get("/leaderboard/minigames", (_req, res) => {
   res.json({ ok: true, items: rows });
 });
 
+/* ------------------------------------------------------------------ *
+ * 每日任务：服务器只下发「今天有哪些任务、目标多少、值多少分」，
+ * 是否完成由插件在本机按真实用量判定（见插件 quests.js）。
+ * `metric` 必须与插件的 QUEST_METRICS 同名，写错的话插件会直接丢掉这条。
+ * ------------------------------------------------------------------ */
+
+const QUEST_POOL = [
+  { key: "tokens-3m", metric: "tokensToday", target: 3_000_000, points: 20, title: "今天烧掉 3M Token", hint: "真实 Token 流量，不按次数" },
+  { key: "tokens-10m", metric: "tokensToday", target: 10_000_000, points: 30, title: "今天烧掉 10M Token", hint: "一天顶别人一周" },
+  { key: "calls-150", metric: "toolCallsToday", target: 150, points: 20, title: "跑满 150 次工具", hint: "编辑、读文件、跑命令都算" },
+  { key: "tools-8", metric: "distinctToolsToday", target: 8, points: 25, title: "今天用到 8 种工具", hint: "换点花样，别只会一个" },
+  { key: "edits-20", metric: "editsToday", target: 20, points: 20, title: "改 20 次文件", hint: "edit + write 合计" },
+  { key: "reads-40", metric: "readsToday", target: 40, points: 15, title: "读 40 个文件", hint: "先把上下文吃透" },
+  { key: "search-20", metric: "searchesToday", target: 20, points: 15, title: "搜 20 次", hint: "grep + glob" },
+  { key: "shells-60", metric: "shellsToday", target: 60, points: 15, title: "执行 60 条命令", hint: "pwsh / bash" },
+  { key: "code-15", metric: "codeBlocksToday", target: 15, points: 20, title: "产出 15 段代码", hint: "按回答里的代码块算" },
+  { key: "prompts-15", metric: "promptsToday", target: 15, points: 15, title: "提 15 次问", hint: "只数你亲手打的" },
+  { key: "sessions-3", metric: "sessionsToday", target: 3, points: 10, title: "开 3 个会话", hint: "新开一摊也算" },
+  { key: "turns-30", metric: "turnsToday", target: 30, points: 20, title: "聊满 30 回合", hint: "一来一回算两回合" },
+  { key: "streak-5", metric: "streak", target: 5, points: 25, title: "把连续天数保持住", hint: "今天动过就算" },
+  { key: "days-20", metric: "activeDays", target: 20, points: 25, title: "累计活跃 20 天", hint: "长期主义的奖励" },
+];
+
+/** 本地日期（服务器时区），客户端传了就按客户端那天算。 */
+function questDateKey(input) {
+  const raw = String(input || "");
+  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+}
+
+/** 日期 → 稳定种子：同一天所有人拿到同一套任务，隔天换一套。 */
+function questSeed(dateKey) {
+  let hash = 2166136261;
+  for (let i = 0; i < dateKey.length; i += 1) {
+    hash ^= dateKey.charCodeAt(i);
+    hash = Math.imul(hash, 16777619) >>> 0;
+  }
+  return hash;
+}
+
+/** 每天的 4 条：随机挑 4 个不重复的池子条目，分数与目标原样下发。 */
+function dailyQuestSet(dateKey) {
+  const pool = [...QUEST_POOL];
+  let seed = questSeed(dateKey);
+  const picked = [];
+  while (picked.length < 4 && pool.length > 0) {
+    seed = (Math.imul(seed, 1103515245) + 12345) >>> 0;
+    const index = seed % pool.length;
+    picked.push(pool.splice(index, 1)[0]);
+  }
+  const tasks = picked.map((item) => ({
+    id: `${dateKey}:${item.key}`,
+    metric: item.metric,
+    target: item.target,
+    points: item.points,
+    title: item.title,
+    hint: item.hint,
+  }));
+  return { date: dateKey, version: 1, tasks };
+}
+
+api.get("/quests/daily", (req, res) => {
+  const date = questDateKey(req.query.date);
+  res.json({ ok: true, ...dailyQuestSet(date) });
+});
+
+/* ------------------------------------------------------------------ *
+ * 反破解彩蛋留痕：插件第 6 次请求破解 → 这里记一条 `unlock`；
+ * 用户在成就卡上清空本机破解内容 → 记一条 `reset`。
+ * 记录只增不减：清空的是本机 state.json，不是这份历史。
+ * ------------------------------------------------------------------ */
+
+api.post("/crack", (req, res) => {
+  const body = req.body || {};
+  const kind = String(body.kind || "").trim();
+  if (kind !== "unlock" && kind !== "reset") {
+    return res.status(400).json({ ok: false, error: "invalid_kind" });
+  }
+  const user = optionalUser(req);
+  const deviceId = cleanDeviceId(body.deviceId);
+  if (!user && !deviceId) {
+    // 匿名且没带设备号：记下来也认不出是谁，别污染统计。
+    return res.status(400).json({ ok: false, error: "no_identity" });
+  }
+  const attempts = Math.max(0, Math.round(Number(body.attempts) || 0));
+  const unlockedAt = Number(body.unlockedAt) > 0 ? Math.round(Number(body.unlockedAt)) : null;
+  const id = uuidv4();
+  db.prepare(
+    `INSERT INTO crack_events (id, user_id, device_id, kind, attempts, unlocked_at, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`
+  ).run(id, user ? user.id : null, deviceId || null, kind, attempts, unlockedAt, Date.now());
+  bumpStat(kind === "unlock" ? "crack_unlocks" : "crack_resets");
+  res.json({ ok: true, id });
+});
+
 api.get("/stats/public", (_req, res) => {
   const users = db.prepare(`SELECT COUNT(*) AS c FROM users WHERE banned = 0`).get().c;
   const achievements = db
     .prepare(`SELECT COUNT(*) AS c FROM (SELECT DISTINCT user_id, achievement_id FROM achievements)`)
     .get().c;
   const scores = db.prepare(`SELECT COUNT(*) AS c FROM minigame_scores`).get().c;
-  res.json({ ok: true, users, achievements, scores });
+  // 破解过的账号数：按账号去重；匿名留痕按设备号算一条。
+  const cracked = db
+    .prepare(
+      `SELECT COUNT(DISTINCT COALESCE(user_id, device_id)) AS c FROM crack_events WHERE kind = 'unlock'`
+    )
+    .get().c;
+  res.json({ ok: true, users, achievements, scores, cracked });
 });
 
 /* ------------------------------------------------------------------ *
@@ -1547,6 +1675,11 @@ api.get("/admin/overview", adminMiddleware, (_req, res) => {
       scores,
       sessions,
       withSeason,
+      // 反破解留痕：多少账号 / 设备开过那扇门，多少次清空过本机。
+      cracked: db
+        .prepare(`SELECT COUNT(DISTINCT COALESCE(user_id, device_id)) AS c FROM crack_events WHERE kind = 'unlock'`)
+        .get().c,
+      crackResets: db.prepare(`SELECT COUNT(*) AS c FROM crack_events WHERE kind = 'reset'`).get().c,
       meta,
     },
     recentUsers: recent,
@@ -1704,6 +1837,14 @@ api.get("/admin/users/:id", adminMiddleware, (req, res) => {
     },
   };
 
+  const crackEvents = db
+    .prepare(
+      `SELECT kind, attempts, unlocked_at AS unlockedAt, device_id AS deviceId, created_at AS createdAt
+       FROM crack_events WHERE user_id = ? ORDER BY created_at ASC`
+    )
+    .all(req.params.id);
+  const firstCrack = crackEvents.find((event) => event.kind === 'unlock') || null;
+
   res.json({
     ok: true,
     user,
@@ -1712,6 +1853,12 @@ api.get("/admin/users/:id", adminMiddleware, (req, res) => {
     sessions,
     scoreByAchievement: Object.values(scoreByAchievement),
     counts: dump.counts,
+    // 反破解留痕：`unlock` 是开过门，`reset` 是用户清空过本机。
+    crack: {
+      events: crackEvents,
+      unlockedAt: firstCrack ? firstCrack.unlockedAt : null,
+      resets: crackEvents.filter((event) => event.kind === 'reset').length,
+    },
     dump,
   });
 });
@@ -1771,6 +1918,12 @@ api.get("/admin/users/:id/export", adminMiddleware, (req, res) => {
       expiresAt: s.expiresAt,
       active: !!s.active,
     })),
+    crack: db
+      .prepare(
+        `SELECT kind, attempts, unlocked_at AS unlockedAt, device_id AS deviceId, created_at AS createdAt
+         FROM crack_events WHERE user_id = ? ORDER BY created_at ASC`
+      )
+      .all(req.params.id),
   };
   const filename = `codequest-user-${raw.id}.json`;
   res.setHeader("Content-Type", "application/json; charset=utf-8");

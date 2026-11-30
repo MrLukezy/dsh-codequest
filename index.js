@@ -35,12 +35,13 @@ import { fileURLToPath } from 'node:url';
 import { ACHIEVEMENTS, CATEGORY_LABELS, evaluate } from './achievements.js';
 import { aggregate, foldSession, FOLD_VERSION } from './scan.js';
 import { CloudClient, CloudError, progressFromMetrics } from './cloud.js';
+import { dayKeyOf, judgeQuests, sanitizeCatalog } from './quests.js';
 
 export const name = 'dsh-codequest';
 
 const PREFIX = '/dsh-codequest';
 /** Bumped whenever the fold/metrics semantics change; surfaced for diagnostics. */
-const BUILD = '2026-11-25.1';
+const BUILD = '2026-12-03.3';
 
 /**
  * The leaderboard server is baked into this build: log in with the DeepSeek
@@ -81,25 +82,8 @@ function pluginVersion() {
 const ICON_ROOT = fileURLToPath(new URL('./assets/icons/', import.meta.url));
 /** Level-tier portraits, one per title tier (1-7). */
 const LEVEL_ROOT = fileURLToPath(new URL('./assets/levels/', import.meta.url));
-/** Cosmetic art: card frames plus the theme atmospheres behind the page. */
-const COSMETIC_ROOT = fileURLToPath(new URL('./assets/cosmetics/', import.meta.url));
-/**
- * 外观目录（主题 / 卡框 / 音效包）沿用原版 TokenMonitor 的数据，随包发布。
- * Host 只负责分发与偏好校验；「解锁了没有」由客户端按成就状态判定，Host
- * 不拦选择——外观不影响任何成就与排名，没必要在服务端再算一遍。
- */
-const COSMETICS = (() => {
-  try {
-    return JSON.parse(fs.readFileSync(new URL('./cosmetics.json', import.meta.url), 'utf8'));
-  } catch {
-    // 半个安装（目录文件缺失）不该让整个插件起不来：外观降级成空目录。
-    return { version: 0, themes: [], frames: [], sound: { packs: [], free: [], styles: {} } };
-  }
-})();
-const THEME_IDS = new Set(COSMETICS.themes.map((theme) => theme.id));
-const FRAME_IDS = new Set(COSMETICS.frames.map((frame) => frame.id));
-const SOUND_PACK_IDS = new Set(COSMETICS.sound.packs.map((pack) => pack.id));
-const DEFAULT_SOUND = { enabled: true, volume: 0.35, pack: 'studio' };
+/** 音效偏好：开关与音量（音色固定用内置的一套，不再有音效包目录）。 */
+const DEFAULT_SOUND = { enabled: true, volume: 0.35 };
 
 function stateDir() {
   const home = process.env.DSH_HOME || path.join(os.homedir(), '.dsh');
@@ -132,13 +116,11 @@ function defaultState() {
      * the browser otherwise and a reinstall or a new browser loses them.
      * `hud`: 'pill' | 'open' | 'bar' | 'off' — the floating card's default form.
      * `hudFx`: card motion effects, each switchable from 数据 → 悬浮窗.
-     * `theme` / `frame` / `sound`: 外观（主题、成就卡边框、音效包），衣柜里选。
+     * `sound`: 音效开关与音量（数据 → 悬浮窗），音色固定用内置的一套。
      */
     prefs: {
       hud: 'pill',
       hudFx: { laser: true, flow: true, color: true, line: true },
-      theme: 'default',
-      frame: null,
       sound: { ...DEFAULT_SOUND },
     },
     /**
@@ -146,7 +128,22 @@ function defaultState() {
      * `unlockedAt` 并解锁隐藏成就「破解者」。破解模式本身只影响客户端展示
      * （能不能看到全部成就的名字与条件），不会把任何成就标成已达成。
      */
-    crack: { attempts: 0, unlockedAt: null, lastAt: 0 },
+    crack: {
+      attempts: 0,
+      unlockedAt: null,
+      lastAt: 0,
+      // 服务器留痕：`reportedUnlockAt` / `reportedResetAt` 是已经上报过的
+      // 时间戳，`resetAt` 是最后一次清空本机的时间；拿它们比就知道还欠哪条。
+      resetAt: 0,
+      reportedUnlockAt: 0,
+      reportedResetAt: 0,
+      pendingReset: null,
+    },
+    /**
+     * 每日任务：任务清单由服务器下发（`/quests/daily`），这里只缓存当天的
+     * 结果、领取记录和累计积分。`claimed` 按日期分组，换天自然归零。
+     */
+    quests: { date: null, catalog: null, fetchedAt: 0, claimed: {}, points: 0, lastError: null },
     meta: { firstSeenAt: Date.now() },
   };
 }
@@ -162,6 +159,23 @@ function withoutLegacyCloudFields(cloudState) {
   return next;
 }
 
+/**
+ * 外观（主题 / 成就卡框 / 音效包）已经整块移除：老 state.json 里的
+ * `prefs.theme` / `prefs.frame` / `prefs.sound.pack` 是死键，读盘时就丢掉，
+ * 免得它们跟着下一次保存继续留在文件里。
+ */
+function withoutLegacyCosmetics(prefs) {
+  const next = { ...prefs };
+  delete next.theme;
+  delete next.frame;
+  if (next.sound && typeof next.sound === 'object') {
+    const sound = { ...next.sound };
+    delete sound.pack;
+    next.sound = sound;
+  }
+  return next;
+}
+
 function loadState() {
   try {
     const raw = fs.readFileSync(stateFile(), 'utf8');
@@ -174,7 +188,7 @@ function loadState() {
       sessions: parsed.sessions && typeof parsed.sessions === 'object' ? parsed.sessions : {},
       unlocked: parsed.unlocked && typeof parsed.unlocked === 'object' ? parsed.unlocked : {},
       cloud: withoutLegacyCloudFields({ ...base.cloud, ...(parsed.cloud || {}) }),
-      prefs: {
+      prefs: withoutLegacyCosmetics({
         ...base.prefs,
         ...(parsed.prefs || {}),
         hudFx: {
@@ -185,8 +199,13 @@ function loadState() {
           ...base.prefs.sound,
           ...((parsed.prefs && parsed.prefs.sound) || {}),
         },
-      },
+      }),
       crack: { ...base.crack, ...(parsed.crack || {}) },
+      quests: {
+        ...base.quests,
+        ...(parsed.quests || {}),
+        claimed: parsed.quests && parsed.quests.claimed && typeof parsed.quests.claimed === 'object' ? parsed.quests.claimed : {},
+      },
       meta: { ...base.meta, ...(parsed.meta || {}) },
     };
   } catch {
@@ -324,7 +343,52 @@ export function apply(ctx) {
       required: CRACK_REFUSALS,
       unlocked: Boolean(state.crack.unlockedAt),
       unlockedAt: state.crack.unlockedAt || null,
+      /** 服务器上有没有这条留痕（清空本机不会删掉它）。 */
+      reported: Number(state.crack.reportedUnlockAt) > 0,
+      resetAt: Number(state.crack.resetAt) || 0,
     };
+  }
+
+  /**
+   * 反破解彩蛋的服务器留痕：开门记 `unlock`，清空本机记 `reset`。
+   * 只上报「还欠着的」那一条，失败就等下一轮（60 秒节流），不影响任何本地功能。
+   */
+  function maybeReportCrack() {
+    const crack = state.crack;
+    const pendingUnlock = Number(crack.unlockedAt) > Number(crack.reportedUnlockAt);
+    const pendingReset = Boolean(crack.pendingReset) && Number(crack.resetAt) > Number(crack.reportedResetAt);
+    if (!pendingUnlock && !pendingReset) return;
+    if (runtime.crackReporting) return;
+    if (Date.now() - (Number(runtime.crackTryAt) || 0) < 60_000) return;
+    runtime.crackTryAt = Date.now();
+    runtime.crackReporting = true;
+    const payload = pendingUnlock
+      ? { kind: 'unlock', attempts: Number(crack.attempts) || 0, unlockedAt: Number(crack.unlockedAt) }
+      : {
+          kind: 'reset',
+          attempts: Number(crack.pendingReset.attempts) || 0,
+          unlockedAt: Number(crack.pendingReset.unlockedAt) || undefined,
+        };
+    const stamp = pendingUnlock ? Number(crack.unlockedAt) : Number(crack.resetAt);
+    cloud
+      .reportCrack({ ...payload, deviceId: state.deviceId, deviceLabel: state.deviceLabel })
+      .then(() => {
+        if (pendingUnlock) {
+          state.crack.reportedUnlockAt = stamp;
+        } else {
+          state.crack.reportedResetAt = stamp;
+          state.crack.pendingReset = null;
+        }
+        // 这一次成功就立刻允许下一条（比如刚上报 unlock，紧接着用户清了本机）。
+        runtime.crackTryAt = 0;
+        save();
+      })
+      .catch(() => {
+        /* 离线 / 未部署新接口：留着下次再报，界面不受影响 */
+      })
+      .finally(() => {
+        runtime.crackReporting = false;
+      });
   }
 
   function recompute() {
@@ -335,12 +399,24 @@ export function apply(ctx) {
     for (const id of Object.keys(state.unlocked)) {
       if (!known.has(id)) delete state.unlocked[id];
     }
+    rejudge();
+    return runtime.metrics;
+  }
+
+  /**
+   * 只重算成就与等级，不重新聚合会话。任务积分变了但会话数据没变时走这里，
+   * 免得领一次任务就把几百份折叠重新扫一遍。
+   */
+  function rejudge() {
+    runtime.metrics = runtime.metrics || aggregate(state.sessions);
     runtime.evaluation = evaluate(
       // 破解计数不在会话折叠里，但它是一枚成就的输入，所以在这里并进 metrics。
       { ...runtime.metrics, crack: crackView() },
       state.unlocked,
       Date.now(),
       {
+        // 每日任务领到的积分计入总积分（等级、HUD、排行榜同源）。
+        bonusPoints: Number(state.quests.points) || 0,
         cloud: {
           loggedIn: Boolean(state.cloud.token),
           syncs: Number(state.cloud.syncCount) || 0,
@@ -356,7 +432,9 @@ export function apply(ctx) {
       save();
       ctx.logger?.info?.(`dsh-codequest: unlocked ${runtime.evaluation.fresh.join(', ')}`);
     }
-    return runtime.metrics;
+    // 反破解彩蛋一旦解锁就留一条痕到服务器；清空本机时补一条 reset。
+    maybeReportCrack();
+    return runtime.evaluation;
   }
 
   function metricsNow() {
@@ -367,6 +445,104 @@ export function apply(ctx) {
   function evaluationNow() {
     if (!runtime.evaluation) recompute();
     return runtime.evaluation;
+  }
+
+  /** 当天的任务清单：只认本机日期，换天就当没有清单，重新向服务器要。 */
+  function todayCatalog() {
+    const today = dayKeyOf();
+    if (state.quests.date !== today || !state.quests.catalog) return null;
+    return state.quests.catalog;
+  }
+
+  /** 今天已领的 `{ [taskId]: ts }`；顺手清掉保留期以外的旧记录。 */
+  function claimedToday() {
+    const today = dayKeyOf();
+    const cutoff = dayKeyOf(Date.now() - 30 * 86_400_000);
+    const claimed = state.quests.claimed || (state.quests.claimed = {});
+    for (const date of Object.keys(claimed)) {
+      // 只保留最近 30 天的领取记录：积分已经加进总分，旧记录只是留痕。
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < cutoff) delete claimed[date];
+    }
+    return claimed[today] || (claimed[today] = {});
+  }
+
+  /**
+   * 向服务器要今天的任务清单。失败不清空当天已缓存的清单——网络抖一下不该
+   * 让已经能领的任务消失。
+   */
+  async function refreshQuests(force = false) {
+    const today = dayKeyOf();
+    const fresh = state.quests.date === today && state.quests.catalog && Date.now() - (state.quests.fetchedAt || 0) < LIVE_REFRESH_MS;
+    if (!force && fresh) return todayCatalog();
+    if (runtime.questsFetching) return todayCatalog();
+    runtime.questsFetching = true;
+    try {
+      const data = await cloud.dailyQuests(today);
+      const clean = sanitizeCatalog(data, today);
+      if (clean.tasks.length === 0) {
+        state.quests.lastError = 'no_tasks_from_server';
+      } else {
+        state.quests.catalog = clean;
+        state.quests.date = today;
+        state.quests.fetchedAt = Date.now();
+        state.quests.lastError = null;
+      }
+    } catch (error) {
+      state.quests.lastError = String((error && error.message) || error);
+    } finally {
+      runtime.questsFetching = false;
+      save();
+    }
+    return todayCatalog();
+  }
+
+  /** 客户端那份「今日任务」快照：清单 + 本地判定 + 已领/可领统计。 */
+  function questsView() {
+    const today = dayKeyOf();
+    const catalog = todayCatalog();
+    const claimed = claimedToday();
+    const judge = judgeQuests(catalog || { date: today, tasks: [] }, metricsNow(), claimed);
+    return {
+      date: today,
+      points: Number(state.quests.points) || 0,
+      hasCatalog: Boolean(catalog && catalog.tasks.length),
+      tasks: judge.tasks,
+      doneCount: judge.doneCount,
+      claimedCount: judge.claimedCount,
+      claimable: judge.claimable,
+      claimablePoints: judge.claimablePoints,
+      totalPoints: judge.totalPoints,
+      earnedPoints: judge.earnedPoints,
+      fetchedAt: state.quests.fetchedAt || 0,
+      lastError: state.quests.lastError || null,
+    };
+  }
+
+  /**
+   * 领取一条任务。判定在本地重做一遍（不看客户端说什么），服务器只决定
+   * 「有哪些任务、各值多少分」。
+   */
+  function claimQuest(taskId) {
+    const today = dayKeyOf();
+    const catalog = todayCatalog();
+    const task = catalog ? catalog.tasks.find((item) => item.id === taskId) : null;
+    if (!task) return { ok: false, error: 'unknown_task' };
+    const claimed = claimedToday();
+    if (claimed[task.id]) return { ok: false, error: 'already_claimed' };
+    const judged = judgeQuests({ date: today, tasks: [task] }, metricsNow(), {});
+    if (!judged.tasks[0] || !judged.tasks[0].done) {
+      return { ok: false, error: 'not_done', value: judged.tasks[0] ? judged.tasks[0].value : 0, target: task.target };
+    }
+    claimed[task.id] = Date.now();
+    state.quests.points = (Number(state.quests.points) || 0) + task.points;
+    save();
+    rejudge();
+    return {
+      ok: true,
+      gained: task.points,
+      points: Number(state.quests.points) || 0,
+      level: runtime.evaluation ? runtime.evaluation.level : null,
+    };
   }
 
   /** Read one session's events: in-memory for live sessions, log replay otherwise. */
@@ -497,6 +673,8 @@ export function apply(ctx) {
         hourly: metrics.hourly,
         topTools: topEntries(metrics.tools, 12),
         topModels: topEntries(metrics.models, 6),
+        // 模型 → 工具的归属，给「数据」页的双链图；截断只影响画多少条流，不影响口径。
+        modelTools: (metrics.modelTools || []).slice(0, 48),
         firstAt: metrics.firstAt,
         lastAt: metrics.lastAt,
       },
@@ -508,8 +686,28 @@ export function apply(ctx) {
         title: evaluation.title,
         unlocked: unlockedCount,
         total: ACHIEVEMENTS.length,
+        // 满级：60 级封顶（achievements.js:MAX_LEVEL）。到顶后积分照常涨，
+        // 界面按 maxed 画满进度条，不再写「距离下一级」。
+        maxed: Boolean(evaluation.maxed),
+        maxLevel: evaluation.maxLevel || 0,
+        overflow: evaluation.overflow || 0,
+        // 积分构成：徽章 / 任务 / Token 里程。三条加起来才是上面的 points，
+        // 界面按这块拆开展示，不再自己猜比例。
+        pointsBreakdown: {
+          achievements: evaluation.achievementPoints || 0,
+          quests: evaluation.bonusPoints || 0,
+          tokens: evaluation.tokenPoints || 0,
+          tokensPerPoint: evaluation.tokenPointsUnit || 0,
+          nextTokenPointsIn: evaluation.tokenPointsNeed || 0,
+        },
       },
       achievements: evaluation.items,
+      // 每日任务不进 /state 的成就列表：它每天换，单独给一块，客户端自己拉 /quests。
+      quests: {
+        date: dayKeyOf(),
+        points: Number(state.quests.points) || 0,
+        claimedToday: Object.keys(state.quests.claimed[dayKeyOf()] || {}).length,
+      },
       categories: CATEGORY_LABELS,
       cloud: {
         loggedIn: Boolean(state.cloud.token),
@@ -523,8 +721,6 @@ export function apply(ctx) {
       prefs: {
         hud: state.prefs.hud,
         hudFx: { ...state.prefs.hudFx },
-        theme: state.prefs.theme,
-        frame: state.prefs.frame,
         sound: { ...state.prefs.sound },
       },
       // 破解进度：客户端用它显示「已劝阻 n / 5」和按钮状态。
@@ -648,7 +844,49 @@ export function apply(ctx) {
             total: ACHIEVEMENTS.length,
             levelInto: evaluation.levelInto || 0,
             levelNeed: evaluation.levelNeed || 0,
+            maxed: Boolean(evaluation.maxed),
+            maxLevel: evaluation.maxLevel || 0,
+            overflow: evaluation.overflow || 0,
+            // 轻量快照也带积分构成：HUD 展开卡片的 tooltip 要解释「这分从哪来」，
+            // 为六个小数字再拉一次 /state 不值当。
+            pointsBreakdown: {
+              achievements: evaluation.achievementPoints || 0,
+              quests: evaluation.bonusPoints || 0,
+              tokens: evaluation.tokenPoints || 0,
+              tokensPerPoint: evaluation.tokenPointsUnit || 0,
+              nextTokenPointsIn: evaluation.tokenPointsNeed || 0,
+            },
           });
+        },
+      },
+      {
+        /**
+         * 每日任务：清单来自服务器，完成与否在这里按真实折叠判定。
+         * `?refresh=1` 强制向服务器重要一次（换天、或上次没拉到）。
+         */
+        path: `${PREFIX}/quests`,
+        handler: async (req, res) => {
+          if (req.method !== 'GET') return json(res, 405, { ok: false, error: 'method_not_allowed' });
+          if (!sameOrigin(req)) return json(res, 403, { ok: false, error: 'cross_origin' });
+          const force = /[?&]refresh=1/.test(String(req.url || ''));
+          if (force || !todayCatalog()) await refreshQuests(force);
+          return json(res, 200, { ok: true, ...questsView() });
+        },
+      },
+      {
+        path: `${PREFIX}/quests/claim`,
+        handler: async (req, res) => {
+          if (req.method !== 'POST') return json(res, 405, { ok: false, error: 'method_not_allowed' });
+          if (!sameOrigin(req)) return json(res, 403, { ok: false, error: 'cross_origin' });
+          let body;
+          try {
+            body = await readJsonBody(req);
+          } catch {
+            return json(res, 400, { ok: false, error: 'invalid_json' });
+          }
+          if (!todayCatalog()) await refreshQuests(false);
+          const result = claimQuest(String(body.taskId || ''));
+          return json(res, 200, { ...result, quests: questsView() });
         },
       },
       {
@@ -704,18 +942,42 @@ export function apply(ctx) {
         },
       },
       {
-        path: `${PREFIX}/cosmetics`,
-        handler: (req, res) => {
-          if (req.method !== 'GET' && req.method !== 'HEAD') {
-            return json(res, 405, { ok: false, error: 'method_not_allowed' });
+        /**
+         * 清空**本机**的破解内容：计数与解锁时间归零、「破解者」从已解锁里摘掉，
+         * 顺手关掉客户端破解模式（客户端收到 ok 后自己清 localStorage）。
+         * 服务器上那条 `unlock` 留痕不动，反而补一条 `reset` 说明「他自己清了」。
+         *
+         * ⚠️ 这不是放宽闸门：清空之后想再开一次门，仍然要重新被劝满 5 次。
+         */
+        path: `${PREFIX}/crack/reset`,
+        handler: async (req, res) => {
+          if (req.method !== 'POST') return json(res, 405, { ok: false, error: 'method_not_allowed' });
+          if (!sameOrigin(req)) return json(res, 403, { ok: false, error: 'cross_origin' });
+          try {
+            await readJsonBody(req);
+          } catch {
+            /* 空 body 也算一次清空请求 */
           }
-          const body = JSON.stringify(COSMETICS);
-          res.statusCode = 200;
-          res.setHeader('content-type', 'application/json; charset=utf-8');
-          res.setHeader('content-length', String(Buffer.byteLength(body)));
-          // 目录随包发布，一个版本内不会变；客户端用 pluginVersion 做查询串。
-          res.setHeader('cache-control', 'public, max-age=604800');
-          res.end(req.method === 'HEAD' ? undefined : body);
+          const before = crackView();
+          const removedAchievement = Boolean(state.unlocked.easter_cracked);
+          state.crack.attempts = 0;
+          state.crack.unlockedAt = null;
+          state.crack.lastAt = 0;
+          state.crack.resetAt = Date.now();
+          state.crack.pendingReset = {
+            attempts: before.attempts,
+            unlockedAt: before.unlockedAt,
+            at: state.crack.resetAt,
+          };
+          delete state.unlocked.easter_cracked;
+          save();
+          // recompute 会用 attempts=0 重新判定，「破解者」自然收回。
+          recompute();
+          return json(res, 200, {
+            ok: true,
+            removedAchievement,
+            crack: crackView(),
+          });
         },
       },
       {
@@ -753,21 +1015,8 @@ export function apply(ctx) {
               save();
             }
           }
-          // 外观：主题与卡框只校验 id 是否在目录里，音效包同理。
-          if (typeof body.theme === 'string') {
-            const theme = body.theme.trim();
-            if (!THEME_IDS.has(theme)) return json(res, 400, { ok: false, error: 'invalid_theme' });
-            state.prefs.theme = theme;
-            save();
-          }
-          if (body.frame === null || typeof body.frame === 'string') {
-            const frame = body.frame === null ? null : body.frame.trim();
-            if (frame !== null && frame !== '' && !FRAME_IDS.has(frame)) {
-              return json(res, 400, { ok: false, error: 'invalid_frame' });
-            }
-            state.prefs.frame = frame === '' ? null : frame;
-            save();
-          }
+          // 音效：只留开关与音量。外观（主题 / 卡框 / 音效包）已整块移除，
+          // 传上来的 theme / frame / sound.pack 一律当未知字段忽略。
           if (body.sound && typeof body.sound === 'object' && !Array.isArray(body.sound)) {
             const next = { ...state.prefs.sound };
             let changed = false;
@@ -777,12 +1026,6 @@ export function apply(ctx) {
             }
             if (typeof body.sound.volume === 'number' && Number.isFinite(body.sound.volume)) {
               next.volume = Math.min(1, Math.max(0, body.sound.volume));
-              changed = true;
-            }
-            if (typeof body.sound.pack === 'string') {
-              const pack = body.sound.pack.trim();
-              if (!SOUND_PACK_IDS.has(pack)) return json(res, 400, { ok: false, error: 'invalid_sound_pack' });
-              next.pack = pack;
               changed = true;
             }
             if (changed) {
@@ -795,8 +1038,6 @@ export function apply(ctx) {
             boards: state.cloud.boards || {},
             hud: state.prefs.hud,
             hudFx: state.prefs.hudFx,
-            theme: state.prefs.theme,
-            frame: state.prefs.frame,
             sound: state.prefs.sound,
           });
         },
@@ -1125,37 +1366,6 @@ export function apply(ctx) {
     });
   }
 
-  /**
-   * Cosmetic art lives in three folders only:
-   * `/cosmetic/frames/<name>.webp`, `/cosmetic/detail/<name>.webp` (the big
-   * frame art shown in the detail modal) and `/cosmetic/atmospheres/<name>.webp`
-   * (theme wallpapers). The folder is mapped through a fixed table, so a
-   * crafted path can never escape the asset root.
-   */
-  const COSMETIC_KINDS = {
-    frames: 'frames',
-    detail: path.join('frames', 'detail'),
-    atmospheres: 'atmospheres',
-  };
-
-  function serveCosmetic(req, res) {
-    if (req.method !== 'GET' && req.method !== 'HEAD') {
-      res.statusCode = 405;
-      res.end();
-      return;
-    }
-    const pathname = String(req.url || '').split('?')[0];
-    const parts = pathname.split('/').filter(Boolean);
-    const [kind, name] = parts.slice(-2);
-    const dir = COSMETIC_KINDS[kind];
-    if (!dir || !/^[a-z0-9_]+\.webp$/i.test(String(name || ''))) {
-      res.statusCode = 404;
-      res.end();
-      return;
-    }
-    sendWebp(req, res, path.join(COSMETIC_ROOT, dir, name));
-  }
-
   const serveIcon = serveArt(ICON_ROOT);
   const serveLevel = serveArt(LEVEL_ROOT);
 
@@ -1199,11 +1409,6 @@ export function apply(ctx) {
       webCtx.effect(
         () => webCtx.webServer.register({ kind: 'prefix', path: levelPath, handler: serveLevel }),
         `dsh-codequest: levels ${levelPath}`,
-      );
-      const cosmeticPath = `${prefix}${PREFIX}/cosmetic`;
-      webCtx.effect(
-        () => webCtx.webServer.register({ kind: 'prefix', path: cosmeticPath, handler: serveCosmetic }),
-        `dsh-codequest: cosmetics ${cosmeticPath}`,
       );
     }
   });

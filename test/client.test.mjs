@@ -57,6 +57,7 @@ console.log('exports:', Object.keys(clientModule).join(', '), '| inject:', clien
 const registrations = [];
 const effects = [];
 const localeCalls = [];
+const dicts = [];
 const selectedPanels = [];
 
 clientModule.apply({
@@ -73,6 +74,7 @@ clientModule.apply({
   },
   locale: {
     register(ns, dict) {
+      dicts.push(dict);
       localeCalls.push(`register:${ns}:${Object.keys(dict).join('/')}`);
       return () => {};
     },
@@ -130,6 +132,18 @@ pageFace.back();
 if (selectedPanels[0] !== 'codequest') throw new Error(`header entry should select the codequest panel, got ${selectedPanels[0]}`);
 if (selectedPanels[1] !== null) throw new Error(`back should return to the conversation, got ${selectedPanels[1]}`);
 console.log('locale calls:', localeCalls.join(', '));
+
+// 「清空本机破解内容」的文案中英都要有：卡片按钮 + 详情说明各一条。
+for (const bundle of dicts) {
+  for (const locale of ['zh', 'en']) {
+    const dict = bundle[locale] || {};
+    for (const key of ['crackReset', 'crackResetConfirm', 'crackResetHint', 'crackResetDone', 'crackResetFail', 'crackReported']) {
+      if (typeof dict[key] !== 'string' || dict[key].length === 0) {
+        throw new Error(`locale ${locale} is missing ${key}`);
+      }
+    }
+  }
+}
 console.log('effects:', effects.join(', '));
 
 // --- floating card: it must come back after a restart ---------------------
@@ -355,9 +369,28 @@ if (!banner.children.some((node) => node.children && node.children.includes('LEV
 if (!banner.children.some((node) => node.children && node.children.includes('Lv.18'))) {
   throw new Error('level up banner must show the new level');
 }
-const roll = views.LevelRoll({ level: 18, from: 17, active: true });
-if (!findByClass(roll, 'cq-levelrollold') || !findByClass(roll, 'cq-levelrollnew')) {
-  throw new Error('a level change must render both the old and rolling new level');
+// 等级只渲染一份：升级靠整块入场动画 + 上方横幅，旧数字不再留在 DOM 里。
+// 旧实现留了一个绝对定位的残影，动画被打断时会和当前数字并排显示，看起来
+// 像同时挂了两个等级（用户截图就是这个）。
+const roll = views.LevelRoll({ level: 18, active: true });
+if (findByClass(roll, 'cq-levelrollold') || findByClass(roll, 'cq-levelrollnew')) {
+  throw new Error('a level change must not render a second (old) level');
+}
+if (!String(roll.props.className).includes('rolling')) {
+  throw new Error('a level change should still play the single-number entrance');
+}
+if (roll.children.length !== 1 || roll.children[0] !== 'Lv.18') {
+  throw new Error(`the level must be exactly one text node, got ${JSON.stringify(roll.children)}`);
+}
+const still = views.LevelRoll({ level: 18, active: false });
+if (String(still.props.className).includes('rolling') || still.children[0] !== 'Lv.18') {
+  throw new Error('a settled level must render a single static number');
+}
+// 称号里如果带着「Lv.N」前缀（旧 Host / 旧数据会这么存），展示时要去掉，
+// 否则同一行会出现两个等级。
+const titled = views.TitleMorph({ title: 'Lv.22 AI 编排官', previous: '', active: false });
+if (titled.children[0] !== 'AI 编排官') {
+  throw new Error(`a level prefix must not survive in the title, got ${JSON.stringify(titled.children[0])}`);
 }
 const morph = views.TitleMorph({ title: 'AI 编排官', previous: '资深提示工程师', active: true });
 if (collect(morph, 'cq-titlechar out').length !== 7) throw new Error('every old title character must dissolve');
@@ -478,96 +511,27 @@ if (update.latest([{ version: '0.9.0' }, { version: '0.10.1' }, { version: '0.10
 if (update.latest([]) !== null) throw new Error('an empty market list has no version');
 console.log('update tip: semver compare + newest stable market version');
 
-// --- 外观：主题解锁规则 / 变量写入 / 衣柜格子 ------------------------------
-// 主题来自 Host 的 /cosmetics 目录；解锁只看成就与积分，不影响任何成就判定。
-const look = clientModule.__look;
-if (!look) throw new Error('missing the look test seam');
-const lookData = {
-  progress: { points: 300, unlocked: 4, total: 8 },
-  achievements: [{ id: 'night_owl', unlockedAt: 1 }],
-};
-if (!look.unlocked({ id: 'a', unlock: { type: 'default' } }, lookData)) throw new Error('the default theme is always owned');
-if (!look.unlocked({ id: 'a', unlock: { type: 'achievement', anyOf: ['night_owl'] } }, lookData)) {
-  throw new Error('an unlocked achievement must unlock its theme');
-}
-if (look.unlocked({ id: 'a', unlock: { type: 'achievement', anyOf: ['tokens_1m'] } }, lookData)) {
-  throw new Error('a missing achievement must keep the theme locked');
-}
-if (!look.unlocked({ id: 'a', unlock: { type: 'title', minPoints: 300 } }, lookData)) {
-  throw new Error('points must unlock a title-gated theme');
-}
-if (look.unlocked({ id: 'a', unlock: { type: 'title', minPoints: 301 } }, lookData)) {
-  throw new Error('a theme above the point total must stay locked');
-}
-if (!look.unlocked({ id: 'a', unlock: { type: 'collection', ratio: 0.5 } }, lookData)) {
-  throw new Error('half the collection must unlock a collection theme');
-}
-if (look.unlocked({ id: 'a', unlock: { type: 'collection', ratio: 0.6 } }, lookData)) {
-  throw new Error('a theme above the collection ratio must stay locked');
+// --- 外观已整块移除：没有主题 / 卡框 / 皮肤粒子 / 音效包 --------------------
+// 用户要求「皮肤、外观都去掉」：Client 不再有外观页，Host 不再发 /cosmetics。
+if (clientModule.__look) throw new Error('the look seam must be gone');
+if ('LookPanel' in views || 'SkinFx' in views) throw new Error('the wardrobe views must be gone');
+const clientSource = fs.readFileSync(new URL('../client.js', import.meta.url), 'utf8');
+for (const needle of [
+  '/cosmetics',
+  '/cosmetic/',
+  'data-cqk-theme',
+  'data-cqk-mode',
+  '--cqk-atmo',
+  'cq-skinfx',
+  'cq-frameart',
+  'cq-framedetail',
+  'has-frame',
+  'cq-look',
+]) {
+  if (clientSource.includes(needle)) throw new Error(`the client must not mention ${needle} any more`);
 }
 
-// 主题变量写到 <html>：默认主题不接管品牌色，选了皮肤才覆盖。
-const cssVars = new Map();
-const attrs = {};
-globalThis.document = {
-  documentElement: {
-    style: {
-      setProperty: (key, value) => cssVars.set(key, value),
-      removeProperty: (key) => cssVars.delete(key),
-    },
-    setAttribute: (key, value) => {
-      attrs[key] = value;
-    },
-  },
-};
-look.apply({
-  id: 'midnight',
-  mode: 'dark',
-  vars: { accent: '#c9b87a', bg0: '#0a0b16' },
-  atmosphere: '/theme-atmospheres/midnight.webp?v=3',
-});
-if (cssVars.get('--cqk-accent') !== '#c9b87a') throw new Error('the theme accent must land in CSS');
-if (attrs['data-cqk-theme'] !== 'midnight') throw new Error('the theme id must be exposed for CSS');
-if (!String(cssVars.get('--cqk-atmo')).includes('/cosmetic/atmospheres/midnight.webp')) {
-  throw new Error(`the atmosphere must resolve to the Host asset route, got ${cssVars.get('--cqk-atmo')}`);
-}
-look.apply({ id: 'default', mode: 'dark', vars: { accent: '#d4a574' } });
-if (cssVars.has('--cqk-accent')) throw new Error('the default theme must leave the DSH brand color alone');
-if (cssVars.has('--cqk-atmo')) throw new Error('the default theme must not paint an atmosphere');
-if (attrs['data-cqk-theme'] !== 'default') throw new Error('the default theme must still be recorded');
-
-// 衣柜：锁住的显示 🔒，当前主题高亮，氛围图用 Host 路由。
-look.setCatalog({
-  themes: [
-    { id: 'default', name: '星渚', unlock: { type: 'default' }, preview: { bg0: '#0a0d12', accent: '#d4a574' } },
-    { id: 'midnight', name: '夜猫子', mode: 'dark', unlock: { type: 'achievement', anyOf: ['night_owl'] }, atmosphere: '/theme-atmospheres/midnight.webp', preview: {} },
-    { id: 'vault', name: '金库', unlock: { type: 'achievement', anyOf: ['tokens_1m'] }, preview: {} },
-  ],
-});
-const lookTree = views.LookPanel({ data: { ...lookData, prefs: { theme: 'midnight' } }, t: (k) => k });
-const lookHtml = JSON.stringify(lookTree);
-for (const text of ['星渚', '夜猫子', '金库', 'lookLocked', 'cq-lookcard on', 'cq-lookcard locked']) {
-  if (!lookHtml.includes(text)) throw new Error(`the wardrobe must render ${text}`);
-}
-if (!lookHtml.includes('/cosmetic/atmospheres/midnight.webp')) {
-  throw new Error('the wardrobe swatch must use the Host atmosphere route');
-}
-console.log('look: theme gates + CSS vars + wardrobe grid');
-
-// --- 卡框：成就自带 / 通用卡框 / 详情大图 ---------------------------------
-// 卡框跟着解锁它的成就走；衣柜里选的通用卡框只补位，不抢专属卡框。
-const themeList = look.catalog().themes;
-look.setCatalog({
-  themes: themeList,
-  frames: [
-    { id: 'frame_report', rarity: 'rare', nameZh: '周报边框', unlock: 'report_writer', contentScale: 0.92 },
-    { id: 'frame_actor', rarity: 'epic', nameZh: '演员边框', unlock: 'actor', contentScale: 1 },
-  ],
-  sound: { packs: [], free: [], styles: {} },
-});
-if (!clientModule.__store.data) throw new Error('the store must be seeded before the card tests');
-clientModule.__store.data.prefs = { theme: 'default', frame: null };
-
+// 成就卡仍是纯镭射卡：没有卡框变量，也没有卡框层。
 const framedItem = {
   id: 'report_writer',
   name: '周报代写',
@@ -582,48 +546,10 @@ const framedItem = {
   target: 10,
   unlockedAt: 1,
 };
-const ownCard = JSON.stringify(views.AchievementCard({ item: framedItem, t: (key) => key }));
-for (const text of ['has-frame', 'cq-frameart', '/cosmetic/frames/frame_report.webp', '--cq-frame-scale']) {
-  if (!ownCard.includes(text)) throw new Error(`an achievement with its own frame must render ${text}`);
-}
+const plainCard = JSON.stringify(views.AchievementCard({ item: framedItem, t: (key) => key }));
+if (plainCard.includes('--cq-frame')) throw new Error('a card must not carry frame variables');
+console.log('look removed: no theme, no frame, no skin fx, no sound packs');
 
-// 通用卡框：没有专属卡框的成就也能套上。
-clientModule.__store.data.prefs.frame = 'frame_actor';
-const otherItem = { ...framedItem, id: 'some_other_goal', name: '别的成就' };
-const otherCard = JSON.stringify(views.AchievementCard({ item: otherItem, t: (key) => key }));
-if (!otherCard.includes('/cosmetic/frames/frame_actor.webp')) {
-  throw new Error('the universal frame must apply to cards without their own frame');
-}
-// 专属卡框优先于通用卡框。
-const stillOwn = JSON.stringify(views.AchievementCard({ item: framedItem, t: (key) => key }));
-if (!stillOwn.includes('frame_report')) throw new Error('the own frame must win over the universal one');
-clientModule.__store.data.prefs.frame = null;
-
-// 锁住的成就不挂卡框（会剧透）。
-const lockedCard = JSON.stringify(views.AchievementCard({ item: { ...framedItem, unlockedAt: 0 }, t: (key) => key }));
-if (lockedCard.includes('has-frame')) throw new Error('a locked achievement must not wear its frame yet');
-
-// 详情弹窗用 1200px 大图。
-const detailTree = views.AchievementDetail({
-  item: framedItem,
-  t: (key) => key,
-  data: { achievements: [framedItem], progress: { unlocked: 1, total: 2, points: 10 } },
-  onPick: () => {},
-  onClose: () => {},
-  onPlayFilm: () => {},
-});
-const detailHtml = JSON.stringify(detailTree);
-if (!detailHtml.includes('cq-framedetail')) throw new Error('the detail modal must paint the big frame art');
-if (!detailHtml.includes('/cosmetic/detail/frame_report.webp')) {
-  throw new Error('the detail modal must use the 1200px frame asset');
-}
-
-// 衣柜里列出卡框，并标出锁住的那个。
-const frameLook = JSON.stringify(views.LookPanel({ data: { ...lookData, achievements: [{ id: 'report_writer', unlockedAt: 1 }], prefs: { theme: 'default', frame: null } }, t: (key) => key }));
-for (const text of ['周报边框', '演员边框', 'data-frame-id', '/cosmetic/frames/frame_report.webp', 'lookLocked']) {
-  if (!frameLook.includes(text)) throw new Error(`the wardrobe must list ${text}`);
-}
-console.log('frames: own / universal / detail / wardrobe');
 
 // --- 分层镭射卡：指针驱动倾斜 + 彩虹箔 + 高光 ------------------------------
 const holoItems = [
@@ -663,7 +589,10 @@ const py = Number(styleMap.get('--py'));
 if (!(px > 24.9 && px < 25.1) || !(py > 24.9 && py < 25.1)) {
   throw new Error(`pointer position must map to percentages, got ${px}/${py}`);
 }
-if (!styleMap.get('--rx').endsWith('deg')) throw new Error('the card needs a rotateX angle');
+// 小卡不转：插画不能跟着指针「扭头」，只留箔面与高光跟手。
+if (styleMap.has('--rx') || styleMap.has('--ry')) {
+  throw new Error('the small card must not tilt with the pointer (no --rx/--ry)');
+}
 if (Number(styleMap.get('--hyp')) <= 0) throw new Error('off-centre pointers must raise the glare');
 
 // 触屏不倾斜：指针类型是 touch 时什么都不写。
@@ -678,8 +607,8 @@ if (styleMap.size) throw new Error('touch pointers must not tilt the card');
 
 // 离开复位。
 views.AchievementCard({ item: holoItems[0], t: (key) => key }).props.onPointerLeave({ currentTarget: fakeEl });
-if (classes.has('holo') || styleMap.get('--rx') !== '0deg' || styleMap.get('--hyp') !== '0') {
-  throw new Error('leaving the card must reset the tilt and glare');
+if (classes.has('holo') || styleMap.get('--hyp') !== '0' || styleMap.get('--rx') !== '0deg') {
+  throw new Error('leaving the card must reset the foil and glare');
 }
 
 // 锁住的卡没有这些事件。
@@ -687,38 +616,132 @@ const lockedProps = views.AchievementCard({ item: holoItems[2], t: (key) => key 
 if (lockedProps.onPointerMove || lockedProps.onPointerLeave) {
   throw new Error('locked cards must not register pointer handlers');
 }
-console.log('holo: per-rarity intensity + pointer tilt + touch/reset guards');
+console.log('holo: per-rarity intensity + pointer foil (no card tilt) + touch/reset guards');
 
-// --- 竖版收藏卡：上半插画 / 下半信息，层级顺序固定 ------------------------
+// 小卡不倾斜的 CSS 侧：没有 .cq-card.holo 的 transform，也没有静态兜底倾斜。
+const smallCardSource = fs.readFileSync(new URL('../client.js', import.meta.url), 'utf8');
+if (/\.cq-card\.holo\{[^}]*rotate/.test(smallCardSource) || /\.cq-card:not\(\.holo\):hover\{[^}]*rotate/.test(smallCardSource)) {
+  throw new Error('the small card must never rotate to face the pointer');
+}
+
+// --- 道具卡：上半插画 / 底部信息，层级顺序固定 ----------------------------
 const portrait = views.AchievementCard({ item: holoItems[0], t: (key) => key });
 const portraitKids = portrait.children.filter(Boolean);
-const topIndex = portraitKids.findIndex((node) => node && node.props && node.props.className === 'cq-cardtop');
-const bodyIndex = portraitKids.findIndex((node) => node && node.props && node.props.className === 'cq-cardbody');
-if (topIndex < 0 || bodyIndex < 0) throw new Error('the card must split into an art panel and an info panel');
-if (topIndex > bodyIndex) throw new Error('the art panel must sit above the info panel');
-const artPanel = portraitKids[topIndex];
-const artKids = artPanel.children.filter(Boolean);
-if (!artKids.some((node) => node && node.props && node.props.className === 'cq-rar')) {
-  throw new Error('the art panel must carry the rarity label');
-}
-if (!artKids.some((node) => node && node.props && node.props.className === 'cq-icon')) {
+const artIndex = portraitKids.findIndex((node) => node && node.props && node.props.className === 'cq-cardart');
+const footIndex = portraitKids.findIndex((node) => node && node.props && node.props.className === 'cq-cardfoot');
+if (artIndex < 0 || footIndex < 0) throw new Error('the card must split into an art panel and a footer');
+if (artIndex > footIndex) throw new Error('the art panel must sit above the footer');
+const artPanel = portraitKids[artIndex];
+if (!artPanel.children.filter(Boolean).some((node) => node && node.props && node.props.className === 'cq-icon')) {
   throw new Error('the art panel must hold the badge art');
 }
-const infoPanel = portraitKids[bodyIndex];
+const infoPanel = portraitKids[footIndex];
 const infoKids = infoPanel.children.filter(Boolean).map((node) => (node.props && node.props.className) || '');
-for (const name of ['cq-cname', 'cq-cdesc', 'cq-prog', 'cq-meta']) {
-  if (!infoKids.includes(name)) throw new Error(`the info panel must keep ${name}`);
+for (const name of ['cq-cname', 'cq-cmeta', 'cq-cardstats']) {
+  if (!infoKids.includes(name)) throw new Error(`the footer must keep ${name}`);
 }
-console.log('card: portrait layout (art panel → info panel)');
+const statRows = infoPanel.children.find((node) => node && node.props && node.props.className === 'cq-cardstats').children.filter(Boolean);
+if (statRows.length !== 3) throw new Error(`the stat block must have 3 rows, got ${statRows.length}`);
+if (statRows.some((row) => !row.props || row.props.className !== 'cq-statrow')) {
+  throw new Error('every stat row must use cq-statrow');
+}
+console.log('card: item-card layout (art panel → footer + 3 stat rows)');
+
+// --- 徽记悬空：卡面不许再给图标套方块底盘 / 描边 --------------------------
+const cardCssSource = fs.readFileSync(new URL('../client.js', import.meta.url), 'utf8');
+const iconRule = cardCssSource.match(/\.cq-card \.cq-icon\{[^}]*\}/);
+if (!iconRule) throw new Error('the card icon rule is missing');
+const iconCss = iconRule[0];
+if (!iconCss.includes('border-radius:50%')) throw new Error('the card badge must be a circle');
+if (!iconCss.includes('background:none')) throw new Error('the card badge must not paint a plate behind it');
+if (/inset 0 0 0 2px/.test(iconCss)) throw new Error('the card badge must not draw a ring border');
+if (!iconCss.includes('drop-shadow')) throw new Error('the card badge must float on a drop shadow');
+console.log('card: badge floats (circle, no plate, drop shadow)');
+
+// --- 详情弹窗 = 一张立起来的闪卡（大图 / 艺术字 / 闪卡 / 三行数据） -------
+// clientSource 在「外观已移除」那一段已经读过一次。
+const showCss = clientSource.slice(
+  clientSource.indexOf('详情 = 一张立起来的闪卡'),
+  clientSource.indexOf('.cq-secretcard{', clientSource.indexOf('详情 = 一张立起来的闪卡')),
+);
+for (const needle of ['.cq-modalbox.cq-showbox', '.cq-showart', '.cq-showicon', '.cq-showtitle', 'rotateX(calc(var(--rx']) {
+  if (!showCss.includes(needle)) throw new Error(`the showcase card CSS must define ${needle}`);
+}
+if (!/\.cq-showbox\.holoable\.holo \.cq-holo/.test(showCss)) {
+  throw new Error('the detail card must wire the holo foil to the pointer state');
+}
+
+const showcase = views.AchievementDetail({
+  item: holoItems[0],
+  t: (key) => key,
+  data: { achievements: holoItems, progress: { unlocked: 1, total: 3 } },
+  onClose: () => {},
+  onPick: () => {},
+  onPlayFilm: () => {},
+});
+const showBox = showcase.children.filter(Boolean)[0];
+if (!String(showBox.props.className).includes('cq-showbox')) throw new Error('the detail must render a showcase card');
+if (typeof showBox.props.onPointerMove !== 'function') throw new Error('an unlocked card must tilt with the pointer');
+if (typeof showBox.props.onPointerLeave !== 'function') throw new Error('the tilt must reset on leave');
+// 详情弹窗才是「会转」的那一张：指针移动要写 --rx/--ry，小卡则一个都不写。
+const showStyle = new Map();
+const showClasses = new Set();
+const showEl = {
+  getBoundingClientRect: () => ({ left: 0, top: 0, width: 340, height: 500 }),
+  style: { setProperty: (key, value) => showStyle.set(key, String(value)) },
+  classList: { add: (name) => showClasses.add(name), remove: (name) => showClasses.delete(name) },
+};
+showBox.props.onPointerMove({ pointerType: 'mouse', currentTarget: showEl, clientX: 320, clientY: 40 });
+if (!showStyle.get('--rx').endsWith('deg') || !showStyle.get('--ry').endsWith('deg')) {
+  throw new Error('the detail badge must tilt with the pointer');
+}
+if (Number(showStyle.get('--ry')) <= 0) throw new Error('a pointer on the right must tilt the badge the other way');
+if (!showClasses.has('holo')) throw new Error('the detail must switch into its holo state too');
+const showKids = showBox.children.filter(Boolean);
+const showClass = (node) => (node && node.props && node.props.className) || '';
+const showArtIndex = showKids.findIndex((node) => showClass(node).startsWith('cq-showart'));
+const titleIndex = showKids.findIndex((node) => showClass(node) === 'cq-showtitle');
+if (showArtIndex < 0 || titleIndex < 0) throw new Error('the showcase needs a big art block and an art-font title');
+if (showArtIndex > titleIndex) throw new Error('the art must sit above the title');
+const artKids = showKids[showArtIndex].children.filter(Boolean);
+if (!artKids.some((node) => String(showClass(node)).startsWith('cq-showicon'))) {
+  throw new Error('the art block must hold the enlarged badge');
+}
+const showIcon = artKids.find((node) => String(showClass(node)).startsWith('cq-showicon'));
+if (!showIcon.children.filter(Boolean).some((node) => showClass(node) === 'cq-holo')) {
+  throw new Error('an unlocked showcase card must carry the holo foil on the badge plate');
+}
+const statsBlock = showKids.find((node) => showClass(node) === 'cq-showstats');
+if (!statsBlock) throw new Error('the showcase must keep the three stat rows');
+const showRows = statsBlock.children.filter(Boolean);
+if (showRows.length !== 3 || showRows.some((row) => showClass(row) !== 'cq-statrow')) {
+  throw new Error('the showcase stat block must be exactly three cq-statrow rows');
+}
+console.log('detail: showcase card (big art → art-font title → holo → 3 stat rows)');
+
+// --- 详情卡：外壳不跟着倾斜，只有徽记在转；浅色主题有独立白底 -----------
+const boxRule = clientSource.match(/\.cq-modalbox\.cq-showbox\{[^}]*\}/);
+if (!boxRule) throw new Error('the showcase shell rule is missing');
+if (/rotateX|rotateY/.test(boxRule[0])) throw new Error('the detail shell must stay upright; only the badge rotates');
+const showIconRule = showCss.match(/\.cq-showicon\{[^}]*\}/);
+if (!showIconRule || !/rotateX\(calc\(var\(--rx/.test(showIconRule[0])) {
+  throw new Error('the detail badge must rotate with the pointer');
+}
+// 整组景深也要跟着倾斜：光晕、地面投影和徽记一起错位，才不像圆盘自己在转。
+const showArtRule = showCss.match(/\.cq-showart\{[^}]*\}/);
+if (!showArtRule || !/rotateX\(calc\(var\(--rx/.test(showArtRule[0])) {
+  throw new Error('the detail art block must tilt as a group');
+}
+console.log('detail: upright shell + rotating badge');
 
 // --- 音效：合成器 + 偏好 + 衣柜试听 ----------------------------------------
 // 28 个音色包都是 WebAudio 现场合成；没有 AudioContext（Node）时必须静默不抛。
 const sound = clientModule.__sound;
 if (typeof sound.synth !== 'function') throw new Error('the inlined synth must be reachable');
-clientModule.__store.data.prefs = { theme: 'default', frame: null, sound: { enabled: true, volume: 0.4, pack: 'tactical' } };
+clientModule.__store.data.prefs = { sound: { enabled: true, volume: 0.4 } };
 const prefsNow = sound.prefs();
-if (!prefsNow.enabled || prefsNow.volume !== 0.4 || prefsNow.pack !== 'tactical') {
-  throw new Error(`sound prefs must come from the Host, got ${JSON.stringify(prefsNow)}`);
+if (!prefsNow.enabled || prefsNow.volume !== 0.4 || 'pack' in prefsNow) {
+  throw new Error(`sound prefs must be the hosted switch + volume only, got ${JSON.stringify(prefsNow)}`);
 }
 sound.play('achievement-hover', { force: true }); // 没有 AudioContext：安静地什么都不做
 console.log('sound: prefs + silent fallback without AudioContext');
@@ -773,12 +796,9 @@ for (const pack of packs) {
     sound.play(kind, { pack, force: true });
   }
 }
-// 目录里 28 个包都必须在合成器里有对应音型（MOTIFS），否则会静默退回 studio。
-const catalogueJson = JSON.parse(fs.readFileSync(new URL('../cosmetics.json', import.meta.url), 'utf8'));
-const allPacks = catalogueJson.sound.packs.map((pack) => pack.id);
-if (allPacks.length !== 28) throw new Error(`expected 28 sound packs, got ${allPacks.length}`);
+// 合成器保留全部音型（历史包名）；界面只用 studio，但没有 AudioContext 时必须静默。
 const { __sound } = clientModule;
-for (const pack of allPacks) {
+for (const pack of ['studio', 'tactical', 'vault']) {
   __sound.synth(pack, 'achievement-hover', {
     ctx: new globalThis.window.AudioContext(),
     dest: (() => {
@@ -789,58 +809,8 @@ for (const pack of allPacks) {
     seed: 3,
   });
 }
-console.log('sound: 6 packs × 4 kinds + all', allPacks.length, 'catalogue packs synthesise');
+console.log('sound: synth keeps every motif, studio is the only one wired to the UI');
 
-// 衣柜里的音效区：锁住的包显示 🔒，已解锁的包直接列出。
-look.setCatalog({
-  themes: themeList,
-  frames: [],
-  sound: {
-    packs: [
-      { id: 'studio', nameZh: '录音台', descZh: '干净玻璃嘀嗒', unlock: null },
-      { id: 'combo', nameZh: '连击音阶', descZh: '小有规模', unlock: 'tokens_10m' },
-    ],
-    free: ['studio'],
-    styles: {},
-  },
-});
-const soundLook = JSON.stringify(
-  views.LookPanel({
-    data: { ...lookData, achievements: [], prefs: { theme: 'default', frame: null, sound: { enabled: true, volume: 0.5, pack: 'studio' } } },
-    t: (key) => key,
-  }),
-);
-for (const text of ['录音台', '连击音阶', 'data-pack-id', 'soundTitle', 'soundVolume', 'lookLocked']) {
-  if (!soundLook.includes(text)) throw new Error(`the wardrobe must render ${text}`);
-}
-console.log('sound: wardrobe packs + volume row');
-
-// --- 皮肤粒子：19 种 fx.kind 都有粒子配方 ----------------------------------
-// 目录里每个带 fx 的主题都必须能在客户端找到对应 emoji 组，否则皮肤是「哑」的。
-const skinFxKinds = [...new Set(catalogueJson.themes.filter((theme) => theme.fx).map((theme) => theme.fx.kind))];
-if (skinFxKinds.length < 18) throw new Error(`expected the full skin-fx set, got ${skinFxKinds.length}`);
-for (const kind of skinFxKinds) {
-  const layer = clientModule.__views.SkinFx({ fx: { kind, intensity: 2 } });
-  if (!layer || layer.props.className !== 'cq-skinfx') throw new Error(`missing skin fx layer for ${kind}`);
-  if (layer.props['data-fx'] !== kind) throw new Error(`the fx layer must be tagged with ${kind}`);
-  if (layer.children.length !== 14) throw new Error(`${kind} must render 6 + intensity*4 particles, got ${layer.children.length}`);
-  const first = layer.children[0];
-  if (!first.children[0]) throw new Error(`${kind} must render a glyph`);
-  for (const key of ['--x', '--s', '--d', '--delay', '--o']) {
-    if (!(key in first.props.style)) throw new Error(`${kind} particles need ${key}`);
-  }
-}
-if (clientModule.__views.SkinFx({ fx: { kind: 'no-such-fx' } }) !== null) {
-  throw new Error('an unknown fx kind must render nothing');
-}
-if (clientModule.__views.SkinFx({ fx: null }) !== null) throw new Error('no fx means no layer');
-
-// 主题切换会带着 fx 一起走：默认主题清空。
-look.apply({ id: 'midnight', mode: 'dark', vars: {}, fx: { kind: 'stars', intensity: 1 } });
-if (!look.fx() || look.fx().kind !== 'stars') throw new Error('the theme must expose its skin fx');
-look.apply({ id: 'default', mode: 'dark', vars: {}, fx: { kind: 'stars', intensity: 1 } });
-if (look.fx() !== null) throw new Error('the default theme must not carry skin fx');
-console.log('skin fx:', skinFxKinds.length, 'kinds × particles');
 
 // 市场最新版 > 当前版时才提示；同版本、已忽略的版本都不提示。
 globalThis.fetch = async () => ({

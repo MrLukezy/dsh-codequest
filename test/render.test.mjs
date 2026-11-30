@@ -67,9 +67,13 @@ function walk(node, stats = { elements: 0, text: [] }) {
       return stats;
     }
     if (node.type === 'section') stats.sections = (stats.sections || 0) + 1;
+    if (node.type === 'select') stats.selects = (stats.selects || 0) + 1;
     if (node.props && node.props.className === 'cq-card') stats.cards = (stats.cards || 0) + 1;
     // 定位功能靠这个属性找卡片；少了它，气泡点击只能停在墙顶。
     if (node.props && node.props['data-cq-ach']) stats.anchors = (stats.anchors || 0) + 1;
+    if (node.props && typeof node.props.className === 'string' && node.props.className.split(' ').includes('cq-fchip')) {
+      stats.chips = (stats.chips || 0) + 1;
+    }
     if (node.props && node.props.className === 'cq-card cq-secretcard') stats.secretTiles = (stats.secretTiles || 0) + 1;
     if (node.type === 'img' && node.props && typeof node.props.src === 'string') {
       stats.images = (stats.images || 0) + 1;
@@ -99,6 +103,27 @@ for (const name of ['LevelHeader', 'AchievementsTab', 'DailyTab', 'DashboardTab'
   }
 }
 
+// 满级（60 封顶）：进度条按满画、文案换成「已满级」，不能再印负数「距离下一级」。
+const maxedData = {
+  ...payload,
+  progress: {
+    ...payload.progress,
+    level: 60,
+    points: 90230,
+    levelInto: 268,
+    levelNeed: 268,
+    maxed: true,
+    maxLevel: 60,
+    overflow: 77958,
+  },
+};
+const maxedHead = walk(views.LevelHeader({ data: maxedData, t }));
+const maxedText = maxedHead.text.join(' ');
+if (!maxedText.includes('maxed')) throw new Error(`the maxed header must say maxed: ${maxedText}`);
+if (!maxedText.includes('MAX')) throw new Error(`the maxed header must carry the MAX tag: ${maxedText}`);
+if (maxedText.includes('nextLevel')) throw new Error(`a maxed header must not ask for a next level: ${maxedText}`);
+console.log('LevelHeader maxed: elements=%d text=%s', maxedHead.elements, maxedText.slice(0, 80));
+
 // Overlay entries read the shared store, so seed it the way a poll would.
 mod.__store.data = payload;
 const overlay = walk(views.QuestOverlay({ t }));
@@ -106,7 +131,7 @@ console.log('QuestOverlay: elements=%d images=%d hud=%s', overlay.elements, over
 if (overlay.elements < 8) throw new Error('overlay rendered almost nothing');
 
 // The HUD must consume the /live snapshot and keep a float bubble slot.
-mod.__store.live = {
+const live = {
   ok: true,
   tokensToday: 12345678,
   tokens: 3e9,
@@ -119,12 +144,25 @@ mod.__store.live = {
   levelNeed: 178,
   streak: 5,
 };
+mod.__store.live = live;
 mod.__store.float = { id: 1, amount: 1234567, at: Date.now() };
 const liveHud = walk(views.QuestOverlay({ t }));
 const liveText = liveHud.text.join(' ');
 if (!liveText.includes('Lv.14')) throw new Error('HUD did not read the live level');
 if (!liveText.includes('12.35M')) throw new Error('HUD did not read the live token count: ' + liveText);
 console.log('QuestHud live: elements=%d', liveHud.elements);
+
+// 同一份快照换成满级：HUD 卡片（open 形态）也得写「已满级」+ MAX，
+// 而不是「距离下一级 0 分」。
+mod.__store.data = { ...payload, prefs: { ...(payload.prefs || {}), hud: 'open' } };
+mod.__store.live = { ...live, level: 60, levelInto: 268, levelNeed: 268, maxed: true, maxLevel: 60, overflow: 77958 };
+const maxedHud = walk(views.QuestOverlay({ t }));
+const maxedHudText = maxedHud.text.join(' ');
+// 浮层走自己的翻译器（zh 内置字典），所以这里按译文断言；页面头部走传入的 t（回显 key）。
+if (!/maxed|已满级/.test(maxedHudText)) throw new Error(`the maxed HUD must say maxed: ${maxedHudText}`);
+if (/nextLevel|距离下一级/.test(maxedHudText)) throw new Error(`the maxed HUD must not ask for a next level: ${maxedHudText}`);
+console.log('QuestHud maxed: elements=%d', maxedHud.elements);
+mod.__store.data = payload;
 mod.__store.live = null;
 mod.__store.float = null;
 
@@ -169,6 +207,23 @@ const account = walk(views.AccountTab({ data: payload, t, reload: async () => {}
 console.log('AccountTab: elements=%d', account.elements);
 if (account.elements < 8) throw new Error('account tab rendered almost nothing');
 
+// 排行榜不该一上来就摆 11 个榜：默认 4 个主榜 + 一个「更多」，其余收在展开行里。
+const leader = walk(views.LeaderboardTab({ t, data: payload }));
+const boardChips = leader.chips || 0;
+console.log('LeaderboardTab: chips=%d', boardChips);
+if (boardChips !== 5) throw new Error(`leaderboard must start with 4 boards + 更多, got ${boardChips}`);
+if (leader.text.includes('board_season')) throw new Error('the overflow boards must start collapsed');
+
+// 每日任务：清单来自服务器，首屏先渲染标题与加载态，不能白屏。
+const quests = walk(views.QuestTab({ t, data: payload, reload: async () => {} }));
+console.log('QuestTab: elements=%d', quests.elements);
+if (quests.elements < 6) throw new Error('quest tab rendered almost nothing');
+if (!quests.text.includes('questsToday')) throw new Error('quest tab lost its title');
+
+// 外观页已移除：数据页只剩音效开关与音量，不再有主题/卡框/音效包格子。
+if ('LookPanel' in views) throw new Error('the wardrobe view must be gone');
+if ('SkinFx' in views) throw new Error('the skin particle layer must be gone');
+
 // 反破解入口：数据页必须有「破解」按钮，劝阻弹窗的五个阶段都要能渲染。
 const dash = walk(views.DashboardTab({ data: payload, t, reload: async () => {} }));
 if (!dash.text.includes('crackButton') && !dash.text.includes('crackModeOn')) {
@@ -176,6 +231,14 @@ if (!dash.text.includes('crackButton') && !dash.text.includes('crackModeOn')) {
 }
 for (const key of ['hudFx', 'hudFxLaser', 'hudFxFlow', 'hudFxColor', 'hudFxLine']) {
   if (!dash.text.includes(key)) throw new Error(`the dashboard lost the ${key} effect control`);
+}
+// 音效开关与音量搬到数据页：还在，但只剩开关 / 音量 / 试听。
+const dashText = dash.text.join(' ');
+for (const key of ['soundTitle', 'soundVolume', 'soundPreview', 'soundOn']) {
+  if (!dashText.includes(key)) throw new Error(`the dashboard lost the ${key} sound control`);
+}
+if (dashText.includes('lookTitle') || dashText.includes('frameTitle')) {
+  throw new Error('the dashboard still renders the removed wardrobe');
 }
 for (const stage of [1, 3, 5, 6]) {
   const dialog = walk(
@@ -249,8 +312,55 @@ if (wall.cards !== payload.achievements.length - secretItems.length) {
 if (wall.anchors !== wall.cards) {
   throw new Error(`expected a data-cq-ach anchor on every card, got ${wall.anchors || 0}/${wall.cards}`);
 }
+// 工具栏只留「排序 / 分类」两个下拉：别再退回一排 13 个文字胶囊。
+if ((wall.selects || 0) !== 2) throw new Error(`expected 2 dropdown filters, got ${wall.selects || 0}`);
+if ((wall.chips || 0) > 2) throw new Error(`the toolbar must not turn back into a chip wall (${wall.chips} chips)`);
 // Every visible card must show real badge art, not the emoji fallback.
 if (wall.images !== wall.cards) {
   throw new Error(`expected ${wall.cards} badge images, got ${wall.images}`);
 }
+
+// 清空本机破解内容：只有解锁后的「破解者」卡上才出现那颗按钮。
+const crackItem = {
+  id: 'easter_cracked',
+  name: '破解者',
+  desc: '劝了五次，门还是被打开了',
+  cond: '连续请求破解 6 次',
+  category: 'easter',
+  rarity: 'legendary',
+  icon: '🔓',
+  points: 6,
+  target: 6,
+  value: 6,
+  ratio: 1,
+  unlockedAt: Date.UTC(2026, 10, 20),
+};
+const crackReset = { armed: false, busy: false, note: null, run: () => {} };
+const crackCard = walk(views.AchievementCard({ item: crackItem, t, crackReset }));
+if (!crackCard.text.join(' ').includes('crackReset')) {
+  throw new Error('an unlocked crack card must offer the local reset button');
+}
+const lockedCrackCard = walk(
+  views.AchievementCard({ item: { ...crackItem, value: 3, ratio: 0.5, unlockedAt: null, secret: true }, t, crackReset }),
+);
+if (lockedCrackCard.text.join(' ').includes('crackReset')) {
+  throw new Error('a locked crack card must not offer the reset button');
+}
+const crackedDetail = walk(
+  views.AchievementDetail({
+    item: crackItem,
+    t,
+    data: { ...payload, crack: { ...(payload.crack || {}), reported: true } },
+    crackReset,
+    onClose: () => {},
+    onPick: () => {},
+    onPlayFilm: () => {},
+  }),
+);
+const crackDetailText = crackedDetail.text.join(' ');
+if (!crackDetailText.includes('crackResetHint')) throw new Error('the detail must explain what the reset clears');
+if (!crackDetailText.includes('crackReported')) {
+  throw new Error('the detail must say the server already keeps the record');
+}
+console.log('CrackReset: card button + detail action rendered');
 console.log('OK');

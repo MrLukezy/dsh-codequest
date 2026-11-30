@@ -234,6 +234,76 @@ try {
   const dshNoKey = await request('/auth/dsh', { method: 'POST', body: { contact: 'x@test.dev' } });
   assert(dshNoKey.status === 400 && dshNoKey.body.error === 'invalid_account', 'an upload without accountKey must be rejected');
 
+  // 每日任务下发：同一天稳定、换一天换一套、认不出的日期退回今天。
+  const questA = await request('/quests/daily?date=2026-12-02');
+  const questB = await request('/quests/daily?date=2026-12-02');
+  const questC = await request('/quests/daily?date=2026-12-03');
+  assert(questA.status === 200 && questA.body.ok, `quests/daily failed: ${JSON.stringify(questA.body)}`);
+  assert(questA.body.tasks.length === 4, `a day must ship 4 quests, got ${questA.body.tasks.length}`);
+  assert(
+    questA.body.tasks.every((task) => task.id.startsWith('2026-12-02:') && task.target > 0 && task.points > 0),
+    'every quest needs a dated id, a positive target and points',
+  );
+  assert(
+    JSON.stringify(questA.body.tasks) === JSON.stringify(questB.body.tasks),
+    'the same date must ship the same quests',
+  );
+  assert(
+    JSON.stringify(questA.body.tasks) !== JSON.stringify(questC.body.tasks),
+    'a different date must ship a different set',
+  );
+  const questBadDate = await request('/quests/daily?date=not-a-date');
+  assert(questBadDate.status === 200 && questBadDate.body.tasks.length === 4, 'an invalid date must fall back to today');
+
+  // 反破解留痕：匿名按 deviceId 记，登录了挂账号；清空本机也记一条 reset。
+  const anonymousCrack = await request('/crack', {
+    method: 'POST',
+    body: { kind: 'unlock', attempts: 6, unlockedAt: Date.now(), deviceId: 'anon-dev', deviceLabel: 'Linux · x64' },
+  });
+  assert(anonymousCrack.status === 200 && anonymousCrack.body.ok, `anonymous crack report failed: ${JSON.stringify(anonymousCrack.body)}`);
+
+  const noIdentity = await request('/crack', { method: 'POST', body: { kind: 'unlock', attempts: 6 } });
+  assert(
+    noIdentity.status === 400 && noIdentity.body.error === 'no_identity',
+    `a report with no account and no device must be refused: ${JSON.stringify(noIdentity.body)}`,
+  );
+  const badKind = await request('/crack', {
+    method: 'POST',
+    body: { kind: 'root', attempts: 6, deviceId: 'anon-dev' },
+  });
+  assert(badKind.status === 400 && badKind.body.error === 'invalid_kind', 'an unknown kind must be refused');
+
+  const userCrack = await request('/crack', {
+    method: 'POST',
+    token: tokenA,
+    body: { kind: 'unlock', attempts: 6, unlockedAt: Date.now(), deviceId: 'devA', deviceLabel: 'Windows · x64' },
+  });
+  assert(userCrack.status === 200, `account crack report failed: ${JSON.stringify(userCrack.body)}`);
+  const userReset = await request('/crack', {
+    method: 'POST',
+    token: tokenA,
+    body: { kind: 'reset', attempts: 6, deviceId: 'devA', deviceLabel: 'Windows · x64' },
+  });
+  assert(userReset.status === 200, `reset report failed: ${JSON.stringify(userReset.body)}`);
+
+  const stats = await request('/stats/public');
+  assert(stats.status === 200, 'stats/public failed');
+  assert(stats.body.cracked >= 2, `stats must count distinct crackers, got ${stats.body.cracked}`);
+
+  const adminHeaders = { 'x-admin-user': 'admin', 'x-admin-pass': 'test-admin-pass' };
+  const adminOverview = await fetch(`${base}/admin/overview`, { headers: adminHeaders }).then((r) => r.json());
+  assert(adminOverview.overview.cracked >= 2, `admin overview must show crackers: ${JSON.stringify(adminOverview.overview)}`);
+  assert(adminOverview.overview.crackResets >= 1, 'admin overview must count local resets');
+
+  const me = await request('/auth/me', { token: tokenA });
+  assert(me.status === 200 && me.body.user && me.body.user.id, `auth/me failed: ${JSON.stringify(me.body)}`);
+  const adminUser = await fetch(`${base}/admin/users/${me.body.user.id}`, { headers: adminHeaders }).then((r) => r.json());
+  assert(adminUser.ok === true, `admin user detail failed: ${JSON.stringify(adminUser)}`);
+  assert(adminUser.crack.events.length === 2, `admin must list both crack events: ${JSON.stringify(adminUser.crack)}`);
+  assert(adminUser.crack.resets === 1, 'admin must count the local reset');
+  assert(adminUser.crack.unlockedAt > 0, 'admin must keep the unlock timestamp after the local reset');
+  console.log('crack留痕:', JSON.stringify({ cracked: stats.body.cracked, resets: adminOverview.overview.crackResets }));
+
   console.log('server multi-device test: ok');
 } finally {
   child.kill();

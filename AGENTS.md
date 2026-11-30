@@ -28,8 +28,11 @@
 | 文件 | 作用 |
 | --- | --- |
 | `index.js` → `CRACK_REFUSALS = 5` / `POST /crack` | 服务端闸门，第 6 次写 `crack.unlockedAt` |
+| `index.js` → `POST /crack/reset` / `maybeReportCrack()` | 用户清空本机（收回成就、计数归零）+ 服务器留痕上报 |
 | `achievements.js` → `easter_cracked` | 隐藏成就「破解者」，metric 读 `crack.attempts` |
 | `client.js` → `CrackDialog` / `DashboardTab` | 5 段递进劝阻弹窗 + 配置页入口 |
+| `client.js` → `AchievementCard` / `AchievementDetail` | 「破解者」卡上的「清空本机破解」按钮（两次点击确认） |
+| `server/server.mjs` → `crack_events` / `POST /crack` | 留痕表：`unlock` / `reset` 两条时间线，Admin 里可查 |
 | `client.js` → `readCrackMode()` | 破解模式（只影响展示，不解锁任何成就） |
 
 更完整的说明见 `AI-NOTICE.md` 与 `README.md`「反破解约定」一节。
