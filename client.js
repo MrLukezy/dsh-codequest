@@ -2888,8 +2888,8 @@ body[data-ds-dark-theme] .cq-modalbox.cq-showbox{
   color:var(--cq-ink-soft);background:var(--cq-scrim);border:1px solid color-mix(in srgb,var(--cq-ink) 12%,transparent);
   backdrop-filter:blur(4px);border-radius:9px;padding:2px 7px}
 /* 顶部展位：徽记穿出卡边（负偏移），缎带压在下缘 */
-.cq-showhero{position:relative;flex:none;height:34%}
-.cq-showart{position:absolute;left:-52px;top:-50px;width:min(300px,88%);aspect-ratio:1;
+.cq-showhero{position:relative;flex:none;height:38%}
+.cq-showart{position:absolute;left:-62px;top:-58px;width:min(350px,89%);aspect-ratio:1;
   transform-style:preserve-3d;
   transform:translateZ(30px) rotateX(calc(var(--rx,0deg) * .6)) rotateY(calc(var(--ry,0deg) * .65));
   transition:transform .45s cubic-bezier(.22,.61,.36,1);will-change:transform}
@@ -2935,7 +2935,7 @@ body[data-ds-dark-theme] .cq-showicon{filter:drop-shadow(0 30px 34px rgba(0,0,0,
    才读得出「裹住」。带子本体画在 ::before 上（clip-path 是那条上拱的带子），
    文字单独放 .cq-ribbonink 做描金艺术字：宋体重字 + 四段渐变 + 深色描边 + 压边。
    注意 drop-shadow 必须给 .cq-ribbon（clip-path 会把 box-shadow 一起裁掉）。 */
-.cq-ribbon{position:absolute;left:-2.1%;top:56.3%;width:72.4%;aspect-ratio:255/44;z-index:6;
+.cq-ribbon{position:absolute;left:-2.8%;top:53.5%;width:83.5%;aspect-ratio:255/44;z-index:6;
   transform:rotate(-11deg);transform-origin:50% 50%;pointer-events:none;
   display:flex;align-items:center;justify-content:center;
   filter:drop-shadow(0 10px 13px rgba(30,18,4,.42)) drop-shadow(0 0 18px color-mix(in srgb,var(--cq-r) 30%,transparent))}
@@ -2974,7 +2974,7 @@ body[data-ds-dark-theme] .cq-ribbon{filter:drop-shadow(0 12px 15px rgba(0,0,0,.6
   animation:cqGiltSweep var(--cq-gstep,6.4s) cubic-bezier(.5,0,.5,1) infinite}
 @keyframes cqGiltSweep{from{background-position:160% 0}to{background-position:-70% 0}}
 /* 徽记背面那一截：被徽记挡住大半，只在右下探出一小段燕尾，颜色压到背面阴影里 */
-.cq-ribbonback{position:absolute;left:69.6%;top:47.5%;width:12.5%;aspect-ratio:44/34;z-index:0;
+.cq-ribbonback{position:absolute;left:80.9%;top:49.7%;width:14.6%;aspect-ratio:44/34;z-index:0;
   transform:rotate(-11deg);transform-origin:50% 50%;pointer-events:none;
   filter:drop-shadow(0 5px 8px rgba(8,4,0,.62))}
 .cq-ribbonback::before{content:'';position:absolute;inset:0;
