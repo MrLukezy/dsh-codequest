@@ -43,6 +43,23 @@ window.__ModuleLoader__.load({
         nextLevel: '距离下一级',
         maxed: '已满级',
         maxedHint: '{n} 级是终点；到顶后积分继续累计，等级不再变',
+        rulesOpen: '积分与等级规则',
+        rulesClose: '收起',
+        rulesTitle: '积分与等级规则',
+        rulesPointsTitle: '积分从哪来',
+        rulesBadges: '成就徽章：普通 {c} · 稀有 {r} · 史诗 {e} · 传奇 {l} 分，解锁即得、永久保留（{count} 枚共 {max} 分）',
+        rulesQuests: '每日任务：每天最多 {n} 条，单条 1–{max} 分，达标后手动领取，当天有效',
+        rulesTokens: 'Token 里程：累计每 {wan} 万 token 换 1 分，与 Token 榜同源（含缓存读），自动结算不用领',
+        rulesTotal: '三条相加就是总积分；积分只增不减（只有「清空本机破解」会收回彩蛋的那一枚）',
+        rulesLevelTitle: '等级怎么算',
+        rulesCurve: '每级门槛 = {base} + {step} × (等级 − 1) 分：首级 {base}，第 {max} 级要 {last} 分',
+        rulesCap: '满级 {max} 级，一共 {total} 分；到顶后积分继续累计（积分榜照排），等级不再涨、进度条钉满',
+        rulesTitles: '称号 {n} 档',
+        rulesGap: '满图鉴 {max} 分大约到 Lv.{level}，最后几级必须靠真实用量补',
+        upNext: '接下来',
+        progressTitle: '进度',
+        attrStatus: '状态',
+        attrDate: '解锁',
         pointsFromBadges: '徽章',
         pointsFromQuests: '任务',
         tokenMileage: 'Token 里程',
@@ -334,6 +351,23 @@ window.__ModuleLoader__.load({
         nextLevel: 'To next level',
         maxed: 'Max level',
         maxedHint: 'Level {n} is the end; points keep counting, the level does not',
+        rulesOpen: 'Points & level rules',
+        rulesClose: 'Close',
+        rulesTitle: 'Points & level rules',
+        rulesPointsTitle: 'Where points come from',
+        rulesBadges: 'Badges: common {c} · rare {r} · epic {e} · legendary {l} — paid on unlock and kept ({count} badges, {max} points)',
+        rulesQuests: 'Daily quests: up to {n} a day, 1–{max} points each, claimed after finishing, they reset daily',
+        rulesTokens: 'Token mileage: 1 point per {n} tokens, same counter as the Tokens board (cache reads included), settled automatically',
+        rulesTotal: 'The three add up to the total; points never go down (only clearing the local crack refunds that one badge)',
+        rulesLevelTitle: 'How levels work',
+        rulesCurve: 'Each level costs {base} + {step} × (level − 1): level 1 is {base}, level {max} asks for {last}',
+        rulesCap: 'Level {max} is the cap at {total} points; past it points keep adding up for the board, the level stops and the bar stays full',
+        rulesTitles: '{n} title tiers',
+        rulesGap: 'All badges together are {max} points ≈ Lv.{level}, so the last levels need real usage',
+        upNext: 'Up next',
+        progressTitle: 'Progress',
+        attrStatus: 'Status',
+        attrDate: 'Unlocked',
         pointsFromBadges: 'Badges',
         pointsFromQuests: 'Quests',
         tokenMileage: 'Token mileage',
@@ -695,6 +729,14 @@ function levelArtUrl(level) {
       const cut = pathname.lastIndexOf('/');
       const dir = cut >= 0 ? pathname.slice(0, cut + 1) : '/';
       return `${dir}dsh-codequest`;
+    }
+
+    /**
+     * 详情卡那张大图用 4K 增强过的徽章（`/iconhd`，由 `assets/icons-hd/` 提供）。
+     * 没有增强过的图会 404，img 的 onError 负责回落到原图，所以这里不做存在性判断。
+     */
+    function hdArtUrl(url) {
+      return typeof url === 'string' ? url.replace('/icon/', '/iconhd/') : url;
     }
 
     async function api(path, body) {
@@ -1908,6 +1950,22 @@ function synthesizeUiSound(packId, kind, opts) {
 .cq-pointssrc{opacity:.78;font-variant-numeric:tabular-nums;cursor:help}
 /* 满级徽标：60 级封顶后挂在「已满级」右边，金底深字，深浅主题都压得住。 */
 .cq-maxbadge{display:inline-block;margin-left:6px;padding:0 5px;border-radius:5px;font-size:9px;font-weight:800;letter-spacing:.06em;color:#3a2a00;background:linear-gradient(135deg,#ffd76a,#f2a93b);vertical-align:middle;cursor:help}
+/* 页头「!」：点开积分 / 等级规则。 */
+.cq-headblock{display:flex;flex-direction:column;gap:6px;min-width:0}
+.cq-rulesbtn{width:19px;height:19px;flex:none;border-radius:50%;border:1px solid var(--dsw-alias-border-l2,#e3e6eb);background:var(--dsw-alias-bg-layer-1,#fff);color:var(--dsw-alias-label-secondary,#5b6472);font:inherit;font-size:11px;font-weight:800;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.cq-rulesbtn:hover{border-color:var(--dsw-alias-brand-primary,var(--cqk-accent, #4d6bfe));color:var(--dsw-alias-brand-primary,var(--cqk-accent, #4d6bfe))}
+.cq-rulesbtn.on{border-color:transparent;background:var(--dsw-alias-brand-primary,var(--cqk-accent, #4d6bfe));color:#fff}
+.cq-rules{border:1px solid var(--dsw-alias-border-l2,#e3e6eb);border-radius:12px;background:var(--dsw-alias-bg-layer-1,#fff);padding:11px 13px;box-shadow:0 8px 22px rgba(16,20,32,.07)}
+.cq-ruleshead{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.cq-ruleshead b{font-size:12.5px;font-weight:750}
+.cq-rulesx{margin-left:auto;border:0;background:none;font:inherit;font-size:12px;color:var(--dsw-alias-label-secondary,#5b6472);cursor:pointer;padding:2px 4px}
+.cq-rulescols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:6px 22px}
+.cq-rulescol h4{margin:0 0 6px;font-size:12px;font-weight:750}
+.cq-rulescol ul{margin:0;padding-left:15px;display:flex;flex-direction:column;gap:4px}
+.cq-rulescol li{font-size:11.5px;line-height:1.6;color:var(--dsw-alias-label-secondary,#5b6472)}
+.cq-rulescol li b{color:var(--dsw-alias-label-primary,#1f2328)}
+/* 称号链按条不折行：不然「Lv.40 Token 之神」会被拆成两半。 */
+.cq-tier{white-space:nowrap}
 .cq-btn{border:1px solid var(--dsw-alias-border-l2,#e3e6eb);background:var(--dsw-alias-bg-layer-1,#fff);color:var(--dsw-alias-label-primary,#1f2328);border-radius:8px;padding:5px 12px;font:inherit;font-size:12px;cursor:pointer;transition:border-color .15s,background-color .15s}
 .cq-btn:hover{border-color:var(--dsw-alias-brand-primary,var(--cqk-accent, #4d6bfe))}
 .cq-btn:disabled{opacity:.5;cursor:default}
@@ -1917,7 +1975,10 @@ function synthesizeUiSound(packId, kind, opts) {
 /* 积分增加：旧进度先留一层虚影，再延迟把实条推上去。 */
 .cq-levelfill{position:relative;z-index:1;overflow:hidden}
 .cq-levelfill.growing{box-shadow:0 0 8px rgba(168,85,247,.55)}
-.cq-levelshine{position:absolute;top:-30%;bottom:-30%;left:-55%;width:42%;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(103,232,249,.35) 30%,rgba(255,255,255,.85) 50%,rgba(244,114,182,.35) 70%,rgba(255,255,255,0));transform:skewX(-18deg);animation:cqBarShine 2.8s cubic-bezier(.4,0,.2,1) infinite}
+/* 进度条高光：平时不出现，只有真的有进账（.growing）时从左扫一遍。
+   以前是 2.8s 无限循环，看起来永远在「涨」，反而让真涨的那一下没有辨识度。 */
+.cq-levelshine{position:absolute;top:-30%;bottom:-30%;left:-55%;width:42%;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(103,232,249,.35) 30%,rgba(255,255,255,.85) 50%,rgba(244,114,182,.35) 70%,rgba(255,255,255,0));transform:skewX(-18deg)}
+.cq-levelfill.growing .cq-levelshine{animation:cqBarShine .95s cubic-bezier(.4,0,.2,1) 1}
 @keyframes cqBarShine{0%{left:-55%;opacity:0}10%{opacity:1}88%{left:115%;opacity:1}100%{left:115%;opacity:0}}
 .cq-levelhead{position:absolute;top:50%;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;z-index:2;transform:translateY(-50%);pointer-events:none;background:radial-gradient(circle,#fff 0 28%,rgba(196,181,253,.9) 45%,transparent 72%);animation:cqBarHead .9s ease-out forwards}
 @keyframes cqBarHead{0%{opacity:0;transform:translateY(-50%) scale(.4)}25%{opacity:1}100%{opacity:0;transform:translateY(-50%) scale(1.6)}}
@@ -2042,7 +2103,6 @@ function synthesizeUiSound(packId, kind, opts) {
 .cq-card{cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.3,1),box-shadow .22s ease,border-color .22s ease}
 .cq-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--cq-r) 70%,transparent);box-shadow:0 10px 26px color-mix(in srgb,var(--cq-r) 26%,transparent)}
 .cq-card::after{content:'';position:absolute;top:0;left:-45%;width:45%;height:100%;pointer-events:none;opacity:0;transform:skewX(-14deg);background:linear-gradient(105deg,transparent,rgba(255,255,255,.62),transparent)}
-.cq-card:hover::after{opacity:1;animation:cqShine .85s ease-out}
 @keyframes cqShine{from{left:-45%}to{left:115%}}
 .cq-card.on .cq-icon{box-shadow:0 0 0 2px color-mix(in srgb,var(--cq-r) 50%,transparent),0 5px 16px color-mix(in srgb,var(--cq-r) 28%,transparent)}
 .cq-card:hover .cq-icon{transform:scale(1.06)}
@@ -2559,20 +2619,16 @@ html.cq-has-bar #root{padding-bottom:var(--cq-bar-h,40px);box-sizing:border-box}
 @media (prefers-reduced-motion:reduce){.cq-card[data-r="epic"]::before,.cq-card[data-r="legendary"]::before{animation:none;opacity:0}}
 /* 卡面内容压在镭射层之上 */
 .cq-card>div{position:relative;z-index:2}
-/* 分层镭射卡：指针位置只驱动彩虹箔（--px/--py）与高光强度（--hyp）。
-   卡面不跟指针倾斜——一倾斜插画就像在扭头看鼠标，转向效果只留给详情弹窗的徽记。
-   强度由稀有度写入 --holo-k，锁住的卡不参与。素材公式参考 prism-holo-pack。 */
-.cq-card{--holo-k:0;--px:50;--py:50;--hyp:0}
-.cq-holo,.cq-glare{position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .22s ease}
+/* 静态镭射箔：彩虹箔与高光按稀有度固定强度铺在卡上，指针进来也不再变化。
+   强度由 --holo-k 写入（--px/--py 只决定斜纹与光斑的位置，默认居中），锁住的卡不参与。
+   素材公式参考 prism-holo-pack。 */
+.cq-card{--holo-k:0;--px:50;--py:50}
+.cq-holo,.cq-glare{position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit}
 .cq-holo{background:repeating-linear-gradient(112deg,#ff75a8 0%,#ffd166 5%,#9eff87 10%,#66e3ff 15%,#9c8aff 20%,#ff75a8 25%)
   calc(var(--px) * 1%) calc(var(--py) * 1%) / 420% 420%;mix-blend-mode:color-dodge;
-  filter:brightness(.78) contrast(1.4) saturate(1.35)}
+  filter:brightness(.78) contrast(1.4) saturate(1.35);opacity:calc(var(--holo-k) * .18)}
 .cq-glare{background:radial-gradient(150px 150px at calc(var(--px) * 1%) calc(var(--py) * 1%),rgba(255,255,255,.62),transparent 68%);
-  mix-blend-mode:screen}
-.cq-card.holo .cq-holo{opacity:calc(var(--holo-k) * (.18 + var(--hyp) * .72))}
-.cq-card.holo .cq-glare{opacity:calc(var(--holo-k) * (.12 + var(--hyp) * .5))}
-/* 镭射已经跟手了，就别再叠原来那道一次性扫光 */
-.cq-card.holo::after{opacity:0!important;animation:none!important}
+  mix-blend-mode:screen;opacity:calc(var(--holo-k) * .1)}
 @media (prefers-reduced-motion:reduce){.cq-holo,.cq-glare{display:none}}
 /* 竖版收藏卡：3:4.3，上半插画、下半信息；卡面不开 overflow:hidden，
    否则 preserve-3d 会被压平成 2D，图标与文字的视差就没了。 */
@@ -2600,9 +2656,6 @@ html.cq-has-bar #root{padding-bottom:var(--cq-bar-h,40px);box-sizing:border-box}
 .cq-cardbody .cq-prog{margin-top:auto}
 .cq-cardbody .cq-meta{margin-top:4px;font-size:9px}
 .cq-secretcard{flex-direction:row;align-items:center;gap:10px;aspect-ratio:auto;min-height:150px;padding:12px}
-/* 悬停兜底：脚本没跑也有静态箔（:not 让位给跟手的 .holo）。整卡不倾斜。 */
-.cq-card:not(.holo):hover .cq-holo{opacity:calc(var(--holo-k) * .34)}
-.cq-card:not(.holo):hover .cq-glare{opacity:calc(var(--holo-k) * .22)}
 /* 音效：音量条一行 */
 .cq-soundrow{display:flex;align-items:center;gap:8px;margin-top:8px}
 .cq-soundvol{flex:1;min-width:120px;height:4px;border-radius:999px;-webkit-appearance:none;appearance:none;
@@ -2620,189 +2673,508 @@ html.cq-has-bar #root{padding-bottom:var(--cq-bar-h,40px);box-sizing:border-box}
 .cq-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .cq-card{position:relative;display:flex;flex-direction:column;overflow:hidden;
   aspect-ratio:1/1.42;padding:0;border-radius:10px;
-  border:1px solid color-mix(in srgb,var(--cq-r) 24%,#232732);color:#eef1f6;
+  border:1px solid var(--cq-card-edge);color:var(--cq-ink);
+  background:
+    radial-gradient(112% 66% at 50% 14%,color-mix(in srgb,var(--cq-r) 16%,transparent),transparent 64%),
+    radial-gradient(86% 54% at 14% 96%,color-mix(in srgb,var(--cq-r) 9%,transparent),transparent 72%),
+    linear-gradient(180deg,#fffdf8 0%,#f8f2e8 56%,#efe6d6 100%);
+  box-shadow:0 6px 16px rgba(70,54,28,.16),inset 0 0 0 1px rgba(255,255,255,.7)}
+.cq-card.locked{border-style:solid;border-color:color-mix(in srgb,var(--cq-r) 18%,rgba(70,58,36,.2))}
+.cq-card.on{border-color:color-mix(in srgb,var(--cq-r) 52%,var(--cq-card-edge));
+  box-shadow:0 8px 20px color-mix(in srgb,var(--cq-r) 18%,rgba(70,54,28,.2)),inset 0 0 0 1px rgba(255,255,255,.7)}
+.cq-card:hover{box-shadow:0 14px 28px color-mix(in srgb,var(--cq-r) 22%,rgba(70,54,28,.24)),inset 0 0 0 1px rgba(255,255,255,.8)}
+/* 插画层：占满上半张卡，徽记居中浮起 */
+.cq-cardart{position:relative;flex:1;min-height:0;z-index:1;display:flex;align-items:center;justify-content:center;padding:10px 10px 2px}
+/* 徽记悬空：不套圆角方块底盘、不描边，投影沿着圆形 alpha 走（跟详情弹窗一致）。
+   小卡只留一圈克制的投影：墙上几百张卡同时亮起来会糊成一片，辉光留给详情卡。 */
+.cq-card .cq-icon{position:relative;width:76%;height:auto;aspect-ratio:1;border-radius:50%;overflow:hidden;
+  background:none;box-shadow:none;
+  filter:drop-shadow(0 10px 14px rgba(70,52,22,.32))
+    drop-shadow(0 0 16px color-mix(in srgb,var(--cq-r) 26%,transparent))}
+.cq-card .cq-icon span{font-size:30px;line-height:1}
+.cq-card.locked .cq-icon{opacity:.58;filter:grayscale(.6) drop-shadow(0 8px 12px rgba(70,52,22,.24))}
+.cq-lock{right:7px;top:7px;bottom:auto;font-size:9px;padding:2px 4px;border-radius:6px;
+  background:color-mix(in srgb,var(--cq-card-edge) 30%,#00000010);color:var(--cq-ink-soft)}
+/* 暗角：盖住插画下半与文字区，名字和数字才压得住（浅色主题改成一圈奶白雾） */
+.cq-cardshade{position:absolute;left:0;right:0;bottom:0;height:58%;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,253,248,0) 0%,rgba(255,253,248,.5) 34%,rgba(253,248,239,.88) 70%,rgba(252,246,236,.97) 100%)}
+/* 文字层：在流内贴底，三行数据永远不会被卡片裁掉 */
+.cq-cardfoot{position:relative;z-index:3;flex:none;
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 8px 8px}
+.cq-cardfoot .cq-cname{max-width:100%;font-size:11.5px;font-weight:800;line-height:1.35;text-align:center;
+  color:color-mix(in srgb,var(--cq-r) 55%,#3a2a10);
+  text-shadow:0 1px 0 rgba(255,255,255,.7);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cq-card.locked .cq-cardfoot .cq-cname{color:color-mix(in srgb,var(--cq-ink) 62%,transparent);text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.cq-cmeta{display:flex;align-items:center;gap:4px;font-size:9px;line-height:1.2;color:var(--cq-ink-soft)}
+.cq-mtag{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:76px}
+.cq-mdot{flex:none;width:2px;height:2px;border-radius:50%;background:color-mix(in srgb,var(--cq-ink) 30%,transparent)}
+.cq-cardstats{width:100%;margin-top:3px;padding-top:3px;border-top:1px solid color-mix(in srgb,var(--cq-ink) 10%,transparent)}
+.cq-card.locked .cq-cardstats{opacity:.72}
+.cq-statrow{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:1.5px 0;
+  font-size:9px;line-height:1.4;color:var(--cq-ink-dim);white-space:nowrap}
+.cq-statrow+.cq-statrow{border-top:1px dashed color-mix(in srgb,var(--cq-ink) 10%,transparent)}
+.cq-statrow b{font-weight:700;color:var(--cq-ink);font-variant-numeric:tabular-nums;
+  overflow:hidden;text-overflow:ellipsis}
+.cq-card .cq-crackreset{color:var(--cq-ink-soft);border-color:color-mix(in srgb,var(--cq-ink) 20%,transparent)}
+.cq-card .cq-crackreset:hover{color:#8a4a08;border-color:rgba(180,120,40,.5);background:rgba(245,180,90,.24)}
+/* 深色主题：整张卡切回深底 + 亮字（同一套令牌，只换值） */
+body[data-ds-dark-theme] .cq-card{
+  --cq-card-edge: color-mix(in srgb,var(--cq-r) 24%,#232732);
+  --cq-ink: #eef1f6;
+  --cq-ink-soft: rgba(255,255,255,.5);
+  --cq-ink-dim: rgba(255,255,255,.44);
+  color:var(--cq-ink);
   background:
     radial-gradient(112% 66% at 50% 14%,color-mix(in srgb,var(--cq-r) 42%,transparent),transparent 64%),
     radial-gradient(86% 54% at 14% 96%,color-mix(in srgb,var(--cq-r) 20%,transparent),transparent 72%),
     linear-gradient(180deg,#1a1e28 0%,#11141b 56%,#0a0c11 100%);
   box-shadow:0 8px 20px rgba(8,10,16,.34),inset 0 0 0 1px rgba(255,255,255,.03)}
-.cq-card.locked{border-style:solid;border-color:rgba(255,255,255,.07)}
-.cq-card.on{border-color:color-mix(in srgb,var(--cq-r) 58%,transparent);
+body[data-ds-dark-theme] .cq-card.locked{border-color:rgba(255,255,255,.07)}
+body[data-ds-dark-theme] .cq-card.on{
+  border-color:color-mix(in srgb,var(--cq-r) 58%,transparent);
   box-shadow:0 10px 24px color-mix(in srgb,var(--cq-r) 24%,rgba(8,10,16,.42)),inset 0 0 0 1px rgba(255,255,255,.04)}
-.cq-card:hover{box-shadow:0 16px 32px color-mix(in srgb,var(--cq-r) 28%,rgba(8,10,16,.5)),inset 0 0 0 1px rgba(255,255,255,.06)}
-/* 插画层：占满上半张卡，徽记居中浮起 */
-.cq-cardart{position:relative;flex:1;min-height:0;z-index:1;display:flex;align-items:center;justify-content:center;padding:10px 10px 2px}
-/* 徽记悬空：不套圆角方块底盘、不描边，投影沿着圆形 alpha 走（跟详情弹窗一致） */
-.cq-card .cq-icon{position:relative;width:76%;height:auto;aspect-ratio:1;border-radius:50%;overflow:hidden;
-  background:none;box-shadow:none;
-  filter:drop-shadow(0 10px 15px rgba(0,0,0,.52))
-    drop-shadow(0 0 18px color-mix(in srgb,var(--cq-r) 34%,transparent))}
-.cq-card .cq-icon span{font-size:30px;line-height:1}
-.cq-card.locked .cq-icon{opacity:.58;filter:grayscale(.6) drop-shadow(0 8px 14px rgba(0,0,0,.42))}
-.cq-lock{right:7px;top:7px;bottom:auto;font-size:9px;padding:2px 4px;border-radius:6px;
-  background:rgba(12,14,20,.66);color:#cfd5e0}
-/* 暗角：盖住插画下半与文字区，名字和数字才压得住 */
-.cq-cardshade{position:absolute;left:0;right:0;bottom:0;height:58%;z-index:2;pointer-events:none;
+body[data-ds-dark-theme] .cq-card:hover{
+  box-shadow:0 16px 32px color-mix(in srgb,var(--cq-r) 28%,rgba(8,10,16,.5)),inset 0 0 0 1px rgba(255,255,255,.06)}
+body[data-ds-dark-theme] .cq-card .cq-icon{
+  filter:drop-shadow(0 10px 15px rgba(0,0,0,.52)) drop-shadow(0 0 18px color-mix(in srgb,var(--cq-r) 34%,transparent))}
+body[data-ds-dark-theme] .cq-card.locked .cq-icon{
+  filter:grayscale(.6) drop-shadow(0 8px 14px rgba(0,0,0,.42))}
+body[data-ds-dark-theme] .cq-lock{background:rgba(12,14,20,.66);color:#cfd5e0}
+body[data-ds-dark-theme] .cq-cardshade{
   background:linear-gradient(180deg,rgba(6,8,12,0) 0%,rgba(6,8,12,.5) 34%,rgba(6,8,12,.86) 70%,rgba(6,8,12,.96) 100%)}
-/* 文字层：在流内贴底，三行数据永远不会被卡片裁掉 */
-.cq-cardfoot{position:relative;z-index:3;flex:none;
-  display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 8px 8px}
-.cq-cardfoot .cq-cname{max-width:100%;font-size:11.5px;font-weight:800;line-height:1.35;text-align:center;
-  color:#f2d8a2;text-shadow:0 1px 0 rgba(0,0,0,.7),0 0 14px color-mix(in srgb,var(--cq-r) 42%,transparent);
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cq-card.locked .cq-cardfoot .cq-cname{color:#c9cedb;text-shadow:0 1px 0 rgba(0,0,0,.6)}
-.cq-cmeta{display:flex;align-items:center;gap:4px;font-size:9px;line-height:1.2;color:rgba(255,255,255,.5)}
-.cq-mtag{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:76px}
-.cq-mdot{flex:none;width:2px;height:2px;border-radius:50%;background:rgba(255,255,255,.32)}
-.cq-cardstats{width:100%;margin-top:3px;padding-top:3px;border-top:1px solid rgba(255,255,255,.07)}
-.cq-card.locked .cq-cardstats{opacity:.72}
-.cq-statrow{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:1.5px 0;
-  font-size:9px;line-height:1.4;color:rgba(255,255,255,.44);white-space:nowrap}
-.cq-statrow+.cq-statrow{border-top:1px dashed rgba(255,255,255,.07)}
-.cq-statrow b{font-weight:700;color:rgba(255,255,255,.88);font-variant-numeric:tabular-nums;
-  overflow:hidden;text-overflow:ellipsis}
-.cq-card .cq-crackreset{color:rgba(255,255,255,.66);border-color:rgba(255,255,255,.2)}
-.cq-card .cq-crackreset:hover{color:#ffd9a8;border-color:rgba(255,200,140,.5);background:rgba(180,83,9,.24)}
+body[data-ds-dark-theme] .cq-cardfoot .cq-cname{
+  color:#f2d8a2;text-shadow:0 1px 0 rgba(0,0,0,.7),0 0 14px color-mix(in srgb,var(--cq-r) 42%,transparent)}
+body[data-ds-dark-theme] .cq-card.locked .cq-cardfoot .cq-cname{color:#c9cedb;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+body[data-ds-dark-theme] .cq-cmeta{color:rgba(255,255,255,.5)}
+body[data-ds-dark-theme] .cq-mdot{background:rgba(255,255,255,.32)}
+body[data-ds-dark-theme] .cq-cardstats{border-top-color:rgba(255,255,255,.07)}
+body[data-ds-dark-theme] .cq-statrow{color:rgba(255,255,255,.44)}
+body[data-ds-dark-theme] .cq-statrow+.cq-statrow{border-top-color:rgba(255,255,255,.07)}
+body[data-ds-dark-theme] .cq-statrow b{color:rgba(255,255,255,.88)}
+body[data-ds-dark-theme] .cq-card .cq-crackreset{color:rgba(255,255,255,.66);border-color:rgba(255,255,255,.2)}
+body[data-ds-dark-theme] .cq-card .cq-crackreset:hover{color:#ffd9a8;border-color:rgba(255,200,140,.5);background:rgba(180,83,9,.24)}
 /* 详情弹窗 = 同一张道具卡的背面：同样的深色卡面、同样的稀有度光，
    只换底色不改结构（推进器/条件/下一张/分享都还在）。 */
-.cq-modalbox{border:1px solid color-mix(in srgb,var(--cq-r) 42%,#2a2f3c);color:#eef1f6;
+.cq-modalbox:not(.cq-showbox){border:1px solid color-mix(in srgb,var(--cq-r) 42%,#2a2f3c);color:#eef1f6;
   background:
     radial-gradient(120% 54% at 50% 0%,color-mix(in srgb,var(--cq-r) 36%,transparent),transparent 62%),
     linear-gradient(180deg,#1a1e28 0%,#11141b 58%,#0a0c11 100%);
   box-shadow:0 30px 70px rgba(6,8,12,.55),inset 0 0 0 1px rgba(255,255,255,.04)}
-.cq-modalbox .cq-modaltitle{color:#f2d8a2}
-.cq-modalbox .cq-modaldesc{color:rgba(255,255,255,.82)}
-.cq-modalbox .cq-modalx{color:rgba(255,255,255,.55)}
-.cq-modalbox .cq-modalx:hover{color:#fff}
-.cq-modalbox .cq-detailmeta{color:rgba(255,255,255,.52)}
-.cq-modalbox .cq-detailstats{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
-.cq-modalbox .cq-detailstats .cq-statrow{color:rgba(255,255,255,.46)}
-.cq-modalbox .cq-detailstats .cq-statrow+.cq-statrow{border-top-color:rgba(255,255,255,.08)}
-.cq-modalbox .cq-detailstats .cq-statrow b{color:rgba(255,255,255,.9)}
-.cq-modalbox .cq-modalsection{border-top-color:rgba(255,255,255,.08)}
-.cq-modalbox .cq-modallabel{color:rgba(255,255,255,.46)}
-.cq-modalbox .cq-modallabel b{color:rgba(255,255,255,.9)}
-.cq-modalbox .cq-modalvalue{color:rgba(255,255,255,.9)}
-.cq-modalbox .cq-modalnote{color:rgba(255,255,255,.5)}
-.cq-modalbox .cq-ring .bg{stroke:rgba(255,255,255,.14)}
-.cq-modalbox .cq-ringtext b{color:#fff}
-.cq-modalbox .cq-ringtext span{color:rgba(255,255,255,.5)}
-.cq-modalbox .cq-nextrow{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:#eef1f6}
-.cq-modalbox .cq-nextrow .pc{color:rgba(255,255,255,.5)}
-.cq-modalbox .cq-footstat{border-color:rgba(255,255,255,.12);color:rgba(255,255,255,.5)}
-.cq-modalbox .cq-footstat b{color:rgba(255,255,255,.88)}
-.cq-modalbox .cq-btn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:rgba(255,255,255,.88)}
-.cq-modalbox .cq-btn:hover{border-color:color-mix(in srgb,var(--cq-r) 55%,transparent);background:rgba(255,255,255,.1)}
-.cq-modalbox .cq-chip{border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.7)}
-.cq-modalbox .cq-cracksec{border-top-color:rgba(255,255,255,.08)}
-.cq-modalbox .cq-crackreset{color:rgba(255,255,255,.62);border-color:rgba(255,255,255,.2)}
-.cq-modalbox .cq-crackreset:hover{color:#ffd9a8;border-color:rgba(255,200,140,.5);background:rgba(180,83,9,.24)}
-.cq-modalbox .cq-crackreported{color:#7ee2b8}
-.cq-modalbox .cq-sharelink{color:color-mix(in srgb,var(--cqk-accent,#4d6bfe) 60%,#ffffff)}
-.cq-modalbox .cq-input{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.88)}
-.cq-modalbox .cq-input::placeholder{color:rgba(255,255,255,.4)}
-/* ── 详情 = 一张立起来的闪卡 ─────────────────────────────────────────
-   布局：大图（占卡面一半以上）→ 艺术字标题 → 元信息 → 三行数据 → 进度条
-   → 条件一行 → 操作按钮。指针在弹窗里移动时，整组景深（辉光 / 地面投影 / 徽记）
-   按位置轻微倾斜，徽记比外层多吃一点角度；镭射彩虹箔与高光跟着指针走
-   （--px/--py/--hyp），离开时缓动回正。 */
+.cq-modalbox:not(.cq-showbox) .cq-modaltitle{color:#f2d8a2}
+.cq-modalbox:not(.cq-showbox) .cq-modaldesc{color:rgba(255,255,255,.82)}
+.cq-modalbox:not(.cq-showbox) .cq-modalx{color:rgba(255,255,255,.55)}
+.cq-modalbox:not(.cq-showbox) .cq-modalx:hover{color:#fff}
+.cq-modalbox:not(.cq-showbox) .cq-detailmeta{color:rgba(255,255,255,.52)}
+.cq-modalbox:not(.cq-showbox) .cq-detailstats{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
+.cq-modalbox:not(.cq-showbox) .cq-detailstats .cq-statrow{color:rgba(255,255,255,.46)}
+.cq-modalbox:not(.cq-showbox) .cq-detailstats .cq-statrow+.cq-statrow{border-top-color:rgba(255,255,255,.08)}
+.cq-modalbox:not(.cq-showbox) .cq-detailstats .cq-statrow b{color:rgba(255,255,255,.9)}
+.cq-modalbox:not(.cq-showbox) .cq-modalsection{border-top-color:rgba(255,255,255,.08)}
+.cq-modalbox:not(.cq-showbox) .cq-modallabel{color:rgba(255,255,255,.46)}
+.cq-modalbox:not(.cq-showbox) .cq-modallabel b{color:rgba(255,255,255,.9)}
+.cq-modalbox:not(.cq-showbox) .cq-modalvalue{color:rgba(255,255,255,.9)}
+.cq-modalbox:not(.cq-showbox) .cq-modalnote{color:rgba(255,255,255,.5)}
+.cq-modalbox:not(.cq-showbox) .cq-ring .bg{stroke:rgba(255,255,255,.14)}
+.cq-modalbox:not(.cq-showbox) .cq-ringtext b{color:#fff}
+.cq-modalbox:not(.cq-showbox) .cq-ringtext span{color:rgba(255,255,255,.5)}
+.cq-modalbox:not(.cq-showbox) .cq-nextrow{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:#eef1f6}
+.cq-modalbox:not(.cq-showbox) .cq-nextrow .pc{color:rgba(255,255,255,.5)}
+.cq-modalbox:not(.cq-showbox) .cq-footstat{border-color:rgba(255,255,255,.12);color:rgba(255,255,255,.5)}
+.cq-modalbox:not(.cq-showbox) .cq-footstat b{color:rgba(255,255,255,.88)}
+.cq-modalbox:not(.cq-showbox) .cq-btn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:rgba(255,255,255,.88)}
+.cq-modalbox:not(.cq-showbox) .cq-btn:hover{border-color:color-mix(in srgb,var(--cq-r) 55%,transparent);background:rgba(255,255,255,.1)}
+.cq-modalbox:not(.cq-showbox) .cq-chip{border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.7)}
+.cq-modalbox:not(.cq-showbox) .cq-cracksec{border-top-color:rgba(255,255,255,.08)}
+.cq-modalbox:not(.cq-showbox) .cq-crackreset{color:rgba(255,255,255,.62);border-color:rgba(255,255,255,.2)}
+.cq-modalbox:not(.cq-showbox) .cq-crackreset:hover{color:#ffd9a8;border-color:rgba(255,200,140,.5);background:rgba(180,83,9,.24)}
+.cq-modalbox:not(.cq-showbox) .cq-crackreported{color:#7ee2b8}
+.cq-modalbox:not(.cq-showbox) .cq-sharelink{color:color-mix(in srgb,var(--cqk-accent,#4d6bfe) 60%,#ffffff)}
+.cq-modalbox:not(.cq-showbox) .cq-input{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.88)}
+.cq-modalbox:not(.cq-showbox) .cq-input::placeholder{color:rgba(255,255,255,.4)}
+/* ── 详情 = 一张竖版 1:2 的展品卡 ─────────────────────────────────────
+   结构（自上而下）：巨型徽记压左上角并穿过卡边 → 斜挂稀有度缎带 → 金线菱形
+   分隔 → 居中描金标题 / 条件 / 装饰小标 → 两列四行属性 → 菱形进度 →
+   两条阶段卡 → 竖排动作。卡片宽高锁死 1:2（aspect-ratio:1/2），高度只允许
+   被视口压矮，不允许比 1:2 更高。
+   两套底板：默认（DSH 浅色主题）是象牙白卡面 + 深墨字；body[data-ds-dark-theme]
+   下切成深色卡面 + 亮字。两套共用同一批令牌（--cq-card-* / --cq-ink-* / --cq-frame-*），
+   下面的规则只写令牌，不写死颜色。
+   所有金色由稀有度变量 --cq-r 派生：--cq-r-soft（亮）/ --cq-r-deep（暗）/ --cq-t1..t4
+   （标题渐变四档），所以传说走琥珀、史诗走紫、稀就走蓝、普通走石板灰。
+   指针在卡里移动时整组景深轻微倾斜、徽记多吃一点角度（只写 --rx/--ry），
+   离开时缓动回正；徽记上不叠镭射箔。
+   外壳必须 overflow:visible：徽记要出框，而且滚动容器会把 preserve-3d 拍平。 */
 .cq-modal{perspective:1500px}
-.cq-modalbox.cq-showbox{width:min(340px,100%);max-height:92vh;overflow:visible;padding:0 0 14px;
-  border-radius:18px;transform-style:preserve-3d}
-.cq-showbox .cq-modalx{position:absolute;right:8px;top:6px;z-index:9;font-size:15px;
-  background:rgba(10,12,16,.4);border-radius:8px;padding:2px 6px}
-/* 大图 */
-/* 大图：不套方块底盘、不描边——徽记本身是圆形的，直接让它浮起来。
-   三层景深：最外层大辉光（-30px）→ 内层光晕（+4px）→ 地面投影 → 徽记（+56px），
-   指针倾斜时三层拉开视差，才是「立起来」的立体感。 */
-.cq-showart{position:relative;display:flex;align-items:center;justify-content:center;
-  height:336px;padding:6px 0 0;transform-style:preserve-3d;
-  /* 整组景深吃六成倾斜角（±3.6° / ±4.5°）：倾斜时辉光与地面投影跟着一起错位，
-     看起来是一组立体模型在转，而不是一张圆盘自己扭头。 */
+.cq-modalbox.cq-showbox{position:relative;box-sizing:border-box;width:min(392px,calc(100vw - 32px));
+  aspect-ratio:1/2;max-height:94vh;display:flex;flex-direction:column;justify-content:space-between;
+  padding:0 20px 18px;border-radius:20px;overflow:visible;transform-style:preserve-3d;
+  --cq-r-soft: color-mix(in srgb,var(--cq-r) 38%,#ffffff);
+  --cq-r-deep: color-mix(in srgb,var(--cq-r) 74%,#1d1408);
+  --cq-t1: color-mix(in srgb,var(--cq-r) 52%,#3a2a10);
+  --cq-t2: color-mix(in srgb,var(--cq-r) 82%,#2a1c08);
+  --cq-t3: color-mix(in srgb,var(--cq-r) 94%,#120c02);
+  --cq-t4: color-mix(in srgb,var(--cq-r) 70%,#120c02);
+  --cq-ink: #17140e;
+  --cq-ink-soft: rgba(38,32,22,.66);
+  --cq-ink-dim: rgba(38,32,22,.44);
+  --cq-ink-strong: #0c0a06;
+  --cq-card-edge: color-mix(in srgb,var(--cq-r) 34%,#c9bda5);
+  --cq-frame: color-mix(in srgb,var(--cq-r) 44%,#a98c4f);
+  --cq-hair: color-mix(in srgb,var(--cq-r) 40%,rgba(70,58,36,.35));
+  --cq-track: rgba(46,38,24,.14);
+  --cq-chip-bg: rgba(255,255,255,.86);
+  --cq-chip-edge: color-mix(in srgb,var(--cq-r) 30%,rgba(70,58,36,.22));
+  --cq-glow: color-mix(in srgb,var(--cq-r) 24%,transparent);
+  --cq-scrim: color-mix(in srgb,var(--cq-ink) 8%,#ffffff);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E") repeat 0 0/180px 180px,
+    radial-gradient(115% 48% at 26% 0%, color-mix(in srgb,var(--cq-r) 20%,transparent), transparent 62%),
+    radial-gradient(95% 46% at 80% 98%, rgba(120,96,54,.16), transparent 72%),
+    linear-gradient(178deg,#fffefb 0%,#fdfaf4 46%,#f4ecdd 100%);
+  border:2px solid var(--cq-card-edge);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.75),
+    inset 0 0 60px rgba(120,96,54,.12),
+    0 22px 48px rgba(64,48,22,.26),
+    0 0 54px var(--cq-glow)}
+/* 深色主题：同一套令牌换成深色卡面 + 亮字 + 稀有度暖光 */
+body[data-ds-dark-theme] .cq-modalbox.cq-showbox{
+  --cq-r-soft: color-mix(in srgb,var(--cq-r) 46%,#ffffff);
+  --cq-r-deep: color-mix(in srgb,var(--cq-r) 66%,#0b0803);
+  --cq-t1: color-mix(in srgb,var(--cq-r) 10%,#fffdf4);
+  --cq-t2: color-mix(in srgb,var(--cq-r) 40%,#fbe9c6);
+  --cq-t3: var(--cq-r);
+  --cq-t4: color-mix(in srgb,var(--cq-r) 74%,#2a1a06);
+  --cq-ink: #fff8ec;
+  --cq-ink-soft: rgba(255,244,226,.62);
+  --cq-ink-dim: rgba(255,244,226,.42);
+  --cq-ink-strong: #fffdf7;
+  --cq-card-edge: color-mix(in srgb,var(--cq-r) 40%,rgba(255,255,255,.14));
+  --cq-frame: color-mix(in srgb,var(--cq-r) 55%,#dcb877);
+  --cq-hair: color-mix(in srgb,var(--cq-r) 44%,rgba(255,255,255,.2));
+  --cq-track: rgba(0,0,0,.55);
+  --cq-chip-bg: rgba(255,255,255,.055);
+  --cq-chip-edge: color-mix(in srgb,var(--cq-r) 34%,rgba(255,255,255,.12));
+  --cq-glow: color-mix(in srgb,var(--cq-r) 26%,transparent);
+  --cq-scrim: rgba(10,12,18,.55);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.018'/%3E%3C/svg%3E") repeat 0 0/180px 180px,
+    radial-gradient(115% 48% at 26% 0%, color-mix(in srgb,var(--cq-r) 26%,transparent), transparent 62%),
+    radial-gradient(95% 46% at 80% 98%, rgba(0,0,0,.72), transparent 72%),
+    linear-gradient(178deg,#101019 0%,#09080b 40%,#050506 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.045),
+    inset 0 0 70px rgba(0,0,0,.6),
+    0 26px 60px rgba(0,0,0,.6),
+    0 0 60px var(--cq-glow)}
+/* 内嵌金框：距卡边 9px 的一圈细金线，是最容易被读成"典藏卡"的一笔 */
+.cq-showbox::before{content:'';position:absolute;inset:9px;border-radius:13px;pointer-events:none;z-index:1;
+  border:2px solid var(--cq-frame);opacity:.5;box-shadow:inset 0 0 22px rgba(0,0,0,.18)}
+/* 四角金线小角标：金框折角处各压一小段，像装裱过的卡（不是巴洛克卷草） */
+.cq-showbox::after{content:'';position:absolute;inset:3px;border-radius:17px;pointer-events:none;z-index:1;
+  --ck: var(--cq-frame);
+  background:
+    linear-gradient(90deg,var(--ck),transparent) left top/28px 2px no-repeat,
+    linear-gradient(180deg,var(--ck),transparent) left top/2px 28px no-repeat,
+    linear-gradient(270deg,var(--ck),transparent) right top/28px 2px no-repeat,
+    linear-gradient(180deg,var(--ck),transparent) right top/2px 28px no-repeat,
+    linear-gradient(90deg,var(--ck),transparent) left bottom/28px 2px no-repeat,
+    linear-gradient(0deg,var(--ck),transparent) left bottom/2px 28px no-repeat,
+    linear-gradient(270deg,var(--ck),transparent) right bottom/28px 2px no-repeat,
+    linear-gradient(0deg,var(--ck),transparent) right bottom/2px 28px no-repeat;
+  opacity:.7}
+.cq-showbox .cq-modalx{position:absolute;right:14px;top:12px;z-index:9;font-size:15px;
+  color:var(--cq-ink-soft);background:var(--cq-scrim);border:1px solid color-mix(in srgb,var(--cq-ink) 12%,transparent);
+  backdrop-filter:blur(4px);border-radius:9px;padding:2px 7px}
+/* 顶部展位：徽记穿出卡边（负偏移），缎带压在下缘 */
+.cq-showhero{position:relative;flex:none;height:34%}
+.cq-showart{position:absolute;left:-52px;top:-50px;width:min(300px,88%);aspect-ratio:1;
+  transform-style:preserve-3d;
   transform:translateZ(30px) rotateX(calc(var(--rx,0deg) * .6)) rotateY(calc(var(--ry,0deg) * .65));
   transition:transform .45s cubic-bezier(.22,.61,.36,1);will-change:transform}
-/* 指针在弹窗里时缩短过渡跟手；离开后恢复长过渡，回正才有重量感 */
-.cq-showbox.holo .cq-showart{transition-duration:.1s}
 .cq-showlayer{position:absolute;left:50%;top:48%;border-radius:50%;pointer-events:none;
   transform:translate(-50%,-50%);will-change:transform}
-.cq-showlayer.l1{width:126%;aspect-ratio:1;filter:blur(34px);opacity:.8;
-  background:radial-gradient(circle,color-mix(in srgb,var(--cq-r) 32%,transparent),transparent 66%);
+.cq-showlayer.l1{width:132%;aspect-ratio:1;filter:blur(38px);opacity:1;
+  background:radial-gradient(circle,color-mix(in srgb,var(--cq-r) 46%,transparent),transparent 66%);
   transform:translate(-50%,-50%) translateZ(-44px)}
-.cq-showlayer.l2{width:100%;aspect-ratio:1;filter:blur(20px);opacity:.55;
-  background:radial-gradient(circle,color-mix(in srgb,var(--cq-r) 50%,transparent),transparent 72%);
+.cq-showlayer.l2{width:104%;aspect-ratio:1;filter:blur(20px);opacity:.8;
+  background:radial-gradient(circle,color-mix(in srgb,var(--cq-r) 56%,transparent),transparent 72%);
   transform:translate(-50%,-50%) translateZ(-4px)}
-/* 徽记背后两层错位的「底盘」：一格一层往下沉，静态也看得出是叠起来的 */
-.cq-showlayer.l3{width:96%;aspect-ratio:1;filter:blur(11px);opacity:.62;
-  background:radial-gradient(circle,color-mix(in srgb,var(--cq-r) 30%,#07090d),#07090d 78%);
-  transform:translate(-50%,-50%) translateY(11px) translateZ(-8px)}
-.cq-showlayer.l4{width:108%;aspect-ratio:1;filter:blur(24px);opacity:.42;
-  background:radial-gradient(circle,color-mix(in srgb,var(--cq-r) 16%,#05070a),#05070a 76%);
-  transform:translate(-50%,-50%) translateY(22px) translateZ(-26px)}
-.cq-showfloor{position:absolute;left:50%;bottom:0;width:58%;height:18px;border-radius:50%;
-  background:rgba(0,0,0,.66);filter:blur(15px);pointer-events:none;
+.cq-showlayer.l3{width:98%;aspect-ratio:1;filter:blur(11px);opacity:.7;
+  background:radial-gradient(circle,color-mix(in srgb,var(--cq-r) 40%,transparent),transparent 78%);
+  transform:translate(-50%,-50%) translateY(12px) translateZ(-8px)}
+.cq-showlayer.l4{width:114%;aspect-ratio:1;filter:blur(26px);opacity:.55;
+  background:radial-gradient(circle,color-mix(in srgb,var(--cq-r) 24%,transparent),transparent 76%);
+  transform:translate(-50%,-50%) translateY(24px) translateZ(-26px)}
+.cq-showfloor{position:absolute;left:50%;bottom:0;width:52%;height:16px;border-radius:50%;
+  background:rgba(60,44,20,.35);filter:blur(14px);pointer-events:none;
   transform:translateX(-50%) translateZ(-40px)}
-/* 徽记占满卡宽、略微偏左上（不压住右上角的关闭键），指针在卡上时只有它转 */
-.cq-showicon{position:relative;width:min(296px,88%);aspect-ratio:1;border-radius:50%;overflow:hidden;
+body[data-ds-dark-theme] .cq-showfloor{background:rgba(0,0,0,.7)}
+/* 徽记：铺满展位、越出左边界，指针在卡上时只有它转 */
+.cq-showicon{position:absolute;inset:0;border-radius:50%;overflow:hidden;
   display:flex;align-items:center;justify-content:center;
-  margin:-9px -3px 0 -7px;
-  /* 在最外层景深之上再叠 ±2.1° / ±2.5°，才有「徽记浮在辉光前面」的厚度 */
-  transform:translateZ(56px) rotateX(calc(var(--rx,0deg) * .3)) rotateY(calc(var(--ry,0deg) * .35));
+  transform:translateZ(40px) rotateX(calc(var(--rx,0deg) * .3)) rotateY(calc(var(--ry,0deg) * .35));
   transition:transform .45s cubic-bezier(.22,.61,.36,1);will-change:transform;
   background:none;box-shadow:none;
-  filter:drop-shadow(0 22px 24px rgba(0,0,0,.6))
-    drop-shadow(0 0 28px color-mix(in srgb,var(--cq-r) 42%,transparent))}
-.cq-showbox.holo .cq-showicon{transition-duration:.1s}
+  filter:drop-shadow(0 22px 26px rgba(60,44,20,.45))
+    drop-shadow(0 0 16px color-mix(in srgb,var(--cq-r) 60%,transparent))
+    drop-shadow(0 0 40px color-mix(in srgb,var(--cq-r) 44%,transparent))}
+body[data-ds-dark-theme] .cq-showicon{filter:drop-shadow(0 30px 34px rgba(0,0,0,.7))
+    drop-shadow(0 0 18px color-mix(in srgb,var(--cq-r) 66%,transparent))
+    drop-shadow(0 0 44px color-mix(in srgb,var(--cq-r) 50%,transparent))}
 .cq-showicon img{width:100%;height:100%;object-fit:cover;display:block}
-.cq-showicon span{font-size:118px;line-height:1}
+.cq-showicon span{font-size:120px;line-height:1}
 .cq-showicon.glyph{background:radial-gradient(circle at 50% 36%,color-mix(in srgb,var(--cq-r) 32%,transparent),color-mix(in srgb,var(--cq-r) 8%,transparent) 74%);
   box-shadow:inset 0 0 46px color-mix(in srgb,var(--cq-r) 34%,transparent)}
-.cq-showicon.locked{filter:saturate(.32) opacity(.72) drop-shadow(0 22px 24px rgba(0,0,0,.6))}
-.cq-showstamp{left:18px;right:auto;bottom:6px;z-index:4;font-size:10px;padding:3px 9px}
-/* 闪卡镭射压在徽记板上：像真箔面，不糊字也不糊背景 */
-.cq-showicon .cq-holo,.cq-showicon .cq-glare{position:absolute;inset:0;border-radius:inherit;z-index:3}
-/* 徽记上的高光按圆盘自身尺寸铺开，是一块会走的柔光，不是一颗小白点 */
-.cq-showicon .cq-glare{background:radial-gradient(closest-side at calc(var(--px,50) * 1%) calc(var(--py,50) * 1%),
-  rgba(255,255,255,.45),rgba(255,255,255,.12) 46%,rgba(255,255,255,0) 72%)}
-.cq-showbox.holoable .cq-holo,.cq-showbox.holoable .cq-glare{opacity:0;transition:opacity .22s ease}
-.cq-showbox.holoable.holo .cq-holo{opacity:calc(var(--holo-k) * (.09 + var(--hyp) * .22))}
-.cq-showbox.holoable.holo .cq-glare{opacity:calc(var(--holo-k) * (.08 + var(--hyp) * .24))}
-/* 艺术字标题 */
-.cq-showtitle{margin:6px 18px 0;text-align:center;font-size:23px;line-height:1.3;font-weight:900;
-  letter-spacing:.05em;transform:translateZ(34px);
-  background:linear-gradient(180deg,#fffaf0 0%,#f6d99f 44%,#c89540 100%);
+.cq-showicon.locked{filter:saturate(.32) opacity(.72)}
+/* 缎带：绕徽记一圈，而不是在卡上贴一条。
+   正面那段（.cq-ribbon）横过徽记的圆面，带子上拱、越靠近徽记边沿越收窄发暗，
+   到边沿处压一道折痕；折过去以后从徽记**背面**再探出一小截燕尾
+   （.cq-ribbonback，先于徽记入树，所以被徽记压住）。这样带子和徽记有前后关系，
+   才读得出「裹住」。带子本体画在 ::before 上（clip-path 是那条上拱的带子），
+   文字单独放 .cq-ribbonink 做描金艺术字：宋体重字 + 四段渐变 + 深色描边 + 压边。
+   注意 drop-shadow 必须给 .cq-ribbon（clip-path 会把 box-shadow 一起裁掉）。 */
+.cq-ribbon{position:absolute;left:-2.1%;top:56.3%;width:72.4%;aspect-ratio:255/44;z-index:6;
+  transform:rotate(-11deg);transform-origin:50% 50%;pointer-events:none;
+  display:flex;align-items:center;justify-content:center;
+  filter:drop-shadow(0 10px 13px rgba(30,18,4,.42)) drop-shadow(0 0 18px color-mix(in srgb,var(--cq-r) 30%,transparent))}
+body[data-ds-dark-theme] .cq-ribbon{filter:drop-shadow(0 12px 15px rgba(0,0,0,.62)) drop-shadow(0 0 20px color-mix(in srgb,var(--cq-r) 36%,transparent))}
+/* 带子的轮廓只写一次：正面、金边、流金扫光三处共用 --cq-band */
+.cq-ribbon{--cq-band:polygon(
+  0.00% 26.20%,5.00% 59.00%,0.00% 91.80%,6.50% 87.42%,13.00% 83.66%,13.00% 91.86%,20.40% 88.31%,27.80% 85.55%,35.20% 83.58%,42.60% 82.39%,50.00% 82.00%,57.40% 82.39%,64.80% 83.58%,72.20% 85.55%,79.60% 88.31%,87.00% 91.86%,87.00% 83.66%,93.50% 87.42%,100.00% 91.80%,95.00% 59.00%,100.00% 26.20%,93.50% 21.82%,87.00% 18.06%,87.00% 9.86%,79.60% 6.31%,72.20% 3.55%,64.80% 1.58%,57.40% 0.39%,50.00% 0.00%,42.60% 0.39%,35.20% 1.58%,27.80% 3.55%,20.40% 6.31%,13.00% 9.86%,13.00% 18.06%,6.50% 21.82%,0.00% 26.20%)}
+.cq-ribbon::before{content:'';position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(circle at 21% 30%,rgb(255 240 196 / var(--cq-gspr,0)) 0 1px,transparent 1.7px),
+    radial-gradient(circle at 33% 68%,rgb(255 236 186 / var(--cq-gspr,0)) 0 .9px,transparent 1.6px),
+    radial-gradient(circle at 47% 22%,rgb(255 246 214 / var(--cq-gspr,0)) 0 1.1px,transparent 1.8px),
+    radial-gradient(circle at 58% 60%,rgb(255 236 186 / var(--cq-gspr,0)) 0 .9px,transparent 1.6px),
+    radial-gradient(circle at 73% 32%,rgb(255 240 196 / var(--cq-gspr,0)) 0 1px,transparent 1.7px),
+    linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.05) 26%,rgba(255,255,255,0) 48%),
+    linear-gradient(90deg,rgba(26,11,0,.55) 0%,rgba(26,11,0,.16) 7%,rgba(26,11,0,0) 15%,rgba(26,11,0,0) 85%,rgba(26,11,0,.18) 92%,rgba(26,11,0,.5) 100%),
+    linear-gradient(90deg,transparent 84.6%,rgba(58,32,4,.42) 85.7%,rgba(255,232,170,.85) 86.5%,rgba(22,9,0,.08) 87.5%,transparent 88.4%),
+    linear-gradient(180deg,
+      color-mix(in srgb,var(--cq-r) 10%,#fff9e6) 0%,
+      color-mix(in srgb,var(--cq-r) 40%,#ffffff) 24%,
+      color-mix(in srgb,var(--cq-r) 70%,#ffffff) 56%,
+      color-mix(in srgb,var(--cq-r) 88%,#ffffff) 78%,
+      color-mix(in srgb,var(--cq-r) 80%,#241405) 100%);
+  clip-path:var(--cq-band)}
+/* 鎏金边：把同一条带子放大一点点垫在下面，露出来的一圈就是金边（跟着拱形走，
+   两端缺口一起描金）。透明度吃 --cq-gedge，稀有度越高越亮越实在。 */
+.cq-ribbon::after{content:'';position:absolute;inset:0;z-index:-2;
+  background:linear-gradient(176deg,#fff8dd 0%,#f7d99a 16%,#e0b569 36%,#ab7930 56%,#f3d495 76%,#fff2c6 100%);
+  clip-path:var(--cq-band);transform:scale(1.014,1.07);opacity:var(--cq-gedge,.45);
+  filter:drop-shadow(0 0 5px rgb(255 206 122 / calc(.85 * var(--cq-gedge,.45))))}
+/* 流金扫光：一道斜向高光沿缎带走一遍，稀有度越高越快越亮；普通不扫（display:none） */
+.cq-ribbonsheen{position:absolute;inset:0;z-index:1;pointer-events:none;
+  clip-path:var(--cq-band);opacity:var(--cq-gfoil,.16);mix-blend-mode:screen;
+  background:linear-gradient(102deg,transparent 36%,rgb(255 240 200 / .34) 46%,rgb(255 255 255 / .6) 51%,rgb(255 232 168 / .32) 57%,transparent 68%);
+  background-size:240% 100%;background-position:160% 0;
+  animation:cqGiltSweep var(--cq-gstep,6.4s) cubic-bezier(.5,0,.5,1) infinite}
+@keyframes cqGiltSweep{from{background-position:160% 0}to{background-position:-70% 0}}
+/* 徽记背面那一截：被徽记挡住大半，只在右下探出一小段燕尾，颜色压到背面阴影里 */
+.cq-ribbonback{position:absolute;left:69.6%;top:47.5%;width:12.5%;aspect-ratio:44/34;z-index:0;
+  transform:rotate(-11deg);transform-origin:50% 50%;pointer-events:none;
+  filter:drop-shadow(0 5px 8px rgba(8,4,0,.62))}
+.cq-ribbonback::before{content:'';position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 42%),
+    linear-gradient(90deg,transparent 62%,rgba(255,226,158 / .5) 64%,transparent 67%),
+    linear-gradient(180deg,
+      color-mix(in srgb,var(--cq-r) 52%,#1b1206) 0%,
+      color-mix(in srgb,var(--cq-r) 64%,#0f0a04) 58%,
+      color-mix(in srgb,var(--cq-r) 46%,#0a0703) 100%);
+  clip-path:polygon(0 0,100% 32%,80% 50%,100% 68%,0 100%)}
+/* 描金艺术字：宋体重字压出墨面，上沿一道高光、下沿一道压边，读作凸起的字模 */
+.cq-ribbonink{position:relative;z-index:2;display:block;
+  font-family:"Noto Serif SC","Source Han Serif SC","STZhongsong","STSong","SimSun",serif;
+  font-size:34px;line-height:1;font-weight:900;letter-spacing:.04em;text-indent:.04em;
+  transform:translateY(-7%) skewX(-5deg);color:#2a1605;
+  -webkit-text-stroke:.4px rgba(255,255,255,.28);
+  text-shadow:0 -1px 0 rgba(255,255,255,.95),0 1px 0 rgba(255,247,224,.9),
+    0 2px 1px rgba(46,24,2,.5),0 4px 7px rgba(18,9,0,.55);
+  white-space:nowrap}
+/* ── 稀有度鎏金 ────────────────────────────────────────────────────
+   同一枚缎带按稀有度加金：普通只压一道暗金边；稀有起有金边 + 偶尔扫一道
+   流金；史诗加金砂、金边更亮、扫光更快；传说金边最实、金砂最多、扫光最快，
+   标题再多一层金色外发光，卡框跟着亮一档并且缓慢呼吸。
+   强度全部走 --cq-g* 令牌，动画在 prefers-reduced-motion 下关掉。
+   未揭晓/秘密卡（data-r="secret"）走默认值：只有一道很淡的金边，不扫不闪。 */
+.cq-showbox[data-r="common"]{--cq-gedge:.42;--cq-gfoil:0;--cq-gspr:0;--cq-gstep:7.2s;
+  --cq-tglow:drop-shadow(0 0 0 rgba(0,0,0,0))}
+.cq-showbox[data-r="rare"]{--cq-gedge:.62;--cq-gfoil:.15;--cq-gspr:0;--cq-gstep:6.4s;
+  --cq-tglow:drop-shadow(0 0 0 rgba(0,0,0,0))}
+.cq-showbox[data-r="epic"]{--cq-gedge:.82;--cq-gfoil:.28;--cq-gspr:.5;--cq-gstep:5.2s;
+  --cq-tglow:drop-shadow(0 0 12px rgb(255 204 122 / .3))}
+.cq-showbox[data-r="legendary"]{--cq-gedge:1;--cq-gfoil:.38;--cq-gspr:.8;--cq-gstep:4.1s;
+  --cq-tglow:drop-shadow(0 0 18px rgb(255 212 132 / .5))}
+.cq-showbox[data-r="common"] .cq-ribbonsheen{display:none}
+.cq-showbox[data-r="epic"]::before{opacity:.6}
+.cq-showbox[data-r="legendary"]::before{opacity:.74}
+.cq-showbox[data-r="legendary"]::after{animation:cqGiltPulse 4.6s ease-in-out infinite}
+@keyframes cqGiltPulse{0%,100%{opacity:.58}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .cq-ribbonsheen{display:none}
+  .cq-showbox[data-r="legendary"]::after{animation:none}
+}
+/* 金线 + 菱形分隔：把展位和信息区隔开 */
+.cq-showrule{display:flex;align-items:center;gap:9px;margin:6px 0 4px;flex:none;color:var(--cq-frame)}
+.cq-showrule::before,.cq-showrule::after{content:'';flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,currentColor)}
+.cq-showrule::after{background:linear-gradient(270deg,transparent,currentColor)}
+.cq-showrule i{width:6px;height:6px;flex:none;background:currentColor;transform:rotate(45deg);
+  box-shadow:0 0 10px currentColor}
+/* 标题 / 条件：整块居中，跟着 #8 的对称编排 */
+.cq-showbody{position:relative;display:flex;flex-direction:column;align-items:center;
+  gap:6px;min-width:0;flex:none;text-align:center}
+.cq-showbody>*{position:relative;z-index:1}
+/* 艺术字标题：稀有度四段渐变 + 一层压边（上亮下暗），中文粗锋靠描边补。
+   字族吃宋体重字（Noto Serif SC → 思源宋体 → 华文中宋），和缎带上那枚标签同一套
+   字体语言；找不到时退到系统宋体，仍然是衬线，不会掉回界面默认的黑体。 */
+.cq-showtitle{margin:0;text-align:center;font-size:35px;line-height:1.14;font-weight:900;
+  letter-spacing:0;font-feature-settings:'palt' 1;
+  font-family:"Noto Serif SC","Source Han Serif SC","STZhongsong","STSong","SimSun",serif;
+  background:linear-gradient(176deg,var(--cq-t1) 0%,var(--cq-t2) 34%,var(--cq-t3) 68%,var(--cq-t4) 100%);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
-  filter:drop-shadow(0 2px 4px rgba(0,0,0,.7)) drop-shadow(0 0 18px color-mix(in srgb,var(--cq-r) 50%,transparent))}
-.cq-showmeta{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:5px;
-  font-size:10.5px;letter-spacing:.08em;color:rgba(255,255,255,.52);transform:translateZ(24px)}
-.cq-showmeta .cq-mdot{width:3px;height:3px;background:currentColor;opacity:.5}
-.cq-showstats{margin:12px 18px 0;padding:6px 11px;border-radius:10px;transform:translateZ(16px);
-  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)}
-.cq-showstats .cq-statrow{font-size:10px;padding:3px 0}
-.cq-showbar{height:3px;margin:9px 18px 0;border-radius:999px;overflow:hidden;transform:translateZ(14px);
-  background:rgba(255,255,255,.12)}
-.cq-showbar i{display:block;height:100%;border-radius:999px;background:var(--cq-r);
-  box-shadow:0 0 10px color-mix(in srgb,var(--cq-r) 70%,transparent)}
-.cq-showcond{margin:9px 22px 0;text-align:center;font-size:11px;line-height:1.5;
-  color:rgba(255,255,255,.5);transform:translateZ(12px)}
-.cq-shownext{display:flex;flex-direction:column;gap:6px;margin:12px 18px 0;transform:translateZ(10px)}
-.cq-showactions{display:flex;gap:8px;margin:12px 18px 0;transform:translateZ(12px)}
-.cq-showactions .cq-btn{flex:1;text-align:center;justify-content:center}
-.cq-shownote{margin:8px 18px 0;font-size:10.5px;color:rgba(255,255,255,.5)}
-.cq-showbox .cq-sharebox{margin:10px 18px 0}
-.cq-showbox .cq-cracksec{margin:12px 18px 0}
+  -webkit-text-stroke:.9px color-mix(in srgb,var(--cq-r) 30%,currentColor);
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.5)) drop-shadow(0 2px 3px color-mix(in srgb,var(--cq-r) 30%,rgba(60,44,20,.35))) var(--cq-tglow,drop-shadow(0 0 0 rgba(0,0,0,0)))}
+body[data-ds-dark-theme] .cq-showtitle{
+  -webkit-text-stroke:.9px rgba(255,244,214,.5);
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.85)) drop-shadow(0 0 26px color-mix(in srgb,var(--cq-r) 62%,transparent)) var(--cq-tglow,drop-shadow(0 0 0 rgba(0,0,0,0)))}
+.cq-showcond{margin:0;text-align:center;font-size:12px;line-height:1.5;color:var(--cq-ink-soft)}
+/* 装饰小标：发丝线 + 稀有度小字 + 发丝线 */
+.cq-orkicker{display:flex;align-items:center;gap:10px;width:100%;margin:1px 0 0;flex:none}
+.cq-orkicker i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--cq-hair))}
+.cq-orkicker i:last-child{background:linear-gradient(270deg,transparent,var(--cq-hair))}
+.cq-orkicker span{font-size:10px;letter-spacing:.24em;color:var(--cq-ink-dim);white-space:nowrap}
+/* 属性：两列四行 + 中间一条贯穿的竖发丝线 */
+.cq-attrs{position:relative;display:grid;grid-template-columns:1.26fr 1fr;column-gap:18px;row-gap:13px;
+  width:100%;margin:2px 0 0;padding:2px 0;flex:none}
+.cq-attrs::before{content:'';position:absolute;left:56%;top:2px;bottom:2px;width:1px;
+  background:linear-gradient(180deg,transparent,var(--cq-hair),transparent)}
+.cq-attr{display:flex;align-items:baseline;gap:7px;min-width:0}
+.cq-attr span{font-size:13px;color:var(--cq-ink-soft);white-space:nowrap}
+.cq-attr b{min-width:0;font-size:17px;font-weight:800;color:var(--cq-ink-strong);
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cq-attr b::before{content:'·';margin-right:7px;font-weight:700;
+  color:color-mix(in srgb,var(--cq-r) 45%,var(--cq-ink-dim))}
+.cq-attr b em{font-style:normal;font-size:11px;font-weight:600;color:var(--cq-ink-dim)}
+/* 十亿级完成度：分子分母都缩一档，宁可小一点也别出省略号 */
+.cq-attr.tight b{font-size:14.5px;letter-spacing:-.02em}
+.cq-attr.tight b em{font-size:10px}
+.cq-attr.tight2 b{font-size:15.5px}
+/* 进度：尖头槽 + 走到数值处的菱形端帽 + 大号百分比（全部吃稀有度） */
+.cq-meter{display:flex;align-items:center;gap:12px;width:100%;margin:2px 0 0;flex:none}
+.cq-meterbar{position:relative;flex:1;height:12px;margin-right:7px}
+.cq-metertrack{position:absolute;inset:0;overflow:hidden;
+  clip-path:polygon(11px 0,100% 0,calc(100% - 11px) 100%,0 100%);
+  background:var(--cq-track);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.cq-meterfill{position:absolute;left:0;top:0;bottom:0;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.55),transparent 55%),
+    linear-gradient(90deg,color-mix(in srgb,var(--cq-r) 46%,#ffffff),var(--cq-r));
+  box-shadow:0 0 16px color-mix(in srgb,var(--cq-r) 70%,transparent)}
+.cq-metercap{position:absolute;top:50%;width:20px;height:20px;
+  transform:translate(-50%,-50%) rotate(45deg);border-radius:3px;
+  border:1.5px solid color-mix(in srgb,var(--cq-r) 40%,var(--cq-frame));
+  background:linear-gradient(135deg,color-mix(in srgb,var(--cq-r) 30%,#ffffff),color-mix(in srgb,var(--cq-r) 90%,#3a2408));
+  box-shadow:0 0 14px color-mix(in srgb,var(--cq-r) 70%,transparent),inset 0 0 6px rgba(0,0,0,.35)}
+.cq-meter b{flex:none;min-width:62px;text-align:right;font-size:22px;font-weight:900;
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+  color:color-mix(in srgb,var(--cq-r) 62%,var(--cq-ink));
+  text-shadow:0 0 16px color-mix(in srgb,var(--cq-r) 45%,transparent)}
+/* 阶段卡：金环缩略章 + 「接下来 / 名字」双行 + 稀有度百分比 */
+.cq-shownext{display:flex;flex-direction:column;gap:7px;margin:2px 0 0;flex:none;width:100%}
+.cq-nextrow{display:flex;align-items:center;gap:11px;min-width:0;padding:7px 12px 7px 7px;
+  border-radius:12px;cursor:pointer;font:inherit;color:inherit;text-align:left;
+  border:1px solid var(--cq-chip-edge);background:var(--cq-chip-bg);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+body[data-ds-dark-theme] .cq-nextrow{box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.cq-nextrow:hover{border-color:color-mix(in srgb,var(--cq-r) 58%,var(--cq-chip-edge))}
+.cq-nextrow img,.cq-nextrow>span:first-child{width:46px;height:46px;flex:none;border-radius:50%;
+  object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:18px;
+  box-shadow:0 0 0 1.5px var(--cq-frame),0 3px 10px rgba(60,44,20,.35)}
+.cq-nextrow .txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.cq-nextrow .txt em{font-style:normal;font-size:10.5px;letter-spacing:.12em;
+  color:color-mix(in srgb,var(--cq-r) 60%,var(--cq-ink-soft))}
+.cq-nextrow .txt b{font-size:14.5px;font-weight:750;color:var(--cq-ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cq-nextrow .pc{flex:none;font-size:14.5px;font-weight:900;font-variant-numeric:tabular-nums;
+  color:color-mix(in srgb,var(--cq-r) 68%,var(--cq-ink))}
+/* 动作：竖排、整宽，主按钮压在卡底（#8 的单个 CTA 位），色号吃稀有度 */
+.cq-showactions{display:flex;flex-direction:column;gap:8px;width:100%;margin:2px 0 0;flex:none}
+.cq-showactions .cq-btn{width:100%;justify-content:center;text-align:center;font-size:12.5px;padding:9px 12px}
+.cq-showbox .cq-btn{background:var(--cq-chip-bg);border-color:var(--cq-chip-edge);color:var(--cq-ink)}
+.cq-showbox .cq-btn:hover{border-color:color-mix(in srgb,var(--cq-r) 55%,var(--cq-chip-edge))}
+.cq-showbox .cq-btn.primary{letter-spacing:.04em;font-weight:800;
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--cq-r) 26%,#ffffff) 0%,
+    color-mix(in srgb,var(--cq-r) 62%,#ffffff) 24%,
+    color-mix(in srgb,var(--cq-r) 92%,#ffffff) 60%,
+    color-mix(in srgb,var(--cq-r) 88%,#241505) 100%);
+  border-color:color-mix(in srgb,var(--cq-r) 50%,#ffffff);color:#26170a;
+  text-shadow:0 1px 0 rgba(255,255,255,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(70,44,6,.35),
+    0 8px 20px color-mix(in srgb,var(--cq-r) 30%,transparent)}
+.cq-showbox .cq-btn.primary:hover{filter:brightness(1.05)}
+.cq-showbox .cq-sharebox{margin:10px 0 0}
+.cq-showbox .cq-cracksec{margin:12px 0 0}
+@media (max-height:780px){
+  /* 视口矮：只允许卡变矮（1:2 是上限），同时把徽记和字号收一档 */
+  .cq-showhero{height:32%}
+  .cq-showart{width:min(262px,82%);left:-46px;top:-42px}
+  .cq-showtitle{font-size:30px}
+  .cq-ribbonink{font-size:30px}
+  /* 缎带跟着徽记缩：左右上下都按徽记中心重算，别让带子飘出圆盘 */
+  .cq-ribbon{left:-2%;top:52.9%;width:63.3%}
+  .cq-ribbonback{left:60.6%;top:44.7%;width:10.9%}
+  .cq-attrs{row-gap:10px}
+}
+@media (max-height:660px){
+  .cq-showhero{height:29%}
+  .cq-showart{width:min(224px,76%);left:-38px;top:-34px}
+  .cq-showtitle{font-size:26px}
+  .cq-ribbonink{font-size:27px}
+  .cq-ribbon{left:-1.4%;top:50.7%;width:54.1%}
+  .cq-ribbonback{left:52.2%;top:43%;width:9.3%}
+  .cq-showrule{margin:5px 0 3px}
+  .cq-attr b{font-size:15px}
+  .cq-meter b{font-size:19px;min-width:54px}
+}
+@media (max-width:400px){
+  /* 面板很窄时卡仍是 1:2，只是字号 / 徽记 / 内边距跟着收，别把内容顶出比例框 */
+  .cq-showart{width:min(258px,84%);left:-44px;top:-40px}
+  .cq-showtitle{font-size:29px}
+  .cq-ribbonink{font-size:30px}
+  .cq-ribbon{left:-1.8%;top:53.9%;width:68.5%}
+  .cq-ribbonback{left:66%;top:45.7%;width:11.8%}
+  .cq-attr b{font-size:15.5px}
+  .cq-meter b{font-size:19px;min-width:54px}
+  .cq-nextrow{padding:6px 9px 6px 6px}
+  .cq-nextrow img,.cq-nextrow>span:first-child{width:40px;height:40px}
+  .cq-showactions .cq-btn{font-size:11px;padding:7px 6px}
+}
 @media (prefers-reduced-motion:reduce){
   .cq-modalbox.cq-showbox{transform:none;transition:none}
   .cq-showart{transform:translateZ(30px);transition:none}
-  .cq-showicon{transform:translateZ(56px);transition:none}
-  .cq-showart .cq-holo,.cq-showart .cq-glare{display:none}
+  .cq-showicon{transform:translateZ(40px);transition:none}
 }
+.cq-shownote{margin:8px 0 0;font-size:10.5px;color:var(--cq-ink-soft)}
 /* 未揭晓的合并格：跟卡片同一套比例，深底虚线，不再横向撑成一条 */
 .cq-secretcard{aspect-ratio:1/1.42;flex-direction:column;justify-content:center;align-items:center;
-  gap:7px;padding:10px 8px;text-align:center;border-style:dashed;border-color:rgba(255,255,255,.16);
-  background:linear-gradient(180deg,#181c25,#0b0d12)}
+  gap:7px;padding:10px 8px;text-align:center;border-style:dashed;
+  border-color:color-mix(in srgb,var(--cq-ink) 16%,transparent);
+  background:linear-gradient(180deg,#fdfaf4,#f2ebdd)}
 .cq-secretcard .cq-icon{width:44%}
-.cq-secretcard .cq-cname{display:block;font-size:11px;color:rgba(255,255,255,.78)}
-.cq-secretcard .cq-cdesc{display:block;font-size:9.5px;color:rgba(255,255,255,.45)}
+.cq-secretcard .cq-cname{display:block;font-size:11px;color:color-mix(in srgb,var(--cq-ink) 78%,transparent)}
+.cq-secretcard .cq-cdesc{display:block;font-size:9.5px;color:var(--cq-ink-soft)}
+body[data-ds-dark-theme] .cq-secretcard{
+  border-color:rgba(255,255,255,.16);
+  background:linear-gradient(180deg,#181c25,#0b0d12)}
+body[data-ds-dark-theme] .cq-secretcard .cq-cname{color:rgba(255,255,255,.78)}
+body[data-ds-dark-theme] .cq-secretcard .cq-cdesc{color:rgba(255,255,255,.45)}
 /* 分组抬头：一行读完，「x/y」变成小胶囊 */
 .cq-grouphead{padding:2px 2px 3px;gap:8px;border-bottom:0}
 .cq-grouptitle{font-size:12px;font-weight:800}
@@ -3015,51 +3387,137 @@ html.cq-has-bar #root{padding-bottom:var(--cq-bar-h,40px);box-sizing:border-box}
       return `${p.levelInto}/${p.levelNeed}`;
     }
 
+    /**
+     * 积分 / 等级规则面板（页头「!」点开的详情）。
+     * 所有数字都来自 `/state.progress.rules`，文案只负责排版——曲线或单价改了，
+     * 这里不用跟着改；`fill()` 把 `{n}` 之类的占位符换成真值。
+     */
+    function LevelRules({ rules, t, onClose }) {
+      const pts = rules && rules.points;
+      const lv = rules && rules.level;
+      if (!pts || !lv) return null;
+      const fill = (key, vars = {}) =>
+        Object.entries(vars).reduce(
+          (text, [name, value]) => text.split(`{${name}}`).join(typeof value === 'number' ? fmtInt(value) : String(value)),
+          t(key),
+        );
+      const rarity = pts.rarity || {};
+      const badges = pts.badges || {};
+      const quest = pts.quest || {};
+      const titles = Array.isArray(lv.titles) ? lv.titles : [];
+      return h(
+        'div',
+        { className: 'cq-rules' },
+        h(
+          'div',
+          { className: 'cq-ruleshead' },
+          h('b', null, t('rulesTitle')),
+          onClose ? h('button', { type: 'button', className: 'cq-rulesx', title: t('rulesClose'), onClick: onClose }, '✕') : null,
+        ),
+        h(
+          'div',
+          { className: 'cq-rulescols' },
+          h(
+            'section',
+            { className: 'cq-rulescol' },
+            h('h4', null, t('rulesPointsTitle')),
+            h(
+              'ul',
+              null,
+              h('li', null, fill('rulesBadges', {
+                c: rarity.common,
+                r: rarity.rare,
+                e: rarity.epic,
+                l: rarity.legendary,
+                count: badges.count,
+                max: badges.maxPoints,
+              })),
+              h('li', null, fill('rulesQuests', { n: quest.perDay, max: quest.maxPerTask })),
+              h('li', null, fill('rulesTokens', { n: pts.tokensPerPoint, wan: Math.round((pts.tokensPerPoint || 0) / 10000) })),
+              h('li', null, t('rulesTotal')),
+            ),
+          ),
+          h(
+            'section',
+            { className: 'cq-rulescol' },
+            h('h4', null, t('rulesLevelTitle')),
+            h(
+              'ul',
+              null,
+              h('li', null, fill('rulesCurve', { base: lv.base, step: lv.step, max: lv.maxLevel, last: lv.lastStep })),
+              h('li', null, fill('rulesCap', { max: lv.maxLevel, total: lv.maxLevelPoints })),
+              h('li', null,
+                `${fill('rulesTitles', { n: titles.length })}：`,
+                titles.map((tier, index) => h('span', { key: tier.level, className: 'cq-tier' }, `${index ? ' · ' : ''}Lv.${tier.level} ${tier.title}`))),
+              h('li', null, fill('rulesGap', { max: badges.maxPoints, level: badges.level })),
+            ),
+          ),
+        ),
+      );
+    }
+
     function LevelHeader({ data, t }) {
       const p = data.progress;
+      const [rulesOpen, setRulesOpen] = useState(false);
       const levelEvent = useLevelUp(p.level, p.title);
       const pct = levelPct(p);
       const avatar = levelArtUrl(p.level);
+      const rulesButton = h('button', {
+        type: 'button',
+        className: `cq-rulesbtn${rulesOpen ? ' on' : ''}`,
+        title: t('rulesOpen'),
+        'aria-label': t('rulesOpen'),
+        'aria-expanded': rulesOpen,
+        onClick: () => {
+          playUiSound('nav-hover');
+          setRulesOpen((open) => !open);
+        },
+      }, '!');
       return h(
         'div',
-        { className: 'cq-head' },
+        { className: 'cq-headblock' },
         h(
           'div',
-          { className: 'cq-avatar' },
-          h('img', {
-            src: avatar,
-            alt: '',
-            decoding: 'async',
-            onError: (event) => {
-              event.currentTarget.style.display = 'none';
-            },
-          }),
-          h('b', null, h(LevelRoll, {
-            key: levelEvent ? levelEvent.id : 'lv',
-            level: p.level,
-            active: Boolean(levelEvent),
-            prefix: '',
-          })),
-          h('small', null, h(TitleMorph, {
-            key: levelEvent ? levelEvent.id : 'title',
-            title: p.title,
-            previous: levelEvent && levelEvent.fromTitle,
-            active: Boolean(levelEvent),
-          })),
+          { className: 'cq-head' },
+          h(
+            'div',
+            { className: 'cq-avatar' },
+            h('img', {
+              src: avatar,
+              alt: '',
+              decoding: 'async',
+              onError: (event) => {
+                event.currentTarget.style.display = 'none';
+              },
+            }),
+            h('b', null, h(LevelRoll, {
+              key: levelEvent ? levelEvent.id : 'lv',
+              level: p.level,
+              active: Boolean(levelEvent),
+              prefix: '',
+            })),
+            h('small', null, h(TitleMorph, {
+              key: levelEvent ? levelEvent.id : 'title',
+              title: p.title,
+              previous: levelEvent && levelEvent.fromTitle,
+              active: Boolean(levelEvent),
+            })),
+          ),
+          h(
+            'div',
+            { className: 'cq-headtext' },
+            h('div', { className: 'cq-title' }, t('title'), h('span', { className: 'cq-chip', title: pointsBreakdownTitle(p, t) }, `${p.points} ${t('points')}`), rulesButton),
+            h('div', { className: 'cq-sub' }, t('subtitle')),
+            h(HudLevelBar, { pct, points: p.points, level: p.level, title: levelBarTitle(p, t) }),
+            h('div', { className: 'cq-sub', style: { marginTop: '3px' } }, levelProgressText(p, t), p.maxed
+              ? h('span', { className: 'cq-maxbadge', title: t('maxedHint').replace('{n}', String(p.maxLevel || 0)) }, 'MAX')
+              : null, pointsBreakdownText(p, t)
+              ? h('span', { className: 'cq-pointssrc', title: pointsBreakdownTitle(p, t) }, ` · ${pointsBreakdownText(p, t)}`)
+              : null),
+          ),
+          h('span', { className: 'cq-chip' }, `${t('unlocked')} ${p.unlocked}/${p.total}`),
         ),
-        h(
-          'div',
-          { className: 'cq-headtext' },
-          h('div', { className: 'cq-title' }, t('title'), h('span', { className: 'cq-chip', title: pointsBreakdownTitle(p, t) }, `${p.points} ${t('points')}`)),
-          h('div', { className: 'cq-sub' }, t('subtitle')),
-          h(HudLevelBar, { pct, points: p.points, level: p.level, title: levelBarTitle(p, t) }),
-          h('div', { className: 'cq-sub', style: { marginTop: '3px' } }, levelProgressText(p, t), p.maxed
-            ? h('span', { className: 'cq-maxbadge', title: t('maxedHint').replace('{n}', String(p.maxLevel || 0)) }, 'MAX')
-            : null, pointsBreakdownText(p, t)
-            ? h('span', { className: 'cq-pointssrc', title: pointsBreakdownTitle(p, t) }, ` · ${pointsBreakdownText(p, t)}`)
-            : null),
-        ),
-        h('span', { className: 'cq-chip' }, `${t('unlocked')} ${p.unlocked}/${p.total}`),
+        rulesOpen ? h(LevelRules, { rules: p.rules, t, onClose: () => setRulesOpen(false) }) : null,
       );
     }
 
@@ -3624,43 +4082,25 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
     const HOLO_K = { legendary: 1, epic: 0.82, rare: 0.5, common: 0.26 };
 
     /**
-     * 指针在卡面上的归一化位置 → 彩虹箔偏移与高光强度。
-     * 只写 --px/--py/--hyp：小卡片的插画不跟指针扭头（整张卡不转），
-     * 转向只留给详情弹窗的徽记。
-     */
-    function foilTrack(event) {
-      if (event.pointerType === 'touch') return null;
-      const el = event.currentTarget;
-      const rect = el.getBoundingClientRect();
-      if (!rect.width || !rect.height) return null;
-      const x = (event.clientX - rect.left) / rect.width;
-      const y = (event.clientY - rect.top) / rect.height;
-      el.classList.add('holo');
-      el.style.setProperty('--px', (x * 100).toFixed(2));
-      el.style.setProperty('--py', (y * 100).toFixed(2));
-      el.style.setProperty('--hyp', Math.min(1, Math.hypot(x - 0.5, y - 0.5) * 1.9).toFixed(3));
-      return { x, y };
-    }
-
-    /**
-     * 详情弹窗：箔面之外再写倾斜角（--rx/--ry，±6°/±7°）。
+     * 详情弹窗的指针跟随：只写倾斜角（--rx/--ry），不碰箔面。
      * 真正的旋转量由 CSS 按层缩放：外层景深吃小角度、徽记多吃一点，
      * 这样倾斜的是「一整组」而不是一个圆盘自己转。
      */
     function tiltTrack(event) {
-      const pos = foilTrack(event);
-      if (!pos) return;
+      if (event.pointerType === 'touch') return;
       const el = event.currentTarget;
-      el.style.setProperty('--rx', `${((0.5 - pos.y) * 12).toFixed(2)}deg`);
-      el.style.setProperty('--ry', `${((pos.x - 0.5) * 14).toFixed(2)}deg`);
+      const rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const x = (event.clientX - rect.left) / rect.width;
+      const y = (event.clientY - rect.top) / rect.height;
+      el.style.setProperty('--rx', `${((0.5 - y) * 12).toFixed(2)}deg`);
+      el.style.setProperty('--ry', `${((x - 0.5) * 14).toFixed(2)}deg`);
     }
 
-    function holoReset(event) {
+    function tiltReset(event) {
       const el = event.currentTarget;
-      el.classList.remove('holo');
       el.style.setProperty('--rx', '0deg');
       el.style.setProperty('--ry', '0deg');
-      el.style.setProperty('--hyp', '0');
     }
 
     function AchievementCard({ item, t, onOpen, isNew, onPlay, focused, crackReset }) {
@@ -3671,7 +4111,7 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
       const secret = locked && (item.secret || item.hidden);
       const pct = Math.round(item.ratio * 100);
       const artUrl = item.art ? `${apiBase()}/icon/${item.art}.webp` : null;
-      // 镭射强度：锁住/秘密卡是 0，其余按稀有度。指针在卡上时才真正显示。
+      // 镭射强度：锁住/秘密卡是 0，其余按稀有度。箔面是静态的，不跟指针变。
       const holoK = secret || locked ? 0 : HOLO_K[item.rarity] || 0.26;
       /**
        * NEW 卡点整张也算「打开短片」：短片是解锁那一刻的演出，也是摘掉 NEW
@@ -3694,12 +4134,6 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
           role: 'button',
           // 悬停音效：48ms 节流在 playUiSound 里，扫过一排卡不会糊成一片。
           onMouseEnter: () => playUiSound('achievement-hover'),
-          // 分层镭射：指针位置驱动彩虹箔与高光；小卡不转，插画也不跟着指针扭头。
-          onPointerMove: holoK ? foilTrack : undefined,
-          onPointerLeave: holoK ? holoReset : undefined,
-          // 同一套逻辑再挂一遍鼠标事件：某些运行时只派发 MouseEvent，pointer 不触发时也能跟手。
-          onMouseMove: holoK ? foilTrack : undefined,
-          onMouseLeave: holoK ? holoReset : undefined,
           tabIndex: 0,
           title: secret ? t('secretHint') : `${item.cond}\n${fmtInt(item.value)} / ${fmtInt(item.target)}`,
           onClick: activate,
@@ -4641,10 +5075,11 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
      */
     function levelBarChange(prev, next) {
       if (!prev) return { from: next.pct, ghost: null, gained: false };
-      const gained =
-        next.points > prev.points &&
-        next.level === prev.level &&
-        next.pct > prev.pct;
+      // 「有进账」= 总分涨了且没升级。**不再要求进度条看得见地变宽**：
+      // 里程分是一分一分来的，高等级下一分只占 0.3%，肉眼看不出位移，
+      // 但那确实是一次真实的进度增长——特效就是给它的反馈。
+      // 升级 / 掉分 / 重置直接落位，不播这段。
+      const gained = next.points > prev.points && next.level === prev.level;
       return gained
         ? { from: prev.pct, ghost: prev.pct, gained: true }
         : { from: next.pct, ghost: null, gained: false };
@@ -5840,6 +6275,8 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
       const rarity = RARITY[item.rarity] || RARITY.common;
       const secret = !item.unlockedAt && (item.secret || item.hidden);
       const pct = Math.round(item.ratio * 100);
+      // 进度条与端帽共用同一个字符串，免得百分比和菱形错位
+      const barPct = secret ? '0%' : `${item.unlockedAt ? 100 : pct}%`;
       const remaining = Math.max(0, item.target - item.value);
       const stats = data && data.stats;
       const all = (data && data.achievements) || [];
@@ -5859,8 +6296,6 @@ function UnlockFilm({ item, t, onDone, onClose, onOpenDetail, preview }) {
       const pace = secret || item.unlockedAt ? 0 : dailyPace(item, stats);
       const etaDays = pace > 0 && remaining > 0 ? Math.ceil(remaining / pace) : 0;
       const artUrl = item.art && !secret ? `${apiBase()}/icon/${item.art}.webp` : null;
-      // 闪卡强度跟小卡同一张表；锁住/隐藏的不参与镭射。
-      const holoK = secret || !item.unlockedAt ? 0 : HOLO_K[item.rarity] || 0.26;
 
 return h(
         'div',
@@ -5868,60 +6303,133 @@ return h(
         h(
           'div',
           {
-            className: `cq-modalbox cq-showbox${holoK ? ' holoable' : ''}`,
-            style: { '--cq-r': secret ? '#8b93a3' : rarity.color, '--holo-k': String(holoK) },
+            className: 'cq-modalbox cq-showbox',
+            // 稀有度挂在 data-r 上，鎏金的强度/节奏全由它决定（和成就墙的卡同一套写法）
+            'data-r': secret ? 'secret' : item.rarity,
+            style: { '--cq-r': secret ? '#8b93a3' : rarity.color },
             onClick: (event) => event.stopPropagation(),
-            // 跟手：外壳不动，整组景深轻微倾斜、徽记多吃一点角度；镭射箔只有未锁定时才有。
+            // 跟手：外壳不动，整组景深轻微倾斜、徽记多吃一点角度。徽记上不叠镭射箔。
             onPointerMove: secret ? undefined : tiltTrack,
-            onPointerLeave: secret ? undefined : holoReset,
+            onPointerLeave: secret ? undefined : tiltReset,
             onMouseMove: secret ? undefined : tiltTrack,
-            onMouseLeave: secret ? undefined : holoReset,
+            onMouseLeave: secret ? undefined : tiltReset,
             role: 'dialog',
             'aria-modal': 'true',
           },
           h('button', { type: 'button', className: 'cq-modalx', onClick: onClose, 'aria-label': t('close') }, '✕'),
-          // 门面：徽记放到最大，后面跟一团稀有度辉光，镭射就盖在这块上。
+          // 展位：徽记压左上角、故意出框，右侧竖排一枚描边稀有度大字。
           h(
             'div',
-            { className: 'cq-showart' },
-            h('span', { className: 'cq-showlayer l1', 'aria-hidden': 'true' }),
-            h('span', { className: 'cq-showlayer l2', 'aria-hidden': 'true' }),
-            h('span', { className: 'cq-showlayer l3', 'aria-hidden': 'true' }),
-            h('span', { className: 'cq-showlayer l4', 'aria-hidden': 'true' }),
-            h('span', { className: 'cq-showfloor', 'aria-hidden': 'true' }),
+            { className: 'cq-showhero' },
+            // 缎带绕到徽记背面的那一截：先于徽记入树，才会被徽记压住，只在右下露出燕尾
+            h('i', { className: 'cq-ribbonback', 'aria-hidden': 'true' }),
             h(
               'div',
-              { className: `cq-showicon${item.unlockedAt ? '' : ' locked'}${artUrl ? '' : ' glyph'}` },
-              artUrl ? h('img', { src: artUrl, alt: '' }) : h('span', null, secret ? '🔒' : item.icon),
-              // 镭射只盖在徽记这块圆角板上，像真闪卡的箔面，不至于糊满整张卡。
-              holoK ? h('span', { className: 'cq-holo', 'aria-hidden': 'true' }) : null,
-              holoK ? h('span', { className: 'cq-glare', 'aria-hidden': 'true' }) : null,
+              { className: 'cq-showart' },
+              h('span', { className: 'cq-showlayer l1', 'aria-hidden': 'true' }),
+              h('span', { className: 'cq-showlayer l2', 'aria-hidden': 'true' }),
+              h('span', { className: 'cq-showlayer l3', 'aria-hidden': 'true' }),
+              h('span', { className: 'cq-showlayer l4', 'aria-hidden': 'true' }),
+              h('span', { className: 'cq-showfloor', 'aria-hidden': 'true' }),
+              h(
+                'div',
+                { className: `cq-showicon${item.unlockedAt ? '' : ' locked'}${artUrl ? '' : ' glyph'}` },
+                // 详情卡这张大图优先吃 4K 增强版（/iconhd），没处理过的图会回落到原图
+                artUrl
+                  ? h('img', {
+                      src: hdArtUrl(artUrl),
+                      alt: '',
+                      onError: (event) => {
+                        const node = event && event.currentTarget;
+                        if (node && node.dataset && node.dataset.fallback !== '1') {
+                          node.dataset.fallback = '1';
+                          node.src = artUrl;
+                        }
+                      },
+                    })
+                  : h('span', null, secret ? '🔒' : item.icon),
+              ),
             ),
-            item.unlockedAt ? h('span', { className: 'cq-stamp cq-showstamp' }, t('stampUnlocked')) : null,
+            // 缎带正面：稀有度压在描金艺术字上，两端折进徽记背面（照 #8 的编排）。
+            // 最后一层是流金扫光，普通不扫（CSS 里 display:none），其余按稀有度提速。
+            h(
+              'span',
+              { className: 'cq-ribbon', 'aria-hidden': 'true' },
+              h('b', { className: 'cq-ribbonink' }, secret ? '???' : t(item.rarity)),
+              h('i', { className: 'cq-ribbonsheen', 'aria-hidden': 'true' }),
+            ),
           ),
-          // 艺术字标题：描金渐变 + 稀有度外发光。
-          h('div', { className: 'cq-showtitle' }, secret ? t('secret') : item.name),
+          // 金线 + 菱形：把展位和信息区隔开。
+          h('div', { className: 'cq-showrule', 'aria-hidden': 'true' }, h('i', null)),
+          // 编排照 #8：居中标题 → 条件 → 装饰线 + 「分类 · 稀有度」小标
           h(
             'div',
-            { className: 'cq-showmeta' },
-            h('span', null, secret ? '???' : t(item.category)),
-            h('span', { className: 'cq-mdot' }),
-            h('span', { style: { color: secret ? '#8b93a3' : rarity.color } }, secret ? '???' : t(item.rarity)),
-          ),
-          h(
-            'div',
-            { className: 'cq-showstats' },
+            { className: 'cq-showbody' },
+            h('div', { className: 'cq-showtitle' }, secret ? t('secret') : item.name),
             h(
               'div',
-              { className: 'cq-statrow' },
+              { className: 'cq-showcond' },
+              secret ? t('secretTease') : item.cond,
+              secret || item.unlockedAt
+                ? null
+                : etaDays > 0
+                  ? ` · ${t('etaPrefix')} ${etaDays} ${t('etaUnit')}`
+                  : ` · ${t('remaining')} ${fmtInt(remaining)}`,
+            ),
+            h(
+              'div',
+              { className: 'cq-orkicker' },
+              h('i', { 'aria-hidden': 'true' }),
+              h(
+                'span',
+                null,
+                secret ? '???' : `${t(item.category)} · ${t(item.rarity)}`,
+              ),
+              h('i', { 'aria-hidden': 'true' }),
+            ),
+          ),
+          // 属性：两列四行，中间一条竖发丝线（照 #8 的排法）
+          h(
+            'div',
+            { className: 'cq-attrs' },
+            h(
+              'div',
+              // 十亿级的「完成度」两段数字加起来太长：先降一档字号，再长就只留分子
+              // （分母本来就在上面那行条件里写着，不必挤在一起被省略号吃掉）
+              {
+                className: `cq-attr${String(item.value).length + String(item.target).length > 12 ? ' tight' : ''}${
+                  String(item.value).length + String(item.target).length > 18 ? ' tight2' : ''
+                }`,
+              },
               h('span', null, t('progressShort')),
-              h('b', null, secret ? '???' : `${fmtInt(Math.min(item.value, item.target))} / ${fmtInt(item.target)}`),
+              h(
+                'b',
+                null,
+                secret
+                  ? '???'
+                  : [
+                      fmtInt(Math.min(item.value, item.target)),
+                      String(item.value).length + String(item.target).length > 18
+                        ? null
+                        : h('em', null, ` / ${fmtInt(item.target)}`),
+                    ],
+              ),
             ),
-            h('div', { className: 'cq-statrow' }, h('span', null, t('points')), h('b', null, `+${item.points}`)),
+            h('div', { className: 'cq-attr' }, h('span', null, t('points')), h('b', null, `+${item.points}`)),
             h(
               'div',
-              { className: 'cq-statrow' },
-              h('span', null, secret ? t('secret') : item.unlockedAt ? t('unlocked') : t('locked')),
+              { className: 'cq-attr' },
+              h('span', null, t('attrStatus')),
+              h(
+                'b',
+                null,
+                secret ? '???' : item.unlockedAt ? t('unlocked') : `${pct}%`,
+              ),
+            ),
+            h(
+              'div',
+              { className: 'cq-attr' },
+              h('span', null, item.unlockedAt ? t('attrDate') : t('remaining')),
               h(
                 'b',
                 null,
@@ -5929,26 +6437,27 @@ return h(
                   ? '???'
                   : item.unlockedAt
                     ? new Date(item.unlockedAt).toLocaleDateString()
-                    : `${pct}%`,
+                    : fmtInt(remaining),
               ),
             ),
           ),
+          // 进度：尖头条 + 菱形端帽 + 大号百分比
           h(
             'div',
-            { className: 'cq-showbar' },
-            h('i', { style: { width: secret ? '0%' : `${item.unlockedAt ? 100 : pct}%` } }),
+            { className: 'cq-meter' },
+            h(
+              'div',
+              { className: 'cq-meterbar' },
+              h(
+                'i',
+                { className: 'cq-metertrack' },
+                h('i', { className: 'cq-meterfill', style: { width: barPct } }),
+              ),
+              h('span', { className: 'cq-metercap', style: { left: barPct }, 'aria-hidden': 'true' }),
+            ),
+            h('b', null, secret ? '???' : barPct),
           ),
-          h(
-            'div',
-            { className: 'cq-showcond' },
-            secret ? t('secretTease') : item.cond,
-            secret || item.unlockedAt
-              ? null
-              : etaDays > 0
-                ? ` · ${t('etaPrefix')} ${etaDays} ${t('etaUnit')}`
-                : ` · ${t('remaining')} ${fmtInt(remaining)}`,
-          ),
-          // 仅保留两条「接下来」，不写小标题，靠排行字母自己说明。
+          // 阶段条：照 #8 的双行小卡（缩略章 / 上一行小标 + 名字 / 右侧百分比）
           nextUp.length > 0
             ? h(
                 'div',
@@ -5964,7 +6473,12 @@ return h(
                       onClick: () => onPick && onPick(entry),
                     },
                     entry.art ? h('img', { src: `${apiBase()}/icon/${entry.art}.webp`, alt: '' }) : h('span', null, entry.icon),
-                    h('span', { className: 'nm' }, entry.name),
+                    h(
+                      'span',
+                      { className: 'txt' },
+                      h('em', null, t('upNext')),
+                      h('b', null, entry.name),
+                    ),
                     h('span', { className: 'pc' }, `${Math.round(entry.ratio * 100)}%`),
                   ),
                 ),
@@ -5980,7 +6494,7 @@ return h(
               ? null
               : h(
                   'button',
-                  { type: 'button', className: 'cq-btn', disabled: shareBusy, onClick: doShare },
+                  { type: 'button', className: 'cq-btn primary', disabled: shareBusy, onClick: doShare },
                   shareBusy ? t('sharing') : `🔗 ${t('shareCard')}`,
                 ),
           ),
@@ -7905,6 +8419,7 @@ return h(
       __views: {
         CodeQuestView,
         LevelHeader,
+        LevelRules,
         AchievementsTab,
         DailyTab,
         DashboardTab,

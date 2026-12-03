@@ -32,10 +32,23 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { ACHIEVEMENTS, CATEGORY_LABELS, evaluate } from './achievements.js';
+import {
+  ACHIEVEMENTS,
+  CATEGORY_LABELS,
+  LEVEL_BASE_POINTS,
+  LEVEL_STEP_POINTS,
+  MAX_LEVEL,
+  MAX_LEVEL_POINTS,
+  RARITY_POINTS,
+  TITLE_TIERS,
+  TOKENS_PER_POINT,
+  evaluate,
+  levelFor,
+  levelNeedAt,
+} from './achievements.js';
 import { aggregate, foldSession, FOLD_VERSION } from './scan.js';
 import { CloudClient, CloudError, progressFromMetrics } from './cloud.js';
-import { dayKeyOf, judgeQuests, sanitizeCatalog } from './quests.js';
+import { QUEST_MAX_POINTS, QUEST_MAX_TASKS, dayKeyOf, judgeQuests, sanitizeCatalog } from './quests.js';
 
 export const name = 'dsh-codequest';
 
@@ -68,6 +81,13 @@ const HUD_FX_KEYS = ['laser', 'flow', 'color', 'line'];
  */
 const CRACK_REFUSALS = 5;
 
+/**
+ * 规则面板（页头「!」）要展示的两个派生数字：满图鉴多少分、只靠徽章能到几级。
+ * 在这里算一次，避免客户端硬编码「10,490 / Lv.38」这类会过期的常量。
+ */
+const MAX_BADGE_POINTS = ACHIEVEMENTS.reduce((sum, def) => sum + def.points, 0);
+const FULL_BADGE_LEVEL = levelFor(MAX_BADGE_POINTS).level;
+
 /** The installed package version, also surfaced to the HUD for update checks. */
 function pluginVersion() {
   try {
@@ -80,6 +100,7 @@ function pluginVersion() {
 
 /** Achievement badges ship with the package and are served as static WebP. */
 const ICON_ROOT = fileURLToPath(new URL('./assets/icons/', import.meta.url));
+const HD_ICON_ROOT = fileURLToPath(new URL('./assets/icons-hd/', import.meta.url));
 /** Level-tier portraits, one per title tier (1-7). */
 const LEVEL_ROOT = fileURLToPath(new URL('./assets/levels/', import.meta.url));
 /** 音效偏好：开关与音量（音色固定用内置的一套，不再有音效包目录）。 */
@@ -699,6 +720,26 @@ export function apply(ctx) {
           tokens: evaluation.tokenPoints || 0,
           tokensPerPoint: evaluation.tokenPointsUnit || 0,
           nextTokenPointsIn: evaluation.tokenPointsNeed || 0,
+        },
+        // 页头「!」的详情：积分与等级的全部数字都在这里，客户端只负责排版。
+        // 曲线常量只从 achievements.js 来，改平衡数值不用改文案。
+        rules: {
+          points: {
+            rarity: RARITY_POINTS,
+            badges: { count: ACHIEVEMENTS.length, maxPoints: MAX_BADGE_POINTS, level: FULL_BADGE_LEVEL },
+            quest: { perDay: QUEST_MAX_TASKS, maxPerTask: QUEST_MAX_POINTS },
+            tokensPerPoint: TOKENS_PER_POINT,
+          },
+          level: {
+            base: LEVEL_BASE_POINTS,
+            step: LEVEL_STEP_POINTS,
+            maxLevel: MAX_LEVEL,
+            maxLevelPoints: MAX_LEVEL_POINTS,
+            // 升到满级最后一步要付的分（59→60）。levelNeedAt(60) 是「60→61」，
+            // 那条永远不会被收，别拿它当「最后一级的门槛」。
+            lastStep: levelNeedAt(MAX_LEVEL - 1),
+            titles: TITLE_TIERS,
+          },
         },
       },
       achievements: evaluation.items,
@@ -1367,6 +1408,7 @@ export function apply(ctx) {
   }
 
   const serveIcon = serveArt(ICON_ROOT);
+  const serveIconHd = serveArt(HD_ICON_ROOT);
   const serveLevel = serveArt(LEVEL_ROOT);
 
   ctx.effect(() => {
@@ -1409,6 +1451,12 @@ export function apply(ctx) {
       webCtx.effect(
         () => webCtx.webServer.register({ kind: 'prefix', path: levelPath, handler: serveLevel }),
         `dsh-codequest: levels ${levelPath}`,
+      );
+      // 4K 增强后的徽章（详情卡那张大图走这里；缺失时客户端回落到 /icon）
+      const hdPath = `${prefix}${PREFIX}/iconhd`;
+      webCtx.effect(
+        () => webCtx.webServer.register({ kind: 'prefix', path: hdPath, handler: serveIconHd }),
+        `dsh-codequest: hd icons ${hdPath}`,
       );
     }
   });

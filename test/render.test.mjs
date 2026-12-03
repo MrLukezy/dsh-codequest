@@ -77,7 +77,7 @@ function walk(node, stats = { elements: 0, text: [] }) {
     if (node.props && node.props.className === 'cq-card cq-secretcard') stats.secretTiles = (stats.secretTiles || 0) + 1;
     if (node.type === 'img' && node.props && typeof node.props.src === 'string') {
       stats.images = (stats.images || 0) + 1;
-      if (!/\/(icon|level)\/[a-z0-9_]+\.webp$/.test(node.props.src)) throw new Error(`bad art url: ${node.props.src}`);
+      if (!/\/(icon|iconhd|level)\/[a-z0-9_]+\.webp$/.test(node.props.src)) throw new Error(`bad art url: ${node.props.src}`);
     }
     walk(node.children, stats);
     return stats;
@@ -123,6 +123,28 @@ if (!maxedText.includes('maxed')) throw new Error(`the maxed header must say max
 if (!maxedText.includes('MAX')) throw new Error(`the maxed header must carry the MAX tag: ${maxedText}`);
 if (maxedText.includes('nextLevel')) throw new Error(`a maxed header must not ask for a next level: ${maxedText}`);
 console.log('LevelHeader maxed: elements=%d text=%s', maxedHead.elements, maxedText.slice(0, 80));
+
+// 页头「!」：规则面板的数字全部来自 /state（曲线 / 单价 / 称号），
+// 面板本身默认收起，点开才渲染。
+const headWalk = walk(views.LevelHeader({ data: payload, t }));
+if (!headWalk.text.includes('!')) throw new Error('the header must offer the rules button');
+if (headWalk.text.some((line) => String(line).includes('rulesTitle'))) {
+  throw new Error('the rules panel must start closed');
+}
+if (!payload.progress.rules) throw new Error('the state payload must carry progress.rules');
+// 这里必须用真字典：`t` 在别处是「回显 key」的桩，占位符替换要看到真文案。
+const rulesView = walk(views.LevelRules({ rules: payload.progress.rules, t: mod.__i18n.builtin }));
+const rulesText = rulesView.text.join(' ');
+for (const needle of ['150', '7', '20,827', '556', '1,000 万', '10,490', 'Lv.22']) {
+  if (!rulesText.includes(needle)) {
+    throw new Error(`the rules panel must show ${needle}: ${rulesText.slice(0, 240)}`);
+  }
+}
+if (rulesText.includes('undefined') || rulesText.includes('NaN')) {
+  throw new Error(`the rules panel leaked an empty value: ${rulesText.slice(0, 240)}`);
+}
+if (views.LevelRules({}) !== null) throw new Error('the rules panel must render nothing without data');
+console.log('LevelRules: elements=%d chars=%d', rulesView.elements, rulesText.length);
 
 // Overlay entries read the shared store, so seed it the way a poll would.
 mod.__store.data = payload;
@@ -364,3 +386,4 @@ if (!crackDetailText.includes('crackReported')) {
 }
 console.log('CrackReset: card button + detail action rendered');
 console.log('OK');
+

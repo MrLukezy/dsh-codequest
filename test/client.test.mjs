@@ -551,7 +551,7 @@ if (plainCard.includes('--cq-frame')) throw new Error('a card must not carry fra
 console.log('look removed: no theme, no frame, no skin fx, no sound packs');
 
 
-// --- 分层镭射卡：指针驱动倾斜 + 彩虹箔 + 高光 ------------------------------
+// --- 静态镭射箔：按稀有度常驻，不跟pointer、不跟悬停 -------------------------
 const holoItems = [
   { ...framedItem, id: 'holo_epic', rarity: 'epic', unlockedAt: 1 },
   { ...framedItem, id: 'holo_common', rarity: 'common', unlockedAt: 1 },
@@ -565,65 +565,33 @@ for (const text of ['cq-holo', 'cq-glare', '"--holo-k":"0.82"']) {
 const commonHtml = JSON.stringify(views.AchievementCard({ item: holoItems[1], t: (key) => key }));
 if (!commonHtml.includes('"--holo-k":"0.26"')) throw new Error('common cards get a faint holo, not none');
 const lockedHtml = JSON.stringify(views.AchievementCard({ item: holoItems[2], t: (key) => key }));
-if (lockedHtml.includes('cq-holo') || !lockedHtml.includes('"--holo-k":"0"' || '')) {
+if (lockedHtml.includes('cq-holo') || !lockedHtml.includes('"--holo-k":"0"')) {
   throw new Error('a locked achievement must not wear the holo layers');
 }
 
-// 指针移动写 CSS 变量并挂 .holo；离开复位。
-const styleMap = new Map();
-const classes = new Set();
-const fakeEl = {
-  getBoundingClientRect: () => ({ left: 100, top: 50, width: 200, height: 100 }),
-  style: { setProperty: (key, value) => styleMap.set(key, String(value)) },
-  classList: { add: (name) => classes.add(name), remove: (name) => classes.delete(name) },
-};
-views.AchievementCard({ item: holoItems[0], t: (key) => key }).props.onPointerMove({
-  pointerType: 'mouse',
-  currentTarget: fakeEl,
-  clientX: 150,
-  clientY: 75,
-});
-if (!classes.has('holo')) throw new Error('pointer move must switch the card into its holo state');
-const px = Number(styleMap.get('--px'));
-const py = Number(styleMap.get('--py'));
-if (!(px > 24.9 && px < 25.1) || !(py > 24.9 && py < 25.1)) {
-  throw new Error(`pointer position must map to percentages, got ${px}/${py}`);
+// 指针进来什么都不该发生：小卡不再挂跟手的镭射事件。
+const cardProps = views.AchievementCard({ item: holoItems[0], t: (key) => key }).props;
+for (const name of ['onPointerMove', 'onPointerLeave', 'onMouseMove', 'onMouseLeave']) {
+  if (cardProps[name]) throw new Error(`the small card must not register ${name} any more`);
 }
-// 小卡不转：插画不能跟着指针「扭头」，只留箔面与高光跟手。
-if (styleMap.has('--rx') || styleMap.has('--ry')) {
-  throw new Error('the small card must not tilt with the pointer (no --rx/--ry)');
-}
-if (Number(styleMap.get('--hyp')) <= 0) throw new Error('off-centre pointers must raise the glare');
+if (cardProps.onMouseEnter === undefined) throw new Error('the hover sound must stay on the small card');
 
-// 触屏不倾斜：指针类型是 touch 时什么都不写。
-styleMap.clear();
-views.AchievementCard({ item: holoItems[0], t: (key) => key }).props.onPointerMove({
-  pointerType: 'touch',
-  currentTarget: fakeEl,
-  clientX: 150,
-  clientY: 75,
-});
-if (styleMap.size) throw new Error('touch pointers must not tilt the card');
-
-// 离开复位。
-views.AchievementCard({ item: holoItems[0], t: (key) => key }).props.onPointerLeave({ currentTarget: fakeEl });
-if (classes.has('holo') || styleMap.get('--hyp') !== '0' || styleMap.get('--rx') !== '0deg') {
-  throw new Error('leaving the card must reset the foil and glare');
-}
-
-// 锁住的卡没有这些事件。
-const lockedProps = views.AchievementCard({ item: holoItems[2], t: (key) => key }).props;
-if (lockedProps.onPointerMove || lockedProps.onPointerLeave) {
-  throw new Error('locked cards must not register pointer handlers');
-}
-console.log('holo: per-rarity intensity + pointer foil (no card tilt) + touch/reset guards');
-
-// 小卡不倾斜的 CSS 侧：没有 .cq-card.holo 的 transform，也没有静态兜底倾斜。
+// CSS 侧：箔面常驻（opacity 由 --holo-k 决定），且没有任何跟手/悬停分支。
 const smallCardSource = fs.readFileSync(new URL('../client.js', import.meta.url), 'utf8');
-if (/\.cq-card\.holo\{[^}]*rotate/.test(smallCardSource) || /\.cq-card:not\(\.holo\):hover\{[^}]*rotate/.test(smallCardSource)) {
-  throw new Error('the small card must never rotate to face the pointer');
+if (/\.cq-card\.holo[ .{:]/.test(smallCardSource)) throw new Error('the pointer-driven .holo state must be gone');
+if (/\.cq-card:hover \.cq-holo|\.cq-card:hover \.cq-glare/.test(smallCardSource)) {
+  throw new Error('the foil must not brighten on hover any more');
 }
-
+if (/\.cq-card:hover::after/.test(smallCardSource)) throw new Error('the hover shine sweep must be gone too');
+const holoRule = smallCardSource.match(/\.cq-holo\{background:[^}]*\}/);
+if (!holoRule || !/opacity:calc\(var\(--holo-k\)/.test(holoRule[0])) {
+  throw new Error(`the foil must be a static, rarity-scaled layer: ${holoRule && holoRule[0]}`);
+}
+const glareRule = smallCardSource.match(/\.cq-glare\{background:[^}]*\}/);
+if (!glareRule || !/opacity:calc\(var\(--holo-k\)/.test(glareRule[0])) {
+  throw new Error('the glare must be static too');
+}
+console.log('holo: static rarity-scaled foil, no pointer / hover reaction');
 // --- 道具卡：上半插画 / 底部信息，层级顺序固定 ----------------------------
 const portrait = views.AchievementCard({ item: holoItems[0], t: (key) => key });
 const portraitKids = portrait.children.filter(Boolean);
@@ -658,17 +626,39 @@ if (/inset 0 0 0 2px/.test(iconCss)) throw new Error('the card badge must not dr
 if (!iconCss.includes('drop-shadow')) throw new Error('the card badge must float on a drop shadow');
 console.log('card: badge floats (circle, no plate, drop shadow)');
 
-// --- 详情弹窗 = 一张立起来的闪卡（大图 / 艺术字 / 闪卡 / 三行数据） -------
+// --- 详情弹窗 = 一张 1:2 的竖版展品卡（大徽记出框 + 绶带 + 属性表） ---------
+// 编排照生图 #8：徽记 → 缎带 → 标题 → 装饰小标 → 两列属性 → 进度 → 阶段 → 按钮。
 // clientSource 在「外观已移除」那一段已经读过一次。
 const showCss = clientSource.slice(
-  clientSource.indexOf('详情 = 一张立起来的闪卡'),
-  clientSource.indexOf('.cq-secretcard{', clientSource.indexOf('详情 = 一张立起来的闪卡')),
+  clientSource.indexOf('详情 = 一张竖版 1:2 的展品卡'),
+  clientSource.indexOf('.cq-secretcard{', clientSource.indexOf('详情 = 一张竖版 1:2 的展品卡')),
 );
-for (const needle of ['.cq-modalbox.cq-showbox', '.cq-showart', '.cq-showicon', '.cq-showtitle', 'rotateX(calc(var(--rx']) {
+for (const needle of [
+  '.cq-modalbox.cq-showbox', '.cq-showart', '.cq-showicon', '.cq-ribbon', '.cq-ribbonink',
+  '.cq-ribbonback', '.cq-showtitle',
+  '.cq-showhero', '.cq-showrule', '.cq-orkicker', '.cq-attrs', '.cq-attr',
+  '.cq-meter', '.cq-metertrack', '.cq-metercap', 'rotateX(calc(var(--rx',
+]) {
   if (!showCss.includes(needle)) throw new Error(`the showcase card CSS must define ${needle}`);
 }
-if (!/\.cq-showbox\.holoable\.holo \.cq-holo/.test(showCss)) {
-  throw new Error('the detail card must wire the holo foil to the pointer state');
+// 竖版 1:2：宽高比写死在卡片上，不能再回到宽版两栏。
+if (!/\.cq-modalbox\.cq-showbox\{[^}]*aspect-ratio:1\/2/.test(showCss)) {
+  throw new Error('the showcase must be a 1:2 portrait card');
+}
+if (/cq-showgrid/.test(showCss)) throw new Error('the two-column grid must be gone; the card is portrait again');
+// 旧的「三格数据碑 / 标签胶囊 / 普通进度条」已被属性表 + 菱形进度条取代。
+for (const dead of ['.cq-showstats', '.cq-statcell', '.cq-showtags', '.cq-showprog']) {
+  if (showCss.includes(dead)) throw new Error(`the old ${dead} block must be gone`);
+}
+// 徽记出框：负偏移 + 绝对定位，而且要比卡片内宽大。
+const artRule = showCss.match(/\.cq-showart\{[^}]*\}/);
+if (!artRule || !/position:absolute/.test(artRule[0]) || !/left:-/.test(artRule[0])) {
+  throw new Error(`the badge must be absolutely placed and bleed past the left edge: ${artRule && artRule[0]}`);
+}
+if (!/width:min\([23]\d\dpx/.test(artRule[0])) throw new Error('the badge must stay the oversized hero element');
+// 详情卡的徽记上不再叠镭射箔：整段 CSS 里不该出现 .cq-showbox 的箔面/高光规则。
+if (/\.cq-showbox[^{]*\.cq-(holo|glare)/.test(showCss) || /holoable/.test(showCss)) {
+  throw new Error('the detail badge must not carry the holo foil any more');
 }
 
 const showcase = views.AchievementDetail({
@@ -696,29 +686,110 @@ if (!showStyle.get('--rx').endsWith('deg') || !showStyle.get('--ry').endsWith('d
   throw new Error('the detail badge must tilt with the pointer');
 }
 if (Number(showStyle.get('--ry')) <= 0) throw new Error('a pointer on the right must tilt the badge the other way');
-if (!showClasses.has('holo')) throw new Error('the detail must switch into its holo state too');
+// 倾斜只写 --rx/--ry：徽记上不再有镭射箔，别把箔面的变量也写出来。
+for (const key of ['--px', '--py', '--hyp']) {
+  if (showStyle.has(key)) throw new Error(`the detail tilt must not drive the foil variable ${key}`);
+}
 const showKids = showBox.children.filter(Boolean);
 const showClass = (node) => (node && node.props && node.props.className) || '';
-const showArtIndex = showKids.findIndex((node) => showClass(node).startsWith('cq-showart'));
-const titleIndex = showKids.findIndex((node) => showClass(node) === 'cq-showtitle');
-if (showArtIndex < 0 || titleIndex < 0) throw new Error('the showcase needs a big art block and an art-font title');
-if (showArtIndex > titleIndex) throw new Error('the art must sit above the title');
-const artKids = showKids[showArtIndex].children.filter(Boolean);
-if (!artKids.some((node) => String(showClass(node)).startsWith('cq-showicon'))) {
-  throw new Error('the art block must hold the enlarged badge');
-}
-const showIcon = artKids.find((node) => String(showClass(node)).startsWith('cq-showicon'));
-if (!showIcon.children.filter(Boolean).some((node) => showClass(node) === 'cq-holo')) {
-  throw new Error('an unlocked showcase card must carry the holo foil on the badge plate');
-}
-const statsBlock = showKids.find((node) => showClass(node) === 'cq-showstats');
-if (!statsBlock) throw new Error('the showcase must keep the three stat rows');
-const showRows = statsBlock.children.filter(Boolean);
-if (showRows.length !== 3 || showRows.some((row) => showClass(row) !== 'cq-statrow')) {
-  throw new Error('the showcase stat block must be exactly three cq-statrow rows');
-}
-console.log('detail: showcase card (big art → art-font title → holo → 3 stat rows)');
 
+// 竖排顺序：展位 → 金线 → 信息 → 属性 → 进度 → 阶段 → 动作。
+const order = showKids.map((node) => showClass(node));
+const expectOrder = ['cq-showhero', 'cq-showrule', 'cq-showbody', 'cq-attrs', 'cq-meter'];
+const start = order.indexOf('cq-showhero');
+if (start < 0) throw new Error('the card must open with the hero block');
+expectOrder.forEach((cls, index) => {
+  if (order[start + index] !== cls) {
+    throw new Error(`the portrait card must stack ${expectOrder.join(' → ')}; got ${order.join(', ')}`);
+  }
+});
+const hero = showKids[start];
+const heroKids = hero.children.filter(Boolean);
+const artCol = heroKids.find((node) => showClass(node) === 'cq-showart');
+if (!artCol) throw new Error('the hero must hold the oversized badge');
+const artKids = artCol.children.filter(Boolean);
+const showIcon = artKids.find((node) => String(showClass(node)).startsWith('cq-showicon'));
+if (!showIcon) throw new Error('the art block must hold the enlarged badge');
+if (showIcon.children.filter(Boolean).some((node) => /cq-(holo|glare)/.test(String(showClass(node))))) {
+  throw new Error('the detail badge must stay clean: no holo / glare layer on the plate');
+}
+// 缎带绕徽记：正面那段写稀有度，背面那段先入树才压得住（occlusion 靠 DOM 顺序）。
+const ribbon = heroKids.find((node) => showClass(node) === 'cq-ribbon');
+if (!ribbon) throw new Error('the hero must carry the diagonal rarity ribbon');
+const ribbonInk = ribbon.children.filter(Boolean)[0];
+if (!ribbonInk || !/cq-ribbonink/.test(showClass(ribbonInk))) {
+  throw new Error('the ribbon must set the rarity name in the cq-ribbonink art type');
+}
+if (String(ribbonInk.children.filter(Boolean)[0]).length === 0) throw new Error('the ribbon must show the rarity name');
+const tuckedTail = heroKids.find((node) => showClass(node) === 'cq-ribbonback');
+if (!tuckedTail) throw new Error('the ribbon must tuck a tail behind the badge (cq-ribbonback)');
+if (heroKids.indexOf(tuckedTail) > heroKids.indexOf(artCol)) {
+  throw new Error('the tucked tail must enter the tree before the badge, otherwise the badge cannot cover it');
+}
+// 鎏金：扫光层在缎带里，稀有度挂在 data-r 上，强度/节奏由 CSS 的 [data-r] 令牌决定。
+const sheen = ribbon.children.filter(Boolean)[1];
+if (!sheen || !/cq-ribbonsheen/.test(showClass(sheen))) {
+  throw new Error('the ribbon must carry the gilt sweep layer (cq-ribbonsheen)');
+}
+const showRarity = showBox.props['data-r'];
+if (showRarity !== holoItems[0].rarity) {
+  throw new Error(`the showcase must expose its rarity on data-r for the gilding tokens, got ${showRarity}`);
+}
+for (const needle of ['cq-ribbonsheen', '[data-r="legendary"]', 'cqGiltSweep', '--cq-gedge']) {
+  if (!showCss.includes(needle)) throw new Error(`the showcase CSS lost the gilding hook ${needle}`);
+}
+if (!/@media \(prefers-reduced-motion:reduce\)\{[^}]*\.cq-ribbonsheen\{display:none\}/.test(showCss)) {
+  throw new Error('the gilt sweep must stop under prefers-reduced-motion');
+}
+
+const body = showKids[start + 2];
+const bodyKids = body.children.filter(Boolean);
+const bodyIndex = (cls) => bodyKids.findIndex((node) => showClass(node) === cls);
+if (bodyIndex('cq-showtitle') < 0 || bodyIndex('cq-showcond') < 0 || bodyIndex('cq-orkicker') < 0) {
+  throw new Error('the body must hold the title, the condition and the ornament kicker');
+}
+if (!(bodyIndex('cq-showtitle') < bodyIndex('cq-showcond'))) {
+  throw new Error('the title must sit above the unlock condition');
+}
+if (!(bodyIndex('cq-showcond') < bodyIndex('cq-orkicker'))) {
+  throw new Error('the ornament kicker must close the title block');
+}
+
+// 属性：两列四行，每格都是「标签 + 值」。
+const attrs = showKids[start + 3];
+const attrCells = attrs.children.filter(Boolean);
+if (attrCells.length !== 4 || attrCells.some((cell) => !String(showClass(cell)).startsWith('cq-attr'))) {
+  throw new Error('the attribute grid must be exactly four cq-attr cells');
+}
+for (const cell of attrCells) {
+  const parts = cell.children.filter(Boolean);
+  if (parts.length !== 2 || showClass(parts[0]) !== '' || showClass(parts[1]) !== '') {
+    throw new Error('each attribute must render a label and a value');
+  }
+}
+// 进度：环形槽 + 填充 + 菱形端帽，右边一个大号百分比。
+const meter = showKids[start + 4];
+const meterKids = meter.children.filter(Boolean);
+if (meterKids.length !== 2) throw new Error('the meter must pair the bar with the percentage');
+const barKids = meterKids[0].children.filter(Boolean);
+if (!barKids.some((node) => showClass(node) === 'cq-metertrack')) throw new Error('the meter needs its track');
+if (!barKids.some((node) => showClass(node) === 'cq-metercap')) throw new Error('the meter needs its diamond cap');
+if (!/\d%|%\d/.test(String(meterKids[1].children.filter(Boolean)[0]))) {
+  throw new Error('the meter must print its percentage');
+}
+const nextBlock = showKids.find((node) => showClass(node) === 'cq-shownext');
+if (nextBlock) {
+  const rows = nextBlock.children.filter(Boolean).flat();
+  if (rows.length > 2) throw new Error('the next-up strip must keep at most two rows');
+  for (const row of rows) {
+    if (!row.children.filter(Boolean).some((node) => showClass(node) === 'txt')) {
+      throw new Error('a next-up row needs its two-line text block');
+    }
+  }
+}
+const showActions = showKids.find((node) => showClass(node) === 'cq-showactions');
+if (!showActions) throw new Error('the card must end with the replay / share buttons');
+console.log('detail: 1:2 card, #8 layout (badge+ribbon → title → kicker → 4 attrs → meter → next → actions)');
 // --- 详情卡：外壳不跟着倾斜，只有徽记在转；浅色主题有独立白底 -----------
 const boxRule = clientSource.match(/\.cq-modalbox\.cq-showbox\{[^}]*\}/);
 if (!boxRule) throw new Error('the showcase shell rule is missing');

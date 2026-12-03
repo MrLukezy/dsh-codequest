@@ -4,6 +4,8 @@
  *
  * Run: node test/hud.test.mjs
  */
+import fs from 'node:fs';
+
 let captured = null;
 
 const store = new Map([['dsh-codequest.hud', 'open']]);
@@ -146,7 +148,46 @@ assert(levelBar, 'the card must render its level progress bar');
 const levelFill = find(levelBar, (node) => String(node.props.className || '').includes('cq-levelfill'));
 assert(levelFill, 'the progress bar must render its solid fill');
 assert(String(levelFill.props.style.width) === '40%', `the fill should start at 60/150 = 40%, got ${levelFill.props.style.width}`);
-assert(find(levelFill, (node) => String(node.props.className || '') === 'cq-levelshine'), 'the fill must carry its continuous moving shine');
+// 高光还在 DOM 里，但**不许一上来就播**：只有 .growing 时才有动画。
+assert(!String(levelFill.props.className).includes('growing'), 'the fill must not start in a growing state');
+const shine = find(levelFill, (node) => String(node.props.className || '') === 'cq-levelshine');
+assert(shine, 'the fill must keep the gain-only shine element');
+
+// 进账判定：只认「总分涨了且没升级」，不要求条子看得见地变宽
+// （高等级下一分只占 0.3%，位移肉眼不可见，但那确实是一次真实增长）。
+const barPrev = { pct: 40, points: 100, level: 3 };
+assert(
+  mod.__hud.levelBarChange(barPrev, { pct: 40, points: 101, level: 3 }).gained,
+  'a one-point gain on an invisible step must still animate',
+);
+assert(
+  !mod.__hud.levelBarChange(barPrev, { pct: 41, points: 100, level: 3 }).gained,
+  'a bar move without new points must not animate',
+);
+assert(
+  !mod.__hud.levelBarChange(barPrev, { pct: 5, points: 130, level: 4 }).gained,
+  'a level change must snap, not animate',
+);
+assert(
+  !mod.__hud.levelBarChange(barPrev, { pct: 10, points: 100, level: 3 }).gained,
+  'a reset without new points must snap',
+);
+assert(
+  !mod.__hud.levelBarChange(null, { pct: 40, points: 100, level: 3 }).gained,
+  'the first render must not animate',
+);
+
+// CSS 层：高光必须是「有进账才扫一次」，不是常驻循环。样式不参与渲染桩，
+// 所以直接读源码断言——省的以后有人顺手把 infinite 加回来。
+const css = fs.readFileSync(new URL('../client.js', import.meta.url), 'utf8');
+const shineRule = /\.cq-levelshine\{[^}]*\}/.exec(css);
+assert(shineRule, 'the shine rule must exist');
+assert(!/animation:/.test(shineRule[0]), `the idle shine must carry no animation: ${shineRule[0].slice(0, 120)}`);
+assert(!/infinite/.test(shineRule[0]), 'the shine must not loop forever any more');
+assert(
+  /\.cq-levelfill\.growing \.cq-levelshine\{[^}]*animation:cqBarShine[^}]*\}/.test(css),
+  'the shine must only run on the growing fill',
+);
 
 const header = find(tree, (node) => String(node.props.className || '').includes('cq-hudhead'));
 assert(header, 'the expanded card must render a title bar');

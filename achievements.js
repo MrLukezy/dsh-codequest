@@ -45,7 +45,8 @@ export const CATEGORY_LABELS = {
 };
 
 /** Points per rarity; a definition may override with `extra.points`. */
-const P = { common: 10, rare: 20, epic: 40, legendary: 80 };
+export const RARITY_POINTS = { common: 10, rare: 20, epic: 40, legendary: 80 };
+const P = RARITY_POINTS;
 
 /**
  * Token 里程分：消耗本身就是第三条积分收入（另两条是成就分、每日任务分）。
@@ -458,9 +459,16 @@ export const ACHIEVEMENTS = [
 const BY_ID = new Map(ACHIEVEMENTS.map((def) => [def.id, def]));
 
 /**
- * Level curve: nearly flat on purpose. 314 achievements are worth 10,490 points
- * in total, so the level should track completion (about 78% of the points
- * reaches the last title) instead of front-loading cheap early levels.
+ * 升级门槛：第 N 级要 `LEVEL_BASE_POINTS + LEVEL_STEP_POINTS × (N-1)` 分。
+ *
+ * 斜率是「难度旋钮」：`2` 的旧曲线满级只要 12,272 分，满图鉴 + 32B Token
+ * 就能摸到顶——32B 对重度用户只是三个月，等于没有终局。改成 `7` 之后：
+ *   - 满级线 12,272 → **20,827**（60 级）；
+ *   - 满图鉴（10,490）只到 Lv.38，单独升不满；满图鉴 + 32B Token 是 Lv.46；
+ *   - 真·满级要「徽章基本点满 + 约 1030 亿 Token」，大约是一个重度用户
+ *     十个月的量，纯刷 Token 更要 2082 亿；
+ *   - 早期曲线不变（首级仍是 150 分、每级仍只加 7），所以新手不会卡住。
+ *
  * Token 里程分是加分项（见 TOKENS_PER_POINT）：它让重度用户在没点亮全部
  * 徽章时也能继续升级，但单价定得很高，撑不起一条纯刷量的捷径。
  *
@@ -469,11 +477,15 @@ const BY_ID = new Map(ACHIEVEMENTS.map((def) => [def.id, def]));
  * 到顶之后积分照常累加（积分榜、完成度都用它），但等级不再变，进度条按满。
  */
 export const MAX_LEVEL = 60;
+export const LEVEL_BASE_POINTS = 150;
+export const LEVEL_STEP_POINTS = 7;
+/** 第 N 级（升到 N+1）需要的分。 */
+export const levelNeedAt = (level) => LEVEL_BASE_POINTS + LEVEL_STEP_POINTS * Math.max(0, level - 1);
 
-/** 升到满级需要的总分（各级门槛之和，12,272 分）。 */
+/** 升到满级需要的总分（各级门槛之和，20,827 分）。 */
 export const MAX_LEVEL_POINTS = (() => {
   let sum = 0;
-  for (let level = 1; level < MAX_LEVEL; level += 1) sum += 150 + 2 * (level - 1);
+  for (let level = 1; level < MAX_LEVEL; level += 1) sum += levelNeedAt(level);
   return sum;
 })();
 
@@ -485,12 +497,12 @@ export const MAX_LEVEL_POINTS = (() => {
 export function levelFor(points) {
   const total = Math.max(0, Number(points) || 0);
   let level = 1;
-  let need = 150;
+  let need = levelNeedAt(1);
   let spent = 0;
   while (level < MAX_LEVEL && total >= spent + need) {
     spent += need;
     level += 1;
-    need = 150 + 2 * (level - 1);
+    need = levelNeedAt(level);
   }
   if (level >= MAX_LEVEL) {
     return { level: MAX_LEVEL, into: need, need, floor: spent, maxed: true, overflow: Math.max(0, total - MAX_LEVEL_POINTS) };
@@ -498,14 +510,26 @@ export function levelFor(points) {
   return { level, into: total - spent, need, floor: spent, maxed: false, overflow: 0 };
 }
 
+/**
+ * 称号阶梯（起始等级 → 称号）。页面上的「规则」面板直接读这份表，
+ * 所以调等级曲线时不用再去改一处硬编码的文案。
+ */
+export const TITLE_TIERS = [
+  { level: 1, title: '新手观察员' },
+  { level: 6, title: '见习生' },
+  { level: 10, title: '熟练工' },
+  { level: 15, title: '资深提示工程师' },
+  { level: 22, title: 'AI 编排官' },
+  { level: 30, title: '算力领主' },
+  { level: 40, title: 'Token 之神' },
+];
+
 export function titleFor(level) {
-  if (level >= 40) return 'Token 之神';
-  if (level >= 30) return '算力领主';
-  if (level >= 22) return 'AI 编排官';
-  if (level >= 15) return '资深提示工程师';
-  if (level >= 10) return '熟练工';
-  if (level >= 6) return '见习生';
-  return '新手观察员';
+  let title = TITLE_TIERS[0].title;
+  for (const tier of TITLE_TIERS) {
+    if (level >= tier.level) title = tier.title;
+  }
+  return title;
 }
 
 /**

@@ -11,8 +11,11 @@
  * 只做每日任务：日期换天，任务和领取记录一起换。
  */
 
-const MAX_TASKS = 8;
-const MAX_POINTS = 200;
+/** 每天最多几条任务、单条最多多少分：下发的清单按这个洗一遍，规则面板也读它。 */
+export const QUEST_MAX_TASKS = 8;
+export const QUEST_MAX_POINTS = 200;
+const MAX_TASKS = QUEST_MAX_TASKS;
+const MAX_POINTS = QUEST_MAX_POINTS;
 
 /** 本机时区的 YYYY-MM-DD，和 scan.js / 日报用的是同一套口径。 */
 export function dayKeyOf(ts = Date.now()) {

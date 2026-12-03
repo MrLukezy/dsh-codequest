@@ -2,14 +2,14 @@
  * 等级上限的回归：60 级封顶 + 满级语义。
  *
  * 约定（不要为了让测试变绿改这里）：
- *   - 上限是**硬顶**：`MAX_LEVEL = 60`，总分 = 12,272（各级门槛之和）；
+ *   - 上限是**硬顶**：`MAX_LEVEL = 60`，总分 = 20,827（150 + 7×(N-1) 各级之和）；
  *   - 到顶后积分照常累加（积分榜、完成度都用它），等级不再涨；
  *   - 满级时进度按**满**算（into === need），界面不会出现「距离下一级 -N 分」，
  *     多出来的分单独放进 `overflow`，只用于展示。
  *
  * Run: node test/level.test.mjs
  */
-import { ACHIEVEMENTS, MAX_LEVEL, MAX_LEVEL_POINTS, TOKENS_PER_POINT, levelFor, tokenPointsFor, evaluate } from '../achievements.js';
+import { ACHIEVEMENTS, LEVEL_BASE_POINTS, LEVEL_STEP_POINTS, MAX_LEVEL, MAX_LEVEL_POINTS, TOKENS_PER_POINT, levelFor, levelNeedAt, tokenPointsFor, evaluate } from '../achievements.js';
 
 const assert = (condition, message) => {
   if (!condition) throw new Error(message);
@@ -19,7 +19,10 @@ const pct = (state) => (state.need > 0 ? (state.into / state.need) * 100 : 0);
 
 // ── 常量与曲线 ───────────────────────────────────────────────
 assert(MAX_LEVEL === 60, `the cap must be 60, got ${MAX_LEVEL}`);
-assert(MAX_LEVEL_POINTS === 12_272, `reaching ${MAX_LEVEL} must cost 12,272 points, got ${MAX_LEVEL_POINTS}`);
+assert(LEVEL_BASE_POINTS === 150, `the first level keeps its 150-point ramp, got ${LEVEL_BASE_POINTS}`);
+assert(LEVEL_STEP_POINTS === 7, `the slope is the difficulty knob, got ${LEVEL_STEP_POINTS}`);
+assert(levelNeedAt(1) === 150 && levelNeedAt(60) === 563, 'the ramp must be 150 → 563 per level');
+assert(MAX_LEVEL_POINTS === 20_827, `reaching ${MAX_LEVEL} must cost 20,827 points, got ${MAX_LEVEL_POINTS}`);
 
 const first = levelFor(0);
 assert(first.level === 1 && first.into === 0 && first.need === 150, `level 1 baseline: ${JSON.stringify(first)}`);
@@ -27,7 +30,7 @@ assert(first.maxed === false && first.overflow === 0, 'a fresh profile is not ma
 assert(first.floor === 0, 'nothing is spent at level 1');
 
 const second = levelFor(150);
-assert(second.level === 2 && second.into === 0 && second.need === 152, `crossing level 1: ${JSON.stringify(second)}`);
+assert(second.level === 2 && second.into === 0 && second.need === 157, `crossing level 1: ${JSON.stringify(second)}`);
 assert(levelFor(149).level === 1, '149 points must stay on level 1');
 
 const justUnder = levelFor(MAX_LEVEL_POINTS - 1);
@@ -73,9 +76,21 @@ assert(
   MAX_LEVEL_POINTS > maxAchievementPoints,
   `badges alone must not reach the cap (${maxAchievementPoints} vs ${MAX_LEVEL_POINTS})`,
 );
+// 32B Token 是 Token 榜的最高一枚徽章；满图鉴 + 32B 也不该摸到满级线
+// （否则重度用户三个月就能通关，终局等于不存在）。
+const fullBadgesPlusTopToken = maxAchievementPoints + tokenPointsFor(32_000_000_000);
 assert(
-  MAX_LEVEL_POINTS <= maxAchievementPoints + tokenPointsFor(32_000_000_000),
-  'the cap must be reachable: full badges + the top token badge should be enough',
+  fullBadgesPlusTopToken < MAX_LEVEL_POINTS,
+  `full badges + 32B tokens must still fall short (${fullBadgesPlusTopToken} vs ${MAX_LEVEL_POINTS})`,
+);
+assert(
+  levelFor(fullBadgesPlusTopToken).level <= MAX_LEVEL - 10,
+  `full badges + 32B tokens must stay at least 10 levels short, got Lv.${levelFor(fullBadgesPlusTopToken).level}`,
+);
+// 但要真的能达到：满图鉴 + 约 1030 亿 token。
+assert(
+  MAX_LEVEL_POINTS <= maxAchievementPoints + tokenPointsFor(104_000_000_000),
+  'the cap must be reachable: full badges + ~103B tokens should be enough',
 );
 
 // ── evaluate 带出来的满级 ────────────────────────────────────
